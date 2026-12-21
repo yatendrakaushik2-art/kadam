@@ -1,0 +1,854 @@
+#OBG
+Anatomy of Female Pelvic Organs|26
+The Physiology of Conception|15
+Maternal Pelvis and Fetal Skull|16
+Placenta and Fetal Membranes|26
+Sexual Development, Puberty and Adolescence|25
+Physiological Changes During Pregnancy|24
+Diagnosis of Pregnancy and Antenatal Care|21
+Antenatal Investigations|15
+Obstetrical Imaging|17
+Normal Labour|29
+Abnormal Labour|21
+Induction and Augmentation of Labour|17
+Malpresentations|23
+Operative Vaginal Delivery|15
+Caesarean Section and VBAC|18
+Puerperium|24
+Multifetal Pregnancy|26
+Ectopic Pregnancy|19
+Abortion and MTP|26
+Antepartum Hemorrhage|21
+Postpartum Haemorrhage|22
+Preterm Labor and Postterm Pregnancy|24
+Gestational Trophoblastic Diseases|22
+Anemia in Pregnancy|16
+Hypertensive Disorders in Pregnancy|30
+Diabetes in Pregnancy|19
+Cardiovascular Conditions in Pregnancy|22
+Rhesus Isoimmunization|15
+Hepatic Disorders and Infections in Pregnancy|25
+Disorders of Menstruation|18
+Uro-gynaecology|23
+Prolapse|24
+Fibroid|26
+Endometriosis and Adenomyosis|18
+Disorders of Ovary|14
+Contraception and Sterilization|27
+Vaginal Infections|23
+Vulval Infections|13
+Pelvic Inflammatory Disease|23
+Genital Tuberculosis|9
+Infertility|24
+Perimenopause, Menopause and Post-Menopausal Bleeding|17
+Ovarian Tumors|25
+Vulval & Vaginal Malignancy|14
+Carcinoma Cervix|27
+Carcinoma Endometrium|18
+Instruments|22
+#Paediatrics
+Basics of Neonatology and Routine Newborn Care|17
+Disorders of Newborn|19
+Diseases in Neonates requiring Special Care|18
+Apgar score and Neonatal Resuscitation|12
+Developmental Milestones|21
+Facets of Growth and Development|17
+Nutrition and Breastfeeding|19
+Protein Energy Malnutrition|14
+Deficiency of Fat Soluble Vitamins|20
+Deficiency of Water-soluble Vitamins & Trace Elements|16
+Fluid and Electrolyte Disorders|16
+Mendelian and Non-Mendelian Disorders|27
+Chromosomal Disorders|22
+Metabolic Disorders of Amino Acids|26
+Metabolic Disorders of Urea Cycle, Complex Molecules, Carbohydrates|23
+Polio and AIDS|20
+Paediatric Bacterial and Parasitic Infections|27
+Measles, Mumps, Rubella and Other Viral Infections|25
+Surgical GI Disorders|20
+Medical GI Disorders|16
+Disorders of the Liver|20
+Neonatal Respiratory Disorders|22
+Childhood Respiratory Disorders|32
+Fetal Circulation|10
+Acyanotic Congenital Heart Diseases|25
+Cyanotic Congenital Heart Diseases|23
+Paediatric Nephrology|30
+Paediatric Urology|16
+Disorders of the Nervous System|32
+Disorders of Thyroid|18
+Congenital Adrenal Hyperplasia and Related Disorders|22
+Disorders of the Pituitary Gland|13
+Disorders of Puberty|15
+Paediatric Hemato-oncology|24
+Solid Neoplasms of Childhood|34
+Musculoskeletal Disorders|12
+Paediatric Rheumatology|15
+Paediatric Hematology - Introduction, Bleeding, Clotting|18
+Paediatric Anemias|24
+#Orthopaedics
+Basics of fracture and its management|19
+Complications of fracture|18
+Regional conditions of neck|14
+Injuries of clavicle, shoulder and arm|19
+Injuries of elbow and forearm|18
+Injuries of hand|12
+Regional conditions of the upper limb|12
+Dislocations of the Hip joint|12
+Fractures of femur|22
+Injuries of knee, leg and foot|18
+AVN and Regional conditions of lower limb|14
+Injuries of spine|23
+Regional Conditions of Spine|12
+Spondylolisthesis & IVDP|15
+Injuries of Pelvis|9
+Infections of the bone|19
+Skeletal Tuberculosis|13
+Fractures in children|12
+CTEV, Genu varum and valgum|13
+Congenital malformations, Perthes disease and SCFE|19
+Metabolic Bone Diseases in Children|11
+Osteoporosis and Osteomalacia|15
+Paget's Disease and Hyperparathyroidism|17
+Rheumatoid Arthritis and Osteoarthritis|15
+Spondyloarthropathies and Crystal arthropathies|13
+Nerve Injuries|18
+Benign Tumors Of Bone|29
+Malignant Tumors of Bone|27
+Implants, splints and traction|14
+Trauma amputations, prosthetics and joint replacement surgery|19
+Sports Injury|10
+#Surgery
+Fluids, Electrolytes & Nutrition|23
+Shock and Blood Transfusion|20
+Instruments & Sutures|36
+Paediatric Surgery|22
+Trauma - Scores, Investigations and Assessment|20
+Trauma - Spinal, Thoracic and Abdominal Injuries|33
+Breast - Anatomy, Congenital and Benign Diseases|24
+Carcinoma Breast - Risk Factors and Types|16
+Investigations in Breast diseases|21
+Carcinoma Breast - Staging, Prognosis & Molecular Types|13
+Carcinoma Breast - Treatment|29
+Benign Lesions of Thyroid|24
+Thyroid Malignancies|27
+The Parathyroids|22
+The Adrenals|16
+Esophagus - Congenital, Motility & Inflammatory Disorders|26
+Esophagus - GERD & Carcinoma|19
+Stomach and Duodenum|28
+Carcinoma Stomach|20
+Metabolic & Bariatric Surgery|14
+Small Intestine|31
+Large Intestine|30
+Appendix|24
+Polyps and Colorectal Carcinoma|36
+Rectum|21
+Anus and Anal Canal|23
+Hernia|32
+Benign Conditions of Liver|31
+Benign Tumors of Liver|13
+Malignant Tumors of Liver|22
+Gall Bladder|30
+Bile Duct|14
+Spleen|17
+Endocrine Pancreas|16
+Congenital Anomalies and Acute Pancreatitis|23
+Chronic Pancreatitis|23
+Carcinoma Pancreas|22
+Congenital Diseases of Kidney and Urinary Calculi|24
+Infections and Tumors of Kidney|25
+Urinary Bladder and Ureters|23
+Prostate|21
+Urethra and Penis|17
+Testes and Scrotum|22
+Head Injury|22
+Oral Cavity & Salivary glands|30
+Burns|25
+Wound Healing, Tissue Repair & Scar|27
+Reconstructive Surgery|19
+Thorax & Lungs|29
+Ischemic Arterial Diseases|25
+Arterial Aneurysms, Dissections and Malformations|18
+Venous Diseases|26
+Lymphatic Diseases|12
+Skin Malignancies|30
+#Medicine
+Clinical examination|20
+Acid-Base Disorders|25
+General Principles of Endocrinology|13
+Disorders of Anterior Pituitary|16
+Pituitary Tumours and Sheehan's Syndrome|15
+Posterior Pituitary - ADH, Oxytocin & Diabetes Insipidus|15
+SIADH|9
+Thyroid Disorders - Clinical Features|21
+Thyroid Disorders - Management|13
+Multiple Endocrine Neoplasia|13
+Pheochromocytoma|14
+Cushing's Syndrome|16
+Adrenal Insufficiency and Hyperaldosteronism|16
+Diabetes Mellitus: Types, Clinical Features and Management|25
+Diabetes Mellitus: Complications and their Management|29
+Reproductive Endocrinology|14
+Disorders of Parathyroid and Calcium Homeostasis|22
+Obesity|13
+Hyperbilirubinemias and Tests of Liver Function|21
+Alcoholic Liver Diseases and NAFLD|13
+Viral Hepatitis|26
+Autoimmune Disorders of Hepatobiliary System|12
+Acute Liver Failure and Liver Transplantation|19
+Hemochromatosis and Wilson's disease|18
+Cirrhosis and Complications|24
+Peptic Ulcer Disease and Related Disorders|21
+Evaluation of Diarrhea|12
+Irritable Bowel Syndrome|15
+IBD - Clinical Features and Diagnosis|19
+IBD - Complications and Treatment|18
+Malabsorption Syndromes|25
+Other Gastrointestinal Conditions|12
+Large and medium vessel vasculitis|16
+Small vessel vasculitis|15
+Crystal Arthropathies|10
+Sjogren's Syndrome and Scleroderma|17
+Sarcoidosis|14
+Dermatomyositis and Related Disorders|16
+Seronegative Spondyloarthritides|17
+SLE and APS|22
+Rheumatoid Arthritis|20
+Asthma & COPD|24
+Pneumonia|20
+Interstitial Lung Diseases and pneumoconiosis|20
+Bronchiectasis and Lung Abscess|19
+Pulmonary Function Tests|11
+Respiratory Failure and ARDS|7
+Neoplasms of the Lung|13
+Sleep apnea|8
+Urine Analysis|14
+Chronic Kidney Disease|26
+Acute Kidney Injury|18
+Renal Replacement Therapy|24
+Cystic and Inherited Disorders of the Kidney|14
+Renal Tubular Disorders|14
+Vascular Diseases of Kidney|10
+Diagnosis of cardiovascular disorders|31
+ECG Basics|22
+Supraventricular Arrhythmias|22
+Ventricular Arrhythmias and Heart Blocks|23
+Valvular Heart Diseases|23
+Infective Endocarditis and Acute rheumatic fever|29
+Hypertensive Vascular Disease|16
+IHD - Presentation and Diagnosis|23
+IHD - Complications and Management|23
+Cardiomyopathy and Myocarditis|16
+Heart Failure|18
+Pericardial Diseases|13
+Pulmonary Hypertension|7
+Diseases of Aorta and Peripheral Arteries|11
+DVT and Pulmonary Embolism|18
+General Neurology, Brain Death, and GCS|18
+Seizures and Epilepsy|28
+Ischemic Stroke|26
+Brainstem Syndromes and Hemorrhagic Stroke|26
+Peripheral Neuropathy|15
+GBS and Other Immune-mediated Neuropathies|21
+Diseases of the Spinal Cord|18
+Myasthenia gravis and Other NMJ Disorders|16
+Multiple Sclerosis & Other Demyelinating Disorders|17
+Headache Disorders|20
+Movement Disorders|32
+ALS and Other Motor Neuron Diseases|11
+Ataxic Disorders|10
+Cranial Nerve Disorders|17
+Infections of the Nervous System|12
+Hypoproliferative Anemia|22
+Macrocytic Anemia|17
+Hemolytic Anemia|23
+Myeloproliferative Disorders and Aplastic Anemia|17
+Platelet Disorders|30
+Acute Leukemia|24
+Plasma Cell Disorders|18
+CML and CLL|14
+Lymphomas|28
+Coagulation Disorders|25
+Haemoglobinopathies|9
+Blood Bank & Transfusion Medicine|16
+HIV / AIDS - Epidemiology and Clinical Features|18
+HIV / AIDS - Management and Prophylaxis|21
+COVID 19 - Epidemiology and Clinical Features|13
+COVID 19 - Investigations|13
+COVID 19 - Treatment|13
+COVID 19 - Prophylaxis and Complications|14
+#Radiology
+Fundamentals of Imaging|17
+Radiation - Exposure and Protection|15
+Contrast Media and Patient Preparation|9
+Imaging Modalities - Identification|15
+Basics of Chest Imaging|15
+Chest Imaging - Lung Diseases|25
+Chest Imaging - Pleural and Mediastinal Conditions|12
+Chest Imaging - Cardiovascular Diseases|21
+Neuroimaging - Neurovascular Disorders, Trauma & CT Brain|12
+Neuroimaging - CNS Tumors, Infections & Neurocutaneous|20
+Neuroimaging - MRI Brain in Neurodegenerative & Other|14
+Head and Neck Imaging|6
+GI Imaging - Upper GI Disorders & Pneumoperitoneum|17
+GI Imaging - Lower GI Disorders|18
+Hepatobiliary and Pancreatic Imaging|23
+Renal Imaging|26
+Women's Imaging|15
+Musculoskeletal Imaging|26
+Radionuclide Imaging|21
+Radiotherapy|16
+Emergency and Interventional Radiology|9
+#Psychiatry
+Theories of Personality & Defense Mechanisms|26
+Symptoms and Clinical Manifestations in Psychiatry|13
+Assessment in Psychiatry|14
+Specific Treatment Modalities|22
+Neuropsychiatric Aspects of Systemic Disorders|14
+Schizophrenia|26
+Other Psychotic Disorders|10
+Delirium|9
+Dementia|17
+Amnestic and Other Neurocognitive Disorders|7
+Depressive Disorders|30
+Bipolar and Related Disorders|14
+Alcohol-Related Disorders|14
+Other Substance Use Disorders|15
+Anxiety Disorders|14
+Obsessive-Compulsive and Related Disorders|17
+Trauma and Stress-Related Disorders|13
+Personality Disorders|12
+Somatoform Disorders|7
+Factitious Disorders, Malingering and Criminality|7
+Dissociative Disorders|10
+Sleep Disorders|19
+Eating Disorders|13
+Impulse-Control Disorders|7
+Psychiatric Emergencies|12
+Normal Sexuality and Sexual Dysfunction|11
+Sexual Disorders and Sexual Abuse|9
+Intellectual Disability & Specific Learning Disorders|9
+Autism Spectrum Disorder|6
+Attention-Deficit Disorders and Disruptive Behaviour|10
+Neurodevelopmental Motor Disorders|8
+Special Areas of Childhood Mental Health|9
+Forensic Psychiatry|8
+#Dermatology
+Anatomy & Physiology of Skin|25
+Dermatopathology of Skin Lesions|12
+Morphology and Investigations of Skin Lesions|29
+Acne, Rosacea and Others|21
+Disorders of Hair and Nails|30
+Disorders of Skin Pigmentation|30
+Dermatitis|23
+Urticaria & Angioedema|14
+Reactive Skin Diseases and Drug Eruptions|13
+Papulosquamous Disorders|15
+Psoriasis|21
+Vesiculobullous Diseases|31
+Mycobacterial Infections|31
+Bacterial Infections|20
+Viral Infections|22
+Fungal and Protozoal Infections|29
+Arthropod and Parasitic Infections|17
+[Module 18 - title not visible, STI section]|16
+Non Syphilitic Sexually Transmitted Diseases|20
+Genodermatoses & Nutritional Disorders|22
+Connective Tissue Disorders|21
+Skin Malignancies|24
+Systemic Diseases and Skin|24
+#Anaesthesia
+History and Ethical Aspects of Anaesthesia|10
+Preoperative Evaluation|23
+CNS and CVS Monitoring in Anaesthesia|25
+Respiratory Monitoring in Anaesthesia|15
+Airway Devices|12
+Intubation|23
+Breathing Systems|13
+Anaesthesia Workstation|31
+BLS and PALS|20
+ACLS|24
+Ventilation and O2 Delivery Systems|10
+Depolarising Muscle Relaxants|25
+Non-Depolarising Muscle Relaxants|28
+Inhaled Anaesthetics - Properties, N2O and Halothane|25
+Inhaled Anaesthetics - Fluorinated, Inert, Therapeutic Gases|22
+IV Anaesthesia - Barbiturates, Benzodiazepines & Propofol|28
+IV Anaesthesia - Etomidate, Ketamine and Daycare Surgery|27
+Local Anaesthetics - General Properties|20
+Local Anaesthetics - Specific Drugs|24
+Regional Anaesthesia: Techniques|22
+Regional Anaesthesia: Complications and Contraindications|23
+Peripheral Nerve Blocks|12
+Anaesthetic Implication of Concurrent Diseases|32
+Paediatric and Obstetric Anaesthesia|26
+Complications of Anaesthesia|29
+#ENT
+Embryology of Ear and Malformations|12
+Anatomy of External Ear|18
+Anatomy of Middle Ear|23
+Anatomy of Mastoid|9
+Anatomy of Inner Ear|15
+Disorders of External Ear|20
+Disorders of Middle Ear|15
+Cholesteatoma and Types of CSOM|13
+CSOM - Treatment and Complications|17
+Otosclerosis|14
+Meniere's Disease|19
+Tumors of Ear|21
+Anatomy of Facial Nerve|17
+Facial Nerve Disorders|21
+Eustachian Tube|13
+Physiology of hearing and Tuning fork tests|19
+Audiometric tests and Special tests of hearing|19
+Anatomy of Nose|14
+Anatomy of Paranasal Sinuses|10
+Physiology of Nose and Paranasal Sinuses|8
+Epistaxis|12
+Congenital Anomalies of Nose and Disease of Nose|15
+Rhinitis|15
+Disorder of Nasal Septum and Nasal Polyposis|17
+Trauma of Nose and Face|17
+Tumors of Nose and PNS|13
+Sinusitis and its Complication|27
+Anatomy and Physiology of Pharynx|13
+Adenoids|11
+Tonsils|19
+Abscesses of Pharynx|16
+Nasopharyngeal Angiofibroma|12
+Nasopharyngeal Carcinoma|13
+Anatomy and Physiology of Larynx|17
+Stridor and Congenital Conditions of Larynx|10
+Voice and Speech Disorders|19
+Laryngeal Carcinoma|10
+Instruments|10
+#Ophthalmology
+Anatomy and Development of Eye|23
+Elementary Optics and Physiology of Vision|30
+Myopia and Hypermetropia|21
+Astigmatism and Errors of Accomodation|20
+Conjunctiva|29
+Sclera|15
+Basics of Cornea and Infectious Keratitis|25
+Non-infectious Disorders of Cornea|26
+Retinal vascular disorders and Retinal detachment|35
+Macular disorders, Retinal dystrophies, Vitreal disorders|31
+Lens - Introduction, Types of Cataract and Clinical Features|23
+Lens - Cataract Surgery, Complications and IOLs|22
+Glaucoma|34
+Uveitis - Anterior and Intermediate|18
+Uveitis - Posterior and Panuveitis|16
+Disorders of the Eyelid|22
+Disorders of Lacrimal Apparatus and Glands of the Eye|18
+Orbit Anatomy and Ocular Injuries|14
+Diseases of the Orbit|22
+Strabismus - Introduction, Symptomatology, Evaluation|21
+Strabismus - Types and Treatment|25
+Disorders of Visual Pathway and Pupillary Reflexes|24
+Disorders of Optic Nerve and Gaze Palsies|27
+Tumors of Eye|18
+Practical Ophthalmology|25
+Eye Signs in Systemic Disease|15
+Community Ophthalmology|11
+Instruments in Ophthalmology|23
+#FMT
+Skeletal and Dental Age Determination|18
+Race, Sex and Stature Determination|19
+Fingerprint and Tattoos|14
+BNS, BNSS, and BSA|26
+Death and Post-Mortem Changes|29
+Medico Legal Autopsy|12
+Mechanical Injuries|20
+Regional injuries|27
+Thermal Injuries|23
+Firearm Injuries and Blast Injuries|29
+Mechanical Asphyxia|26
+Drowning|12
+Sexual Offences and Abortion|22
+Childhood Violence, Infanticide and Starvation|15
+Poisoning: General Considerations|25
+Organophosphorus Poisoning|14
+Corrosives and Asphyxiants|22
+Alcohol Poisoning|16
+Inorganic Irritants - Metallic and Non-metallic|23
+Organic Irritants - Plant and Animal Poisons|26
+CNS - Narcotics and Deliriants|18
+#PSM
+History of Medicine|17
+Health Determinants and Indicators|18
+Concepts of Disease and Prevention|26
+Principles of Epidemiology|31
+Descriptive Epidemiology|17
+Analytical Epidemiology|33
+Experimental Epidemiology|19
+Basic Definitions in Infectious Disease Epidemiology|15
+Dynamics of Disease Transmission|20
+Principles of Immunization and Vaccination|23
+Vaccine Production and Storage|17
+Sterilization and Disinfection|23
+Screening|32
+Viral Respiratory Infections|18
+Bacterial Respiratory Infections|23
+Intestinal Infections|31
+Arthropod-Borne Infections|22
+Zoonotic Infections - Viral|18
+Zoonotic Infections - Bacterial & Parasitic|12
+STDs and Surface Infections|30
+NCD - Cardiovascular Diseases and Diabetes|21
+NCD - Cancer, Obesity and Blindness|18
+National Health Programmes I - NVBDCP|18
+National Health Programmes II - NLEP, NTEP & NACO|24
+National Health Programmes III - NIS, JSY, RBSK and Others|39
+Demography I: Cycle, Growth Rate, Age Pyramid|16
+Demography II: Demographic indicators|23
+Family Planning|21
+Preventive Obstetrics, Paediatrics and Geriatrics|27
+Energy Metabolism and Macronutrients|16
+[Module 31 - Micronutrients and Water..., count not visible]|0
+Food Quality and Processing|9
+Concepts of Sociology and Psychology|20
+Social Organization and Economics|24
+Water I: Sources and purification of water|28
+Water II: Disinfection of water|15
+Water III: Water Quality and Standards|22
+Environmental Meteorology|24
+Housing and Ventilation|14
+Light, Sound and Radiation|19
+Waste and Sewage Disposal|22
+Medical Entomology - Mosquitoes and Flies|22
+Medical Entomology - Ticks, Fleas and Mites|19
+Methods of Pest Control|19
+Biomedical Waste Management|23
+Disaster Management|20
+Occupational Health Diseases|16
+ESI and Factories Act|15
+Communication for Health Education|21
+Health Planning and Management|20
+Healthcare In India|24
+Healthcare in India - IPHS 2022 Update|11
+International Health|25
+Descriptive Statistics I - Probability and Data|24
+Descriptive Statistics II - Measures of Location|17
+Descriptive Statistics III - Measures of Dispersion|25
+Descriptive Statistics IV - Measures of Position|11
+Inferential Statistics|13
+Concepts in Hypothesis Testing|13
+Tests of Significance|21
+Correlational and Predictive Techniques|20
+Facets of Clinical Research and Biostatistics|18
+Mental Health|15
+Genetics and Health|14
+#Pathology
+Cellular Genetics, Adaptations and Injury|22
+Cell Death|24
+Intracellular Accumulations, Calcification, Cellular Ageing|15
+Acute Inflammation|24
+Inflammatory Mediators and Granulomatous Inflammation|23
+Tissue Repair|11
+Disorders of Hemodynamics and Hemostasis|20
+Modes of Inheritance|22
+Lysosomal and Glycogen Storage Diseases|16
+Chromosomal Disorders and Other Genetic Disorders|21
+Characteristics of Neoplasms and Epidemiology|18
+Molecular Basis of Cancer and Tumor Immunity|28
+Carcinogenesis, Paraneoplastic Syndromes and Tumor Markers|28
+Components of Immune System|20
+Hypersensitivity and Autoimmunity|14
+Immunodeficiency Syndromes|22
+Amyloidosis and Graft Rejection|19
+Microcytic Anemia|16
+Normocytic And Macrocytic Anemia|19
+Basics of Hemolysis and Intravascular Hemolysis|14
+Extravascular Hemolysis|28
+G6PD deficiency and Autoimmune Hemolytic Anemias|11
+Platelet Disorders|24
+Coagulation Pathway Disorders|16
+Blood Products and Transfusion Reactions|13
+Acute Lymphocytic Leukemia (ALL)|16
+Acute Myeloid Leukemia (AML)|21
+Hodgkin's Lymphoma|22
+Non Hodgkin Lymphomas: General Considerations|8
+Non Hodgkin Lymphomas: Low Grade|27
+Non Hodgkin Lymphomas: High Grade|16
+Multiple Myeloma and Plasma Cell Disorders|32
+MDS, Myeloproliferative Syndromes and Histiocytosis|29
+Leukopenia, Leukocytosis and Lymphadenitis|17
+Hypertensive Vascular Disease and Atherosclerosis|20
+Aneurysm and Dissection|11
+Vasculitis|19
+Vascular Tumors|14
+Heart Failure and Ischemic Disease|25
+Myocardial and Pericardial Diseases and Cardiac Tumors|22
+Congenital and Valvular Heart Disease|11
+Rheumatic Fever and Endocarditis|15
+Glomerular Diseases|24
+Tubulointerstitial, Vascular and Cystic Diseases|20
+Renal Tumors|23
+Lower Urinary Tract|11
+Female Genital Tract|22
+Male Genital Tract|28
+Alcoholic and Infectious Liver Disease|31
+Autoimmune and Metabolic Liver Disease|20
+Neoplasms of Liver and Biliary tract|16
+Gall Bladder and Pancreas|9
+Esophagus|21
+Stomach|27
+Small Intestine|12
+Large Intestine - Non-Neoplastic Conditions|14
+Large Intestine - Neoplastic Conditions|13
+Congenital anomalies, ARDS, Infections|21
+Obstructive and Restrictive lung diseases|20
+Lung tumors|12
+Pituitary, Parathyroids and Pancreas|14
+Thyroid Glands|21
+The Adrenals|16
+The Breast|30
+Developmental disorders, infections and tumors of bone|24
+Joints and soft tissue pathology|15
+Skin pathology|23
+Infective & Vascular CNS pathology|18
+Degenerative, Toxic & Metabolic CNS disorders|17
+CNS Tumours|20
+Peripheral nerves & Neuromuscular pathology|16
+#Microbiology
+General Microbiology|23
+Streptococci and Enterococci|20
+Staphylococci|15
+Corynebacterium, Listeria and Actinomyces|20
+Clostridium and Bacillus|21
+Mycobacteria Tuberculosis|13
+Other Mycobacteria|11
+Escherichia, Proteus and Klebsiella|16
+Shigella and Salmonella|14
+Vibrio and Campylobacterales|23
+Pseudomonas and Burkholderiales|15
+Haemophilus|12
+Misc Bacteria - Yersinia, Brucella, Bartonella, Legionella|22
+Gram Negative Cocci|17
+Rickettsia, Chlamydia and Mycoplasma|22
+Spirochetes|20
+General Properties of Viruses|15
+DNA Viruses|24
+Hepatitis|23
+HIV|11
+Myxoviruses and Rhabdoviruses|17
+Arboviruses and Picorna Viruses|19
+Misc Viruses - Rubella, Corona, Prions, Rota, Filo, Zika, Nipah|16
+Superficial and Systemic Mycoses|20
+Opportunistic Mycoses|13
+General Parasitology|15
+Protozoology - Amoebae, Ciliates & Flagellates|22
+Protozoology - Sporozoa|15
+Helminthology - Cestodes & Trematodes|17
+Helminthology - Nematodes|22
+Applied Microbiology|15
+Components of Immune system|22
+Structure and Functions of Immune System & Response|20
+Hypersensitivity|13
+Immune Disorders|11
+#Pharmacology
+Pharmacokinetics|25
+Pharmacodynamics|28
+Clinical Trials and Miscellaneous|22
+Pharmacokinetics - Calculations|12
+ANS Introduction & Parasympathomimetics|17
+Sympathomimetics|26
+Parasympatholytics|24
+Sympatholytics|23
+Drugs for Glaucoma|22
+Anti-Anginal Drugs|20
+Heart Failure Drugs|21
+Antihypertensive Drugs|26
+Diuretics|23
+Anti-Arrythmic Drugs|23
+Hypolipidemic Drugs|11
+Renin-Angiotensin-Aldosterone System|11
+Anti-diuretics|9
+Sedatives and Hypnotics|14
+Anti-epileptics I|27
+Anti-epileptics II|25
+Anti-psychotics|21
+Anti-manic Drugs|14
+Drugs for Parkinson's Disease|16
+Antidepressant and Antianxiety Drugs|26
+Opioids - Functions and Classification|20
+Synthetic Opioids|25
+Opioid Antagonists|13
+Alcohols|11
+Drugs for Alzheimer's and Other Neurodegenerative Disorders|11
+General Principles of Antimicrobial Therapy|12
+Antimalarial Drugs|17
+Sulfonamides, Quinolones and Urinary antiseptics|23
+Antimicrobials Acting on 30s Subunit|23
+Antimicrobials Acting on 50s Subunit|15
+Antiretroviral Drugs|26
+Penicillins|19
+Cephalosporins, Vancomycin and Carbapenems|18
+Miscellaneous Antimicrobials|11
+Anti-Protozoal agents and Anthelmintic drugs|24
+Antifungal Agents|25
+First Line Drugs for Tuberculosis|21
+Second Line Drugs for Tuberculosis|10
+Anti-leprosy drugs|11
+Anti-virals (Non-retroviral)|17
+Hypothalamus and Pituitary|11
+Thyroid and Antithyroid Agents|12
+Corticosteroids|21
+Osteoporosis and Calcium Metabolism|16
+Anti-Diabetic Drugs - Oral|18
+Anti-Diabetic Drugs - Injectable|19
+OCPs, Estrogens and Progestins|25
+Androgens and Drugs for Erectile Dysfunction|9
+Drugs Acting on Uterus|10
+NSAIDs|17
+Antimigraine and Antigout drugs|16
+Anti-rheumatoid drugs|10
+Anti-histamines|11
+Antiplatelets, Fibrinolytics and Antifibrinolytics|16
+Hematinics|13
+Anticoagulants|32
+Respiratory System|30
+Acid Peptic Disorders and Inflammatory Bowel Disease|21
+Anti-emetics and Drugs Affecting GI Motility|26
+Cell Cycle Specific Cytotoxic Drugs|27
+Non Cell Cycle Specific Cytotoxic Drugs|25
+Monoclonal Antibodies|23
+Interleukins, Growth Factors and Targeted Therapies|29
+#Physiology
+Homeostasis and cellular physiology|21
+Cellular messengers & Receptors|21
+Transport Across Cell Membrane|24
+Membrane Potentials|14
+Body Fluids|28
+Physiology of Nerve|34
+Muscle Physiology I|35
+Muscle Physiology II|14
+Synapse and Junctional Transmission|27
+Neurotransmitters|17
+Sensory Receptors|21
+Somatosensory Pathways|22
+Special Senses|21
+Motor Physiology - 1|38
+Motor Physiology - 2|20
+Basal Ganglia and Cerebellum|20
+Hypothalamus and Limbic System|13
+Higher Mental Functions|29
+Functional Anatomy (Respiratory)|13
+Lung Mechanics|18
+Alveolar Gas Exchange|15
+Gas Transport in Blood|20
+Lung Volumes and Lung Function Tests|18
+Respiratory Adaptations in Hypoxia, Anemia, Pressure|14
+Regulation of Respiration|30
+Vascular System and Regional Circulation I|18
+Vascular System and Regional Circulation II|21
+Cardiac Cycle and Cardiac Output|27
+Electrophysiology of the Heart|22
+Blood Pressure and Regulation|29
+Gastrointestinal Secretion and Hormones|30
+Digestion & Absorption|32
+GI Peristalsis and Motility|25
+GFR, Renal Blood Flow, and Renal Clearance|35
+Renal Tubular Functions, Urine Concentration and Dilution|32
+Acid-Base Balance, Renal Hormones and Micturition Reflex|25
+Pituitary and Thyroid|24
+The Pancreas|25
+The Adrenals|21
+Calcium Homeostasis|25
+Male Reproductive Physiology|28
+Female Reproductive Physiology|30
+Exercise Physiology|16
+#Biochemistry
+Chemistry of Carbohydrates, Amino sugars, Mucopolysaccharides|22
+Glycolysis and gluconeogenesis|30
+Glycogen metabolism and glycogen storage disorders|20
+HMP shunt pathway, Fructose, Galactose metabolism|11
+ETC and bioenergetics|18
+Krebs Cycle|20
+Amino acids: Basics|27
+Amino acid: Metabolism|23
+Amino acid: Metabolic disorder|28
+Protein structure and function|33
+Urea cycle and its disorders|14
+Lipids: Basics|14
+Fatty acid oxidation and ketogenesis|20
+Biosynthesis of fatty acids and Eicosanoids|23
+Metabolism of Acylglycerols and Sphingolipids|24
+Cholesterol Synthesis, Transport and Excretion|21
+Porphyrins and bile pigments|24
+Enzymes - Mechanism of Action & Clinical Importance|19
+Enzyme Kinetics and Regulation of Activity|20
+Fat soluble vitamins|17
+Energy releasing vitamins|20
+Hematopoietic and other vitamins|13
+Antioxidants & Minerals|14
+Basics of genetics - Nucleotide metabolism and its disorders|17
+DNA organization, replication and repair|28
+RNA synthesis, processing and modification|22
+Regulation of gene expression|12
+Molecular genetics, recombinant DNA & genomic technology|27
+#Anatomy
+Gametogenesis|19
+Pre-Embryonic Phase of Development|13
+Embryonic Phase of Development|16
+Placenta, Fetal Membranes and Twinning|14
+Pharyngeal arches, Skeletal & Muscular Systems|24
+Cardiovascular and Respiratory Systems (Embryology)|25
+Alimentary, Hepatobiliary, Pancreas and Spleen (Embryology)|21
+Face, Nose & Palate, Eye, Ear (Embryology)|14
+Nervous System and Endocrine Glands (Embryology)|18
+Urogenital System (Embryology)|19
+Cell Structure, Epithelia, Glands & Connective Tissue|26
+Bone, Cartilage & Muscular Tissue|15
+Nervous and Endocrine Systems (Histology)|13
+Cardiovascular, Lymphatic and Respiratory (Histology)|11
+Digestive, Hepatobiliary & Genitourinary (Histology)|22
+Skin & Special Senses, Eye and Ear (Histology)|17
+Anterior Abdominal Wall|12
+Abdominal cavity and Peritoneum|11
+GI Tract|17
+Hepatobiliary system, Spleen & Pancreas|23
+KUB & Adrenal Gland|25
+Internal and external genitalia|22
+Pelvis & Perineum|20
+Bones, Joints and Cartilage|30
+Muscles and Tendons|16
+Cardiovascular, Lymphatic and Nervous Systems|20
+Skin, Connective Tissue and Ligaments|13
+Osteology, Scalp and Face|27
+Deep fascia and Triangles of the neck|15
+Muscles, Neurovascular Anatomy of Head & Neck|24
+Glands of the Head and Neck|24
+Tongue and Palate|12
+Pharynx|9
+Larynx|17
+Cranial Nerves|21
+Meninges and dural venous sinuses|11
+Ventricular System and Subarachnoid Space|17
+Cerebrum|7
+White Matter of the Brain|16
+Basal Ganglia and Limbic System|6
+Diencephalon|12
+Brainstem|14
+Cerebellum|14
+Vascular supply of Brain|20
+Spinal Cord|15
+Upper Limb Bones and Joints|22
+Fossae and Spaces of the Upper Limb|15
+Breast|7
+Brachial Plexus and Nerves|31
+Muscles - Upper Limb|23
+Vessels - Upper limb|16
+Bones of the Lower Limb|15
+Joints of the Lower Limb|18
+Muscles of the Lower Limb|23
+Nerves & Vessels of Lower Limb|21
+Important Structures of Lower Limb|19
+General Anatomy of Thorax|15
+Thoracic Wall|21
+Mediastinum|13
+Diaphragm|9
+Heart|33
+Lungs and Pleura|23
+Vertebral Column|14

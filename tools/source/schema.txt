@@ -1,0 +1,1967 @@
+Abducens Nerve / 6th Cranial Nerve|6
+Abetalipoproteinemia|3
+Abnormal Uterine Bleeding / AUB|6
+Abnormalities of Gait|3
+Abortion|12
+Abrasion|5
+Abruptio Placentae|6
+Absence Seizures|9
+Acantholysis|6
+Acanthosis Nigricans|5
+Accommodation of the Eye|4
+Accomodative Squint|7
+ASHA|2
+ACE Inhibitors - Adverse Effects|6
+ACE Inhibitors - Uses|7
+Acetaminophen / Paracetamol|4
+Achalasia Cardia|11
+Achondroplasia|7
+Acidosis: Metabolic & Respiratory|25
+Acne Vulgaris|15
+Acoustic Neuroma - Clinical Features|8
+Acoustic Neuroma - Management|5
+Acrodermatitis Enteropathica / Zinc Deficiency|4
+Acromegaly|9
+Actinomyces|3
+AMTSL|1
+Active Transport|13
+Acute Diarrhea - Management|17
+Acute Inflammation - Cellular Events|13
+Acute Inflammation - Phagocytosis|6
+Acute Inflammation - Triggers & Vascular Events|5
+Acute Kidney Injury - Management|9
+Acute Kidney Injury - Pathophysiology & Clinical Features|13
+Acute Liver Failure|9
+Acute Lymphoblastic Leukemia / ALL|31
+Acute Myeloid Leukemia - Management|9
+Acute Myeloid Leukemia - Pathophysiology and Classification|33
+Acute Osteomyelitis|10
+Acute Pancreatitis - Complications|8
+Acute Pancreatitis - Management|20
+Acute Pancreatitis - Pathophysiology & Clinical Features|3
+Acute Promyelocytic Leukemia / APML|8
+ARDS|7
+Acute Tonsillitis|4
+Acyclovir|4
+Adaptive Immunity|9
+Addison's Disease|7
+Adenoid Hypertrophy|4
+Adenomyosis|3
+Adenovirus|1
+Adjustment Disorder|2
+Adrenal Insufficiency|15
+Adrenal Tumors / Incidentaloma|3
+Adrenaline / Epinephrine|16
+Adrenals - Anatomy|10
+Adrenergic Receptors|4
+ACTH|7
+Adverse Drug Reaction / ADR|6
+Age Related Macular Degeneration / ARMD|4
+Agranulocytosis|4
+Air & Amniotic Fluid Embolism|5
+Air Pollutants and Greenhouse Gases|9
+Albinism|4
+Albumin|3
+Alcohol Intoxication|17
+Alcohol Withdrawal|3
+Alcoholic Liver Disease - Pathophysiology & Clinical Features|12
+Alkalosis: Metabolic & Respiratory|12
+Alkaptonuria|6
+Alkylating Agents|4
+Allergic Rhinitis|4
+Alopecia|6
+Alopecia Areata|6
+Alpha 1 Antitrypsin Deficiency|6
+Alpha Agonists|8
+Alpha and Beta Error / Type I and II Errors|4
+Alpha Blockers - MoA & Uses|8
+Alport Syndrome|8
+Alzheimer's Disease - Clinical Features|6
+Alzheimer's Disease - Management|5
+Alzheimer's Disease - Pathophysiology|12
+Amebic Keratitis|3
+Ametropia, Anisometria, & Aniseikonia|4
+Amino Acids - Reactions, Tests & Derivatives|27
+Amino Acids - Structure and Classification|20
+Aminoglycosides - Adverse Effects|4
+Aminoglycosides - MoA & Uses|8
+Amiodarone|6
+Amnestic Disorders / Amnesia|8
+Amniocentesis & Chorionic Villus Sampling|4
+Amniotic Fluid Physiology|7
+Amphetamine|5
+Amphotericin B|10
+Amputations|6
+Amyloidosis|21
+Amyotrophic Lateral Sclerosis / ALS|12
+ANA Staining Pattern|1
+Anal Canal - Anatomy|3
+Anal Canal Carcinoma|7
+Anaphylaxis|11
+Anatomical Snuff Box|2
+Androgen Insensitivity Syndrome|5
+Androgens / Testosterone|9
+Anemia Mukt Bharat Programme|6
+Anemia of Chronic Disease|5
+Anemia Workup|33
+Anesthesia in OBG|16
+Aneurysms|22
+Angina - Stable, Unstable & Prinzmetal|9
+Angioedema|8
+ARBs|4
+Anion Gap|10
+Ankylosing Spondylitis|14
+Anorectal Abscess & Anal Fistula|6
+Anorexia Nervosa|5
+ANOVA / Parametric Tests|3
+Antenatal Care - Drugs & Vaccination|5
+Antenatal Care - NIPT, Triple Test, & Quadruple Test|6
+Antenatal Care - Normal Parameters & Clinical Signs|13
+Antenatal Care - Ultrasonography / USG|23
+Antenatal Care in Community|5
+Anterior and Central Hip Dislocation|3
+Anthrax|9
+Anthropometry|3
+Anti Anginal Drugs - Miscellaneous|4
+Anti Arrhythmic Drugs - Adverse Effects|7
+Anti Arrhythmic Drugs - Class I|8
+Anti Arrhythmic Drugs - Class II|3
+Anti Arrhythmic Drugs - Class III|5
+Anti Arrhythmic Drugs - Class IV|1
+Anti Glaucoma Drugs - Adverse Effects|9
+Anti Helminthic Agents|11
+Anti Influenza Drugs|4
+Anti Protozoal Drugs|11
+Anti Thyroid Drugs - Adverse Effects|3
+ATT - Adverse Effects|14
+ATT - MoA|10
+ATT - Second Line Drugs|6
+Anti-Androgens|4
+Antibiotic Sensitivity Testing|3
+Antibodies / Immunoglobulins - Classes|5
+Antibodies / Immunoglobulins - Structure|5
+Anticholinergics - Adverse Effects|5
+Anticholinergics - Uses|13
+Antiepileptics - Classification & MoA|9
+Antiepileptics - New Generation Drugs|7
+Antifungals - Adverse Effects|6
+Antifungals - MoA and Classification|7
+Antigen-Antibody Reactions|6
+Antihistamines|8
+Antimalarial Drugs|14
+Antimicrobials Mechanisms of Action|25
+Antiphospholipid Antibody Syndrome / APLA|10
+Antiplatelets|9
+Antipsychotics - Adverse Effects|22
+Antipsychotics - Atypical|14
+Antipsychotics - Typical|6
+Antiretroviral Drugs - Adverse Effects|19
+Antiretroviral Drugs - Classification|3
+Antiretroviral Drugs - MoA|7
+Antitussives|1
+Aortic Arches|2
+Aortic Dissection|11
+Aortic Regurgitation / AR|7
+Aortic Stenosis / AS|10
+Apgar Score|2
+Aplastic Anemia|10
+Appendicitis - Clinical Features|7
+Appendicitis - Management / Appendectomy|10
+Appendix - Anatomy|5
+Appetite Regulation and Obesity|20
+Arginine Vasopressin / ADH|11
+Arsenic Poisoning|10
+Arterial Blood Gas / ABG Analysis|16
+Arteriovenous Malformations / AVM|3
+Arthroplasty|4
+Ascaris lumbricoides|5
+Ascites|6
+Asherman Syndrome|1
+Aspergillosis|9
+Asphyxia - Hanging|9
+Asphyxia - Strangulation|9
+Asphyxia - Traumatic and Positional|6
+Aspiration Pneumonitis / Mendelson's syndrome|4
+Aspirin|9
+Asthma - Pathophysiology & Clinical Features|9
+Asthma - Management|25
+Astigmatism|9
+Ataxia Telangiectasia|7
+Atherosclerosis|11
+Atopic Dermatitis|8
+Atrial Fibrillation / AF|13
+Atrial Flutter|1
+Atrophic Rhinitis|9
+Atropine|13
+ADHD - Clinical Features|6
+ADHD - Management|4
+Atypical Antidepressants|6
+Auditory Pathway|3
+Autism Spectrum Disorder|5
+Autoantibodies|29
+Autosomal Dominant Disorders|19
+ADPKD|15
+Autosomal Recessive Disorders|12
+Ayushman Bharat - NHPM|2
+Azole Antifungals|11
+Azygos System of Veins|7
+B Cells - Properties|5
+Bacillus anthracis|6
+Bacteria - Physiology & Morphology|7
+Bacterial Toxins & Virulence Factors|17
+Bacterial Vaginosis|10
+Balanced Diet - RDA|15
+Balantidium coli|1
+Ballistics|13
+Barbiturate Poisoning|2
+Barbiturates - MoA & Uses|11
+Barium Studies|15
+Baroreceptors|11
+Barrett's Esophagus|7
+Barrier Contraceptives|7
+Bartonella|10
+Bartter's, Gitelman's & Liddle's Syndromes|4
+Basal Cell Carcinoma / Rodent Ulcer|17
+Basal Ganglia|17
+Basic Life Support / BLS|12
+Battered Baby Syndrome|3
+Bed Sore / Pressure Ulcer|3
+Benign Ovarian Tumors|5
+BPPV|2
+Benign Prostatic Hyperplasia / BPH|8
+Benzodiazepines - MoA & Uses|10
+Beriberi|1
+Berry Aneurysm and Subarachnoid Hemorrhage|12
+Beta 1,3 - Glucan Assay|1
+Beta 2 Agonists|10
+Beta Blockers - Adverse Effects|7
+Beta Blockers - Cardioselective|5
+Beta Blockers - Uses|8
+Beta Lactamase Sensitivity|5
+Bharatiya Nagarik Suraksha Sanhita / BNSS|2
+Bharatiya Nyaya Sanhita|29
+Biceps brachii|3
+Bile Duct Injury|6
+Bile Pigments, Bile Salts and Bile Acids|6
+Biliary Atresia|7
+Binocular Single Vision|2
+Biochemical Tests for Bacterial Identification|2
+Biomedical Waste Management - Segregation|14
+Biomedical Waste Management - Waste Treatment|15
+Bioterrorism Agents|1
+Bipolar Disorder|4
+Bishop's Score|2
+Bispectral Index|3
+Bisphosphonates|8
+Bladder Carcinoma|18
+Blast Injuries|4
+Bleomycin|2
+Blindness - Definitions & Causes|4
+Blood Groups|6
+Blood Pressure Regulation|13
+Blood Products - PRBCs, Platelets, FFP, Cryoprecipitate|16
+Blood Sample Collection|2
+Blotting Techniques|2
+Blowout Fracture|7
+Blunt Force Injuries|13
+Body Mass Index / BMI|8
+Bone Cysts|4
+Bone Marrow Biopsy|1
+Bone Metastasis|9
+Bone Tumors - Benign|9
+Brachial Plexus|6
+Brachytherapy|3
+Brain - Blood Supply|16
+Brain Abscess & Other CNS Infections|6
+Brain Death|7
+BERA & CERA|2
+Branchial Cyst|2
+Breast - Anatomy|9
+Breast Carcinoma - Chemotherapy & Hormonal Therapy|16
+Breast Carcinoma - IHC & Molecular tests|16
+Breast Carcinoma - Radiotherapy|5
+Breast Carcinoma - Risk Factors & Pathophysiology|21
+Breast Carcinoma - Screening & Followup|10
+Breast Carcinoma - Surgical Management|22
+Breast Carcinoma - TNM staging & Prognostic Indices|8
+Breast Carcinoma in-situ - LCIS & DCIS|9
+Breast Lump Evaluation - Mammography, USG & MRI|13
+Breastfeeding|7
+Breastmilk|11
+Breathing and Lung Mechanics|33
+Breathing Systems - Mapleson Circuits|10
+Breech Presentation|14
+Bronchiolitis / RSV|7
+Brown-Sequard Syndrome|6
+Brucellosis|5
+Brugada Syndrome|2
+Budd-Chiari Syndrome|5
+Bullous Pemphigoid|6
+Burkholderia|4
+Burkitt's lymphoma|12
+Burns - Classification, Clinical Features & Management|27
+Burns - Electrical & Chemical|10
+Calcineurin Inhibitors|3
+Calcium Channel Blockers - Adverse Effects|2
+Calcium Metabolism|13
+Campylobacter jejuni|6
+Candidiasis|15
+Cannabis & Its Derivatives|8
+Capnography|13
+Caput Succedaneum and Cephalhematoma|2
+Carbamazepine|8
+Carbapenems|4
+Carbon Monoxide Poisoning|11
+Carbonic Anhydrase Inhibitors|5
+Carcinogenesis|20
+Carcinogenesis - Carcinogens & Oncogenic Viruses|8
+Carcinoid Syndrome / Carcinoid Tumor|18
+Cardiac Arrest - Causes and Rhythms|2
+Cardiac Arrest - Management|12
+Cardiac Biomarkers|15
+Cardiac Disease in Pregnancy|24
+Cardiac Murmurs|29
+Cardiac Reflexes|4
+Cardiac Stress Tests|7
+Cardiac Tamponade|11
+Cardinal Movements of Labor|5
+CTG and Non Stress Test|5
+Cardiotoxic Drugs|2
+Cardiovascular Effects of Sympathomimetics|8
+Cardiovascular Parameters|10
+Cardiovascular System - Embryology|22
+Carotid / Glomus Tumor|13
+Carotid Artery & Branches|12
+Carpal Bones - Fractures & Dislocations|6
+Carpal Tunnel Syndrome|4
+Carrier Proteins|3
+Carriers and Reservoirs|5
+Cataract - Congenital|6
+Cataract - Senile|5
+Cataract Surgery - Complications|10
+Cataract Surgery - Procedures|8
+Catatonia|4
+Cauda Equina and Conus Medullaris Syndromes|7
+Cautery / Diathermy|3
+Cavernous Sinus Thrombosis / CST|8
+CD Markers|7
+Celiac Disease|11
+Cell Cycle and Cell Division|5
+Cell Cycle Specific Cytotoxic Drugs - MoA & Uses|8
+Cell Death - Apoptosis|12
+Cell Death - Necrosis|11
+Cell Death - Pyroptosis / Autophagy / Ferroptosis|5
+Cell Injury and Adaptations|17
+Cell Organelles|7
+Cellular Aging|5
+Cellular Membranes|5
+Central Retinal Vein Occlusion / CRVO|2
+Central Sleep Apnea|3
+Cephalopelvic Disproportion / CPD|2
+Cephalosporins - MoA & Uses|7
+Cerebellar Tracts|11
+Cerebellum - Anatomy & Histology|25
+Cerebral Palsy / CP|2
+Cerebrum - Brodmann's Areas|7
+Cerebrum - Lobes / Hemispheres|26
+Cerebrum - White Matter|8
+Cervical Carcinoma - Pathophysiology and Clinical Features|8
+Cervical Carcinoma - Staging|5
+Cervical Carcinoma - Treatment|4
+Cervical Incompetence|6
+Cervical Intraepithelial Neoplasia / CIN|7
+Cesarean Section|23
+Chancroid|7
+Chediak-Higashi Disease|3
+Chemoreceptors|13
+Chemotherapy Induced Emesis|6
+Chest CT - Identification of Structures|1
+Chest X-ray - Identification of Structures|4
+Chi Square Test / Non Parametric Tests|15
+Chikungunya|2
+Child Abuse / Battered Baby / Caffey Syndrome|7
+Child-Turcotte-Pugh Score & MELD Score|6
+Chlorination|10
+Chloroquine|6
+Choking|3
+Cholecystitis|8
+Choledochal Cysts|4
+Cholelithiasis & Choledocholithiasis - Complications & Management|12
+Cholelithiasis & Choledocholithiasis - Pathophysiology & Types|6
+Cholesterol Synthesis and Transport|7
+Cholinergic Receptors|4
+Cholinesterase Inhibitors|8
+Chorea, Dystonia, & Hemibalismus|12
+Choriocarcinoma|6
+Chromosomal Disorders|12
+Chromosomal Structure & Karyotyping|10
+Chronic Kidney Disease / CKD|32
+Chronic Lymphocytic Leukemia / CLL|17
+Chronic Myeloid Leukemia / CML|19
+COPD - Clinical Features|17
+COPD - Management|16
+Chronic Osteomyelitis|8
+Chronic Pancreatitis - Management|8
+Chronic Pancreatitis - Pathophysiology & Clinical Features|7
+Circle of Willis|5
+Cirrhosis|14
+Classification - Fungi|2
+Cleft Lip & Cleft Palate|13
+Clinical Tests in Ophthalmology|33
+Clinical Trials|10
+Clopidogrel|3
+Clostridium botulinum|4
+Clostridium difficile / Pseudomembranous Colitis|8
+Clostridium tetani|5
+Coagulation - Pathways, Clotting Factors & Deficiencies|10
+Coagulopathy - Workup|11
+Coarctation of Aorta|6
+Cocaine|8
+Coccidian Parasites|3
+Cognitive and Behavioral Therapy / CBT|8
+Colchicine|1
+Collagen Fibres|13
+Colonic Polyps - Types & Pathophysiology|9
+Colorectal Carcinoma - Management|24
+Colorectal Carcinoma - Pathophysiology and Clinical Features|16
+Communication for Health Education|5
+Community Acquired Pneumonia - Etiology & Clinical Features|10
+Community Acquired Pneumonia - Management|11
+Compartment Syndromes|7
+Competitive & Non-Competitive Inhibition|11
+Complement System|11
+Components of High Quality CPR|6
+Conduct Disorder|1
+Conductive Hearing Loss|1
+Confounding|5
+Congenital Adrenal Hyperplasia / CAH|23
+Congenital Diaphragmatic Hernia / CDH|9
+Congenital Hypothyroidism|11
+Congenital Melanocytic Nevus|2
+Congenital Renal Anomalies|12
+Congenital Rubella Syndrome / CRS|8
+Congenital Syphilis|11
+Congenital Toxoplasmosis|5
+Conjunctivitis - Bacterial|6
+Conjunctivitis - Viral|3
+Contact Dermatitis|10
+Contact Lens|2
+Contusion / Bruise|7
+Conversion Disorder|3
+Cord Prolapse|2
+Cornea - Anatomy|7
+Corneal Preservation|1
+Coronary Circulation|23
+Corpus Callosum|6
+Correlational Techniques and Regression|17
+Corrosives|11
+Corticosteroids - Adverse Effects|6
+Corticosteroids - MoA & Classification|13
+Corticosteroids - Uses|5
+Corynebacterium|10
+Cotrimoxazole|8
+Countercurrent Mechanism|8
+Couple Protection Rate|3
+Court of Law & Judiciary System in India|3
+COVID 19 - Epidemiology & Clinical Features|17
+COVID 19 - Prevention, Management & Complications|23
+Cranial Nerve Nuclei|9
+Craniopharyngioma|6
+Cricothyrotomy / Laryngotomy|3
+Cryptococcosis|4
+Cryptorchidism / Undescended Testis|7
+CSOM - Complications|2
+CTEV / Clubfoot|9
+Culture Media and Culture Methods|12
+Cushing's Syndrome|24
+Cyanide Poisoning|7
+Cyclophosphamide|4
+Cyclothymia, Dysthymia & Double Depression|3
+CYP Enzymes|3
+Cystic Fibrosis|18
+Cystic Kidney Diseases|8
+Cystoid Macular Edema / CME|3
+Cytogenetic Analysis|7
+Cytokines - Interleukins and Interferons|16
+Cytomegalovirus / CMV|15
+Cytoskeleton / Intracellular Proteins|2
+Cytotoxic Drugs - Classification|8
+D2 Antagonists|2
+Daily Fluid Intake & Losses|3
+Dapsone|5
+Day Care Surgery|4
+De Quervain's Tenosynovitis|1
+Dead Space and Physiological Shunt|6
+Decerebrate and Decorticate Rigidity|6
+Decompression Sickness|4
+Deep Cervical Fascia|3
+Deep Tendon Reflexes|7
+DVT - Pathophysiology & Clinical Features|10
+DVT - Prophylaxis & Management|8
+Definitions in Epidemiology|14
+Dehydration|4
+Delirium|10
+Delirium Tremens|3
+Delusional Disorders|8
+Dementia - Clinical Features|4
+Dementia - Pathophysiology|5
+Demographic Process & Cycle|11
+Dengue - Management|4
+Dengue - Pathophysiology & Clinical Features|5
+Dependency Ratio|5
+Depression - Clinical Features and Types|15
+Depression - Management|5
+Dermatomes and Root Values|11
+Dermatomyositis|19
+Dermatophytosis / Tinea|15
+Dermis - Anatomy|14
+Desmoid Tumor|1
+Developmental Dysplasia of Hip / DDH|8
+Diabetes Insipidus / DI|19
+Diabetes Mellitus - Macrovascular & Non-vascular Complications|8
+Diabetes Mellitus - Pathophysiology & Clinical Features|23
+Diabetes Mellitus - Workup|7
+Diabetic Ketoacidosis / DKA|14
+Diabetic Nephropathy|9
+Diabetic Neuropathy|6
+Diabetic Retinopathy|10
+Dialysis / Renal Replacement Therapy|23
+Diaphragm|9
+Diaphyseal Bone Tumors|3
+Diffuse Axonal Injury / DAI|4
+DiGeorge Syndrome|4
+Digoxin - Toxicity|8
+Dilatation & Curettage|5
+Dilated Cardiomyopathy|9
+Diphtheria - Clinical Features|3
+Diphtheria - Management|5
+Direct Thrombin Inhibitors|9
+Disaster Management - Response|6
+Discoid Lupus Erythematosus|3
+Disease Elimination and Eradication|5
+Disorders of Cell Mediated and Humoral Immunity|17
+Disorders of Thought|2
+DIC|11
+Dissociative Disorders|10
+Distant Metastasis Sites of Cancers|3
+Disulfiram / Disulfiram Like Reaction|4
+Diverticulosis & Diverticulitis|9
+DNA - Repair and its Defects|13
+DNA - Replication|11
+DNA - Structure and Organization|19
+Donovanosis / Granuloma Inguinale|10
+Dopamine Receptor Agonists - Parkinson's Disease|3
+Dose Response Curve|7
+Down's Syndrome|19
+DPP4 Inhibitors|2
+Drowning|12
+Drug Induced Parkinsonism|3
+Drug Interactions|28
+Drug Metabolism & Phase Reactions|7
+Drug Regulatory Schedules|2
+Drugs in Pregnancy - Anti Hypertensives|4
+Drugs in Pregnancy - Thyroid Disease|3
+Drugs in Renal Impairment|10
+Dry Eye|5
+DSM - 5 Criteria|6
+Dubin-Johnson, Crigler-Najjar, Rotor & Gilbert Syndromes|11
+Duchenne Muscular Dystrophy|6
+Duct Ectasia & Intraductal Papilloma|9
+Dyslipidemia|24
+Dysmenorrhea|2
+Dysphagia Lusoria|2
+Ear - Embryology|9
+Early Postmortem Changes|16
+Eating Disorders|13
+Ebola|2
+Ebstein's Anomaly|5
+Ebstein-Barr Virus / EBV|7
+ECG - Arrhythmias|35
+Echinococcus granulosus / Hydatid Cyst|15
+Eclampsia - Clinical features|3
+Eclampsia - Management|5
+Ectopic Pregnancy - Clinical Features & Pathophysiology|5
+Ectopic Pregnancy - Management|11
+Ectopic Pregnancy - Sites|4
+Ectopic Ureter|4
+Eczema|7
+Electroconvulsive Therapy / ECT|6
+Electroencephalography / EEG|16
+Electron Transport Chain|13
+Electrophoresis|7
+Emergency Contraception|8
+Employee State Insurance Act / ESI Act|9
+Endometrial Carcinoma|12
+Endometrial Hyperplasia|3
+Endometriosis - Clinical Features|5
+Endometriosis - Management|5
+Endometriosis - Pathophysiology|6
+Endophthalmitis|6
+Endotracheal Intubation - Methods & Uses|16
+Endotracheal Intubation - Tubes|6
+Entamoeba histolytica / Amoebiasis|12
+Enteral & Parenteral Nutrition / TPN|8
+Enteric Fever / Typhoid|9
+Enteric Nervous System|11
+Enterobius vermicularis|3
+Enterohemorrhagic E. coli / EHEC|2
+Enteropathogenic E. coli / EPEC|2
+Enterotoxigenic E. coli / ETEC|2
+Enveloped and Non-Enveloped Viruses|4
+Enzyme Inducers|3
+Enzyme Inhibitors|3
+Enzymes Properties and Kinetics|41
+Eosinophilic Granulomatosis with Polyangiitis / Churg Strauss|8
+Epidemiological Studies - Case Control|6
+Epidemiological Studies - Classification / Types|7
+Epidemiological Studies - Cohort|3
+Epidemiological Studies - Descriptive|6
+Epidemiological Studies - Ecological / Correlational|4
+Epidemiological Studies - Meta Analysis|2
+Epidemiological Studies - Randomised Control Trial|7
+EGFR Inhibitors|4
+Epidermis - Anatomy|30
+Epidermolysis Bullosa|5
+Epidural Anesthesia|20
+Epiglottitis|3
+Epiphyseal Bone Tumors|3
+Epiploic Foramen|0
+Episiotomy|5
+Epistaxis|13
+Eponymous Skin Lines|2
+ERCP & MRCP|9
+Erectile Dysfunction|11
+Erythema Multiforme|3
+Esophageal Carcinoma|14
+Esophageal Varices|9
+Esophagitis & Esophageal Perforation|17
+Essential Drugs|1
+Estrogen / HRT|19
+Ethambutol|2
+Ethanol Intoxication|5
+Ethmoidal Air Cells|3
+Etomidate|7
+Eustachian Tube & Its Disorders|14
+Evaluation of Syncope|8
+Ewing's Sarcoma|10
+Examination of Hip Joint|3
+Exercise Physiology|23
+Expected Date of Delivery / Naegele's Rule|1
+External Beam Radiotherapy / EBRT|3
+External Ear - Nerve Supply|6
+Extradural Hematoma / EDH|7
+Extraocular Muscles / EOM|9
+Eye - Clinical Examination|1
+Eye Movements|6
+Eyelid - Congenital Abnormalities|1
+Facial Nerve / 7th Cranial Nerve & Bell's Palsy|49
+Factories Act|6
+Factors Affecting Drug Absorption|6
+Fallopian Tube & Ovary - Anatomy|9
+Familial Adenomatous Polyposis / FAP|10
+Family|5
+Fat Embolism|3
+Fat Soluble Vitamins|14
+Fatty Acid Oxidation and Its Disorders|15
+Fatty Acid Synthesis|15
+Febrile Seizures|2
+Fed And Fasting State|8
+Femur - Anatomy|9
+Fentanyl|3
+Fertilization and Implantation|18
+Fetal Circulation|12
+Fetal Lung Maturity|3
+Fetal Position & Presentation|6
+Fetal Sexual Differentiation|2
+Fetal Skull|2
+Fibrates|3
+Fibrinolytics & Antifibrinolytics|10
+Fibroadenoma & Phyllodes Tumor|6
+Fibroid - Complications|9
+Fibroid - Management|8
+Fibroid - Pathophysiology & Clinical Features|10
+Fibrous Dysplasia|4
+Filariasis|13
+Finger Injuries|3
+Firearm Injuries|20
+First Stage of Labor|10
+Fixed Drug Eruption|3
+Flowmeters|3
+Fluid Mechanics|21
+Fluid Resuscitation|19
+Flukes - Lung, Liver & Blood|9
+Flumazenil|2
+FISH|1
+Fluorinated Anesthetic Agents|12
+Fluoroquinolones - Adverse Effects|5
+Fluoroquinolones - MoA & Uses|7
+Fluorosis|5
+FSGS|4
+Foley's and Malecot's Catheters|6
+Follicular Lymphoma|8
+Fontanelles|3
+Food Adulteration|2
+Food Poisoning / Gastroenteritis|5
+Foot Drop|3
+Foreign Body - GIT|1
+Foreign Body - Ocular|1
+Foreign Body - Respiratory|4
+Formulae in Ophthalmology|1
+Fournier's Gangrene|1
+Fracture - Casts|3
+Fracture - Mechanisms, Classification & Clinical Features|9
+Fracture External Fixation|3
+Fracture Healing|3
+Fracture Non-Union|7
+Fragile X Syndrome|4
+Frey's Syndrome & Bogard Syndrome|5
+Fronto Temporal Dementia - Pick's Disease|4
+Frozen Shoulder and Painful Arc Syndrome|3
+FESS|7
+Fundus Fluorescein Angiography / FFA|5
+G Protein Coupled Receptors / GPCRs|11
+G6PD Deficiency Anemia|12
+GABA Receptor Agonists & Antagonists|4
+Galactorrhea / Hyperprolactinemia|14
+Galactosemia|3
+Gallbladder Carcinoma|4
+Gallbladder Polyps|2
+Gangrene|2
+Gartner's Cyst & Bartholin's Cyst|2
+Gastrectomy / Bariatric Surgery|17
+Gastric Carcinoma - Classification & Pathophysiology|16
+Gastric Carcinoma - Management|6
+Gastric Emptying|5
+GERD|8
+Gastrointestinal Hormones|18
+Gastrointestinal Secretions|19
+GIST|7
+Gene Therapy|6
+General Management of Poisoning|11
+Generalized Anxiety Disorder / GAD|5
+Genetic Code|5
+Genital Prolapse - Clinical Features|8
+Genital Prolapse - Complications|2
+Genital Prolapse - Management|11
+Genital Ulcers|7
+Genitourinary Fistula|7
+Genitourinary System - Embryology|22
+Genomic Imprinting|1
+Geriatric Care|1
+Germ Cell Tumors|11
+Germ Layers & Its Derivatives|22
+Gestational Diabetes Mellitus / GDM|15
+Gestational Trophoblastic Neoplasia / GTN|8
+Giant Papillary Conjunctivitis|1
+Giardia lamblia|6
+Glasgow Coma Scale / GCS|11
+Glaucoma - Angle Closure|8
+Glaucoma - Congenital / Buphthalmos|5
+Glaucoma - Management|17
+Glaucoma - Open Angle|13
+Glaucoma - Pathophysiology|3
+Glaucoma - Secondary|9
+Glomerular Filtration & GFR|16
+Glossopharyngeal Nerve / 9th Cranial Nerve|5
+GLP Analogs|7
+Gluconeogenesis|8
+Glucose Transporters|9
+Glycogen Storage Disorders|13
+Glycogenesis|4
+Glycogenolysis|8
+Glycolysis|15
+Glycosaminoglycans / GAGs|8
+GnRH Agonists and Antagonists|3
+Goiter|3
+Gonadal Disorders & Hermaphroditism|9
+Gonorrhea|10
+Goodpasture's Syndrome|3
+Gout|21
+Graft Rejection and GVHD|5
+Granulomatous Inflammation|4
+Graphical Representation of Data|8
+Graves' Disease|16
+Grief Reaction|2
+Growth and Development|6
+Growth Hormone & Related Disorders|15
+Guillain-Barre Syndrome / GBS|15
+Hairy cell leukemia|8
+Half Life / T1/2|3
+Halothane|10
+Hand, Foot, and Mouth Disease|6
+Hashimoto's Thyroiditis|8
+HDI & PQLI|6
+Head Injury - Complications & Management|12
+Headache - Tension & Cluster|6
+Health Workforce|13
+Hearing Aids and Cochlear Implant|1
+Hearing Assessment / Audiology|15
+Heart - Borders, Surfaces and Relations|9
+Heart - Chambers|12
+Heart - Conduction System|13
+Heart Block|8
+Heart Failure - Management|25
+Heart Failure - Pathophysiology & Clinical Features|12
+Heart Sounds|19
+Heat - Exhaustion, Cramps and Stroke|5
+Helicobacter pylori|19
+HELLP Syndrome|3
+Hemangioma|13
+Hematologic Parameters|8
+Hematopoiesis|6
+Hematuria|7
+Heme Synthesis and Metabolism|11
+Hemoglobin|13
+HUS & TTP|14
+Hemophilia|17
+Hemorrhagic Stroke|5
+Heparin - MoA & Uses|7
+Hepatic Encephalopathy|6
+Hepatitis A & E|13
+Hepatitis B - Pathophysiology & Clinical Features|16
+Hepatitis B - Treatment|6
+Hepatitis B - Workup|22
+Hepatitis C|16
+Hepatitis D|4
+Hepatobiliary Anatomy|17
+Hepatocellular Carcinoma / HCC|22
+Hepatopulmonary & Hepatorenal Syndrome|3
+Hereditary Spherocytosis|14
+Hernia - Femoral|5
+Hernia - Inguinal|9
+Hernia - Specific Types|12
+Hernia Repair Surgery|5
+Herpes Simplex Virus / HSV|27
+Herpes Zoster|7
+Hesselbach's Triangle, Triangle of Doom & Circle of Death|3
+High Altitude|4
+High Risk Pregnancy|2
+High-Risk Infant|1
+Hill's Criteria for Causality|2
+Hip Joint|4
+Hirschsprung's Disease|10
+Histamine|4
+HIV / AIDS - Pathophysiology & Stages|16
+HIV / AIDS - Workup|9
+HIV / AIDS - Defining Illnesses and Opportunistic Infections|18
+HIV / AIDS - Epidemiology|12
+HIV / AIDS - Pediatric|9
+HIV / AIDS - TB / MAC|6
+HIV / AIDS - Treatment Guidelines|26
+HMP Shunt Pathway|4
+Hoarding Disorder|4
+Hodgkin's Lymphoma - Classification, Markers & Histopathology|28
+Hodgkin's Lymphoma - Management|5
+Homeostasis Regulation And Feedback Mechanisms|6
+Homocystinuria|5
+Hookworms|4
+Hormonal Contraceptives - Types & MoA|6
+Hormone Replacement Therapy / HRT|7
+Hormones - Receptors & Mechanism of Action|18
+Hormones - Structure and Classification|5
+Horner's Syndrome|7
+Hospital Acquired Pneumonia|2
+hCG|4
+Human Leukocyte Antigen / HLA|6
+HPV - Management|3
+HPV - Pathophysiology and Clinical Features|13
+Huntington's Disease|10
+Hybridoma|2
+Hydrocephalus|10
+Hydronephrosis|2
+Hydrops Fetalis|5
+Hymenolepis nana|3
+Hyper IgM Syndrome|3
+Hyperaldosteronism / Conn's Syndrome|11
+Hyperammonemia|5
+Hypercalcemia - Management|4
+Hypercalcemia - Pathophysiology & Clinical Features|12
+Hypercholesterolemia|13
+Hyperkalemia|6
+Hyperlipoproteinemias|8
+Hypermetropia|6
+Hyperparathyroidism|37
+Hypertension - Management|17
+Hypertension in Pregnancy - Pathogenesis and Classification|4
+Hyperthyroidism - Management|5
+Hyperthyroidism - Pathophysiology & Clinical Features|8
+Hypertrophic Cardiomyopathy / HCM|18
+Hypocalcemia|11
+Hypoglossal Nerve / 12th Cranial Nerve|6
+Hypogonadotropic Hypogonadism|5
+Hypokalemia|6
+Hyponatremia|3
+Hypopyon & Hyphema|4
+Hypospadias|3
+Hypothalamus|12
+Hypothermia|10
+Hypothesis Testing / Null Hypothesis|2
+Hypothyroidism - Clinical Features & Management|12
+Hypoxia|7
+Hysterectomy|5
+Hysterosalpingogram / HSG|7
+ICD Classification|2
+Iceberg Phenomenon|2
+Ichthyosis|7
+Indicators - Childhood Mortality|7
+Indicators - Fertility|8
+Indicators - Mortality, Morbidity and Disability|29
+Indomethacin|0
+Induction of Labor - Indications & Contraindications|6
+Induction of Labor - Techniques|7
+Infant of Diabetic Mother / IDM|7
+Hypertrophic Pyloric Stenosis / CHPS|11
+Infantile Squint|1
+Infections - Chlamydia|28
+Infections - Corynebacteria|9
+Infections - Escherichia coli|10
+Infections - Haemophilus|8
+Infections - Neisseria|20
+Infections - Pseudomonas|6
+Infections - Rickettsia|13
+Infections - Staphylococci|30
+Infections - Streptococci|12
+Infections - Vibrio cholerae / Cholera|24
+Infectious Mononucleosis|8
+Infective Endocarditis - Management|11
+Infective Endocarditis - Pathophysiology & Clinical Features|18
+Inferior Vena Cava / IVC|4
+Infertility - Causes|8
+Infertility - Management|5
+Infertility - Workup|12
+IBD - Extraintestinal Manifestations|11
+IBD - Management|22
+IBD - Pathophysiology & Clinical Features|23
+Inflammatory Breast Carcinoma|4
+Inflammatory Mediators - Prostaglandins & Leukotrienes|18
+Influenza|11
+Inguinal Canal - Anatomy|6
+Innate Immunity|8
+Inner Ear - Anatomy|15
+Inorganic Poisons - Thallium, Barium & Phosphorus|6
+Insecticides|14
+Insomnia|6
+Instrumental Delivery - Ventouse / Vacuum|8
+Instrumental Delivery - Forceps|5
+Insulin - Endogenous|30
+Insulin - Long Acting|5
+Insulinoma|7
+ICDS & Anganwadi Worker|3
+Integrated Vector Management|2
+Intercellular Connections|5
+Internal capsule|4
+Internuclear Ophthalmoplegia / INO|3
+Interstitial Lung Diseases / ILD|17
+Intervertebral Disc Prolapse|7
+Intestinal Obstruction|14
+Intra Ocular Lens / IOL|8
+Intracranial Tension / Pressure|3
+Intrauterine Contraceptive Devices / IUCD|13
+Intrauterine Death|10
+Intrauterine Growth Restriction / IUGR|2
+Intravenous / Intraosseous Cannulation|7
+Intravenous Pyelogram / IVP|5
+Intraventricular Hemorrhage|1
+Intussusception|5
+Ionizing Radiations|17
+Iron Absorption and Transport|16
+Iron Deficiency Anemia / IDA|20
+Iron Therapy|10
+Iron Toxicity|1
+Irritable Bowel Syndrome / IBS|17
+Ischemic Stroke - Management|7
+Ischemic Stroke - Pathophysiology & Clinical Features|12
+Ischemic Stroke - Risk Assessment and Prevention|4
+Isoniazid|6
+JSSK|1
+Japanese Encephalitis / JE|9
+Joints of Upper Limb|7
+Jugular Venous Pressure / JVP|12
+Juvenile Myoclonic Epilepsy / JME|6
+Kallmann's Syndrome|4
+Kangaroo Mother Care / KMC|1
+Kaposi's Sarcoma|8
+Kartagener's Syndrome / Primary Ciliary Dyskinesia|6
+Keloid & Hypertrophic Scar|6
+Keratitis - Fungal|8
+Keratoconus|2
+Keratopathies|6
+Keratoplasty|2
+Ketamine / Date Rape Drug|23
+Ketogenesis|6
+Kidney - Anatomy & Relations|22
+Klinefelter's Syndrome|3
+Klippel-Feil Syndrome & Sprengel Deformity|4
+Knee Injuries|14
+Knee Joint|8
+Koebner's Phenomenon|1
+Krebs Cycle / TCA Cycle|20
+Laceration|5
+Lactose Intolerance|3
+Langerhans Cell Histiocytosis / LCH|10
+Laparoscopic Instruments|3
+Laqshya|1
+Large for Gestational Age / LGA|4
+Larva Migrans|7
+Laryngeal Carcinoma - Management|5
+Laryngeal Carcinoma - Staging & Clinical Features|6
+Laryngeal Mask Airway / LMA|8
+Laryngeal Papilloma|2
+Laryngomalacia|3
+Laryngoscopy & Rhinoscopy|4
+Larynx - Cartilages, Membranes & Spaces|18
+Larynx - Muscles & Nerve Supply|16
+Late Postmortem Changes|10
+Latent Squint|1
+Laws of Physiology|8
+Laxatives|6
+Lead Poisoning|13
+Lead Time|2
+Legionella|7
+Leishmaniasis / Kala Azar|18
+Lennox Gastaut Syndrome|6
+Lepra Reactions|9
+Leprosy - Management|15
+Leprosy - Pathophysiology & Clinical Features|23
+Leptospira|5
+Lesch Nyhan Syndrome|3
+Leukoplakia|2
+Levator Ani / Pelvic Diaphragm|4
+Levels of Consciousness|2
+Levels of Prevention|15
+Lewy Body Dementia|2
+Lichenoid Reaction|1
+Ligaments of Ankle Joint|6
+Limbic System|8
+Lipids - Structure, Classification & Properties|11
+Lipoma|2
+Lipoproteins|13
+Listeria monocytogenes|2
+Lithium - Toxicity|11
+Lithium - Uses|6
+Liver - Adenoma, FNH, Hemangioma|16
+Liver - Angiosarcoma, Cholangiocarcinoma, & Hepatoblastoma|13
+Liver Abscess|7
+Localised Nerve Blocks|4
+Loop Diuretics - Adverse Effects|2
+Loop Diuretics - MoA and Uses|5
+Low Birth Weight|2
+Low Molecular Weight Heparin / LMWH|6
+Lower GI Bleeding|6
+Lower Limb - Blood Supply|4
+Lower Limb - Nerve Supply|15
+Lumbar and Sacral Plexus|3
+Lumbar Puncture|7
+Lung Abscess & Empyema|9
+Lung Carcinoma - Clinical Features & Management|16
+Lung Carcinoma - Types, Staging & Markers|20
+Lungs - Anatomy & Relations|13
+Lupus Vulgaris|4
+Lymph Nodes - Axillary|6
+Lymph Nodes - Cervical|5
+Lymph Nodes - Inguinal|0
+Lymphedema & Lymphangiosarcoma|13
+Lymphogranuloma Venereum / LGV|11
+Lynch Syndrome / HNPCC|9
+LSD (Lysergic Acid Diethylamide)|3
+Lysosomal Storage Disorders|40
+Macrolides|6
+Maculopapular Rash|7
+Major Histocompatibility Complexes / MHCs|5
+Malabsorption - Etiology, Clinical features & Workup|20
+Malakoplakia|1
+Malaria - Clinical Features|4
+Malaria - Epidemiology|6
+Malaria - Management|20
+Male Reproductive System - Anatomy|22
+Malignant Hyperthermia|7
+Malignant Melanoma|30
+Mallampati Score|2
+Malnutrition - Assessment|6
+Malnutrition - Types|2
+Management Methods in Health Programmes|10
+Mania and Hypomania|6
+Mantle Cell Lymphoma|9
+Maple Syrup Urine Disease / MSUD|4
+Marasmus & Kwashiorkor|6
+Marfan's Syndrome|5
+Massive Blood Transfusion|5
+Mastitis & Breast Abscess|8
+Mastocytosis|2
+Mastoid Surgery|11
+Maternal Mortality Ratio / MMR|5
+Maxillary Sinus Carcinoma|6
+Mean / Measures of Central Tendency|6
+Measles|15
+Meatoplasty|2
+Mechanical Ventilation|10
+Mechanisms of Drug Resistance|16
+Meckel's Diverticulum|12
+Meconium Aspiration Syndrome|3
+Median|10
+Median Nerve|9
+Mediastinal Mass|8
+Mediastinum|8
+Medical Devices|3
+Medical Gas Cylinders & Delivery Systems|13
+Medical Negligence|3
+Medical Termination of Pregnancy / MTP|12
+Medicolegal Autopsy|15
+Medulla|9
+Megaloblastic Anemia|15
+Melanocytic Nevi|6
+Membrane Potentials|39
+MPGN|3
+Membranous Nephropathy / MN|4
+Meniere's Disease - Clinical Features|7
+Meniere's Disease - Management|14
+Meninges|8
+Meningioma|9
+Meningitis - Management|11
+Menkes' Disease|6
+Menopause - Clinical Features|8
+Menstrual Cycle|12
+Menstrual Cycle - Irregularities|7
+Mental Illnesses - Legal Aspects & Related Acts|12
+Mental Status Examinations - MSE & MMSE|4
+Mercury Poisoning|5
+Mesenteric Cyst / Tillaux Sign|1
+Mesenteric Ischemia|3
+Mesonephric and Paramesonephric Duct|11
+Metabolic Syndrome|4
+Metaphyseal Bone Tumors|4
+Metatarsal Fractures & Dislocations|4
+Metformin|6
+Methadone|3
+Methanol Poisoning|5
+Methicillin Resistant Staphylococcus aureus / MRSA|3
+Methimazole / Carbimazole|1
+Methods of Communication|9
+Methods of Waste Disposal|7
+Methotrexate|17
+Metoclopramide|4
+Metronidazole|8
+Micronutrients - Deficiency|17
+Microscopy|2
+Microscopy and Culture - Acid-Fast Organisms|4
+Microscopy and Culture - Corynebacterium diphtheriae|3
+Microscopy and Culture - Escherichia coli|3
+Microscopy and Culture - Fungi|7
+Microscopy and Culture - Gram Stain|1
+Microscopy and Culture - Hemophilus influenzae|3
+Microscopy and Culture - Neisseria|8
+Microscopy and Culture - Pseudomonas aeruginosa|1
+Microscopy and Culture - Treponema pallidum|5
+Microscopy and Culture - Vibrio cholerae|3
+Microscopy and Culture - Viruses|7
+Micturition|4
+Mid Day Meal Program|1
+Midbrain|7
+Middle Ear - Ossicles|8
+Mifepristone|1
+Migraine|15
+Milestones - Age Specific / Cross Domain|4
+Milestones - Fine Motor|7
+Milestones - Gross Motor|3
+Milestones - Language Skill|1
+Milestones - Social & Adaptive|3
+Miliary Tuberculosis|3
+Minimal Change Disease / MCD|2
+Minimum Alveolar Concentration / MAC|5
+Misoprostol / PGE1 Analog|3
+Mission Indradhanush|2
+Mitochondrial DNA and its Disorders|8
+Mitochondrial Inheritance|2
+Mitral Regurgitation / MR|5
+Mitral Stenosis / MS|13
+Mode|7
+Molar Pregnancy - Complications|5
+Molar Pregnancy - Management|4
+Molar Pregnancy - Types|7
+Molluscum Contagiosum|4
+Mondor's Disease|1
+Monitoring and Surveillance|4
+Monoclonal Antibodies|29
+MGUS|2
+Morphine|10
+Mosquito - Aedes / Tiger Mosquito|6
+Mosquito - Anopheles|4
+Mosquito - Culex|2
+Mother and Child Health / MCH|7
+Motion Sickness|3
+Motorvehicle Injuries|7
+MRI Brain|7
+MRSA and VRSA|2
+Mucociliary Clearance|3
+Mucormycosis|4
+MALT Lymphoma / MALToma|10
+Mullerian Duct Anomalies|7
+Multifocal Atrial Tachycardia / MAT|1
+Multiple Endocrine Neoplasia / MEN Syndromes|25
+Multiple Myeloma - Management|9
+Multiple Myeloma - Pathophysiology & Clinical Features|39
+Multiple Sclerosis - Pathophysiology & Clinical features|14
+Multiple Sclerosis - Management|4
+Muscle - Classification|9
+Muscle - Microanatomy|24
+Muscle Contraction Mechanics / Excitation Contraction Coupling|20
+Muscle Fibers and Motor Unit|21
+Muscle Relaxants - Classification & MoA|13
+Muscles of Abdominal Wall|11
+Muscles of Arm|9
+Muscles of Back|8
+Muscles of Forearm|4
+Muscles of Gluteal Region|9
+Muscles of Hand|9
+Muscles of Leg|10
+Muscles of Mastication|4
+Muscles of Neck|1
+Muscles of Thigh|6
+Myasthenia Gravis|18
+Mycobacterium - Tuberculosis / Bovis|8
+Mycobacterium leprae|2
+Mycoplasma|6
+Myelodysplastic Syndromes|7
+Myeloproliferative Disorders|11
+Myocardial Infarction - Complications|13
+Myocardial Infarction - Diagnosis & Management|32
+Myocardial Infarction - Risk Factors & Pathophysiology|18
+Myocarditis|3
+Myopia - Clinical Features|7
+Myopia - Management|6
+Myotonic Dystrophy / MD|5
+Myringoplasty|2
+Myringotomy|1
+Myxedema Coma|3
+NADA's Criteria|1
+Naloxone|3
+Nasal Bone Fractures|6
+Nasal Cavity - Tumors|3
+Nasal Polyps|7
+Nasal Septal Perforation|2
+Nasal Turbinates|5
+Nasogastric Tube / Ryle's Tube|2
+Nasopharyngeal Angiofibroma - Clinical Features|7
+Nasopharyngeal Angiofibroma - Management|6
+NACO|4
+National Health Programmes|3
+National Immunization Schedule - India|8
+National Leprosy Eradication Program / NLEP|9
+POSHAN Abhiyaan|1
+NPCDCS|5
+National Tuberculosis Elimination Program / NTEP|18
+NVBDCP|13
+Neck of Femur Fracture - Management|5
+Necrotizing Enterocolitis / NEC|4
+Negative Predictive Value / NPV|3
+Nelson Syndrome|3
+Neonatal Jaundice|7
+Neonatal Seizures|3
+Nephrolithiasis / Renal Calculi|19
+Nephron - Structure and Function|17
+Nephrotic Syndrome|23
+Nephrotoxic Drugs|4
+Neprilysin Inhibitors - Sacubitril|2
+Nerve Fibers|28
+Nerve Impulse & Its Transmission|9
+Nerve Injuries - Lower Limb|8
+Nerve Injuries - Seddon's & Sunderland's Classification|4
+Nerve Injuries - Upper Limb|35
+Nervous System - Embryology|13
+Neural Tube Defects / NTD|16
+Neuroblastoma|15
+Neurocutaneous Syndromes|28
+Neurofibromatosis / NF|17
+Neuromyelitis Optica|3
+Neurotransmitters and Neuromodulators|34
+Newborn Care - Protocols|2
+Newborn Resuscitation|9
+Newborn Screening|6
+Nicotine|2
+Nipah|2
+Nitrates|10
+Nitric Oxide|6
+Nitrous Oxide / N2O|13
+Nocardia|3
+Nocturnal Enuresis and Encopresis|4
+Nominal / Ordinal / Interval / Ratio|7
+Non Cell Cycle Specific Cytotoxic Drugs|16
+NAFLD / NASH|4
+Non-Atopic Dermatitis|7
+Non-Depolarizing Muscle Relaxants - Adverse Effects|8
+Non-Depolarizing Muscle Relaxants - MoA & Uses|14
+Non-Hodgkin's Lymphoma / NHL|16
+Non-Inflammatory Polyneuropathies|10
+Non-Mendelian Disorders|5
+Normal Distribution|15
+Normal Pressure Hydrocephalus / NPH|2
+Nose & Paranasal Sinuses - Physiology|3
+Nose - Anatomy|12
+Notochord and its Derivatives|4
+NPCBVI|4
+NSAIDs - Adverse Effects|6
+NSAIDs - MoA & Uses|12
+Nucleases|3
+NRTIs|10
+Nutrition & Diet|7
+Nystagmus|5
+O2 Delivery Systems|6
+OCD - Clinical Features|5
+OCD - Treatment|2
+Obstetric Doppler|6
+Obstetric Instruments|9
+Obstetric Score|3
+Obstructed Labor|4
+Obstructive Jaundice|3
+Obstructive Sleep Apnea / OSAHS|5
+Occipitoposterior Position|3
+Occupational Lung Diseases - Anthracosis|6
+Occupational Lung Diseases - Asbestosis / Mesothelioma|13
+Occupational Lung Diseases - Silicosis|8
+Ocular & Orbital Injuries|10
+Ocular and Lacrimal Gland Tumors|20
+Oculomotor / 3rd Cranial Nerve|12
+Odds Ratio|4
+Olfactory Nerve / 1st Cranial Nerve|3
+Oligohydramnios and Polyhydramnios|6
+Omphalocele, Gastroschisis, and Bladder Exstrophy|7
+Onychomycosis|4
+Oogenesis|8
+Ophthalmia Neonatorum|1
+Opioids - Adverse Effects|17
+Opioids - Intoxication & Withdrawal|18
+Opioids - MoA & Classification|17
+Opioids - Uses|7
+OPSI|4
+Optic Nerve / 2nd Cranial Nerve|5
+Optic Neuritis|7
+Optical Coherence Tomography / OCT|3
+Oral Anti Diabetic Drugs - Adverse Effects|9
+Oral Cavity - Swellings|1
+Oral Cavity Carcinoma|4
+OCPs - Interactions & Contraindications|9
+OCPs - Mechanism of Action|7
+OCPs - Uses|6
+ORS / ReSoMal|7
+Orbit - Anatomy|1
+Orbital Cellulitis|3
+Organ of Corti|1
+Organophosphate Poisoning|17
+Oropharyngeal & Nasopharyngeal Airway|3
+Orphan, Me Too, and Counterfeit Drugs|4
+Orthopedic Instruments & Prosthetics|19
+Orthostatic / Postural Hypotension|7
+Osmotic Diuretics|3
+Osteoarthritis - Pathophysiology & Clinical Features|8
+Osteochondroma|7
+Osteoclastoma / Giant Cell Tumor|7
+Osteogenesis Imperfecta / OI|7
+Osteonecrosis / Avascular Necrosis|9
+Osteoporosis|20
+Osteosarcoma|11
+Otitis Media with Effusion / Glue Ear|8
+Otoacoustic Emissions / OAE|2
+Otosclerosis - Management|10
+Otosclerosis - Pathophysiology & Clinical Features|9
+Ovarian Carcinoma - Clinical Features|10
+Ovarian Carcinoma - Histopathology|14
+Ovarian Carcinoma - Management|5
+Ovarian Cysts|5
+Ovary - Structure & Function|8
+Oxazolidinones / Linezolid|3
+Oxygen Hemoglobin Dissociation Curve|10
+Oxytocin & its Analogs|11
+Paget's Disease of Bone|10
+Pain Sensations|16
+Pancoast Syndrome|3
+Pancreas - Histology|6
+Pancreatic Carcinoma|22
+Pancreatic Cystic Neoplasms|6
+Panic Disorder|5
+Pap Smear|10
+Parainfluenza / Croup|2
+Paralytic Squint|6
+Parapharyngeal Abscess|3
+Paraphilic Disorders|11
+Parasite Eggs|10
+Parasites - Classification & Morphology|3
+Parasitology - Hosts & Vectors|6
+Parasitology - Microscopy & Lab Findings|5
+Parathyroidectomy|9
+Parkinson's Disease|25
+Paronychia|1
+Parotid Abscess|3
+Parotidectomy|5
+Paroxysmal Nocturnal Hemoglobinuria / PNH|13
+PSVT - Management|12
+Partogram|9
+Parvovirus B19 / Fifth disease|4
+Passive Transport - Diffusion & Osmosis|15
+Patellar Fractures & Dislocations|5
+Patent Ductus Arteriosus / PDA|10
+Pathogenesis of Edema|3
+Pathogenesis of Thrombosis / Virchow's Triad|4
+Pathological Named Bodies|1
+PCOS - Clinical Features|6
+PCOS - Management|7
+Pearl Index|3
+Pediatric Basic and Advanced Life Support|6
+Pedigree Chart / Pattern of Inheritance|20
+Pellagra|10
+Pelvic Anatomy and Diameters|19
+Pelvic Fractures - Management & Complications|3
+PID - Etiology & Clinical Features|14
+PID - Investigations & Management|10
+Pemphigus Vulgaris|15
+Penetrative Injuries|6
+Penicillins - Adverse Effects|3
+Penicillins - MoA & Uses|8
+Penile Carcinoma|3
+Peptic Ulcer Disease - Management & Complications|16
+Peptic Ulcer Disease - Pathophysiology & Clinical features|16
+Pericardial Effusion|2
+Pericarditis|7
+Perineal Tear|3
+Perioperative Complications|6
+Perioperative Medications|17
+Perioperative Monitoring - CNS|9
+Perioperative Monitoring - CVS|8
+Peripheral and Central Venous Access|3
+Peripheral Arterial Disease - Clinical Features|7
+Peripheral Arterial Disease - Management|10
+Peripheral Blood Smear|8
+Peristalsis|8
+Pernicious Anemia / Autoimmune gastritis|9
+Personality Disorders|12
+Perthes Disease|2
+Pertussis / Infections - Bordetella|10
+Peutz-Jeghers Syndrome|5
+Pharyngeal Arches - Derivatives|18
+Pharyngeal Pouches - Derivatives|6
+Pharynx - Anatomy|21
+Phenylketonuria / PKU|10
+Phenytoin|14
+Pheochromocytoma|29
+Phobias|3
+Phosphodiesterase Inhibitors|6
+Phototherapy|8
+Phrenic Nerve|6
+Phrynoderma|2
+Physiological Buffers|6
+Physiology of Hearing|10
+Pilonidal Sinus|2
+Pituitary Apoplexy & Sheehan's Syndrome|9
+Pituitary Tumors|16
+Pityriasis Rosea|2
+Pityriasis Rubra Pilaris|2
+Pityriasis Versicolor|4
+Placenta - Morphological Abnormalities|4
+Placenta Accreta, Increta, and Percreta|1
+Placenta Previa - Etiology, Clinical Features & Grading|6
+Placenta Previa - Management|3
+Plague / Yersinia pestis|4
+Plant Poisons|20
+Plasmodium|8
+Pleomorphic Adenoma & Warthin's Tumor|5
+Pleural Effusion|6
+Pneumococci|7
+Pneumocystis jirovecii|7
+Pneumoperitoneum|8
+Pneumothorax|15
+Poison Testing / Identification|1
+Polio|16
+Polymerase Chain Reaction / PCR|10
+Pons|1
+Population Genetics|6
+Porphyrias|20
+Portal Hypertension|10
+Positive Predictive Value / PPV|6
+Positron Emission Tomography / PET|4
+PSGN|9
+Post Exposure Prophylaxis / PEP - HIV|6
+Post Herpetic Neuralgia|1
+Post Transcriptional Modification|10
+PTSD|6
+Posterior Hip Dislocation|6
+Posterior Urethral Valve|3
+Postmenopausal Bleeding|9
+Postmortem Rigidity / Rigor Mortis|5
+Postmortem Staining / Suggilation|7
+Postoperative Pain|2
+Pregnancy - Cardiovascular Changes|7
+Pregnancy - Hematological Changes|4
+Pregnancy - Hormonal Changes|8
+Pregnancy - Respiratory Changes|2
+Premature Ejaculation|3
+Prematurity|5
+Preoperative Fasting and Preparation|4
+Presbyopia|2
+Prescriptions|4
+Pressure Volume Loop|2
+Preterm Labor - Management|13
+Preterm Labor - Pathophysiology|5
+Primary Amenorrhea - Management|3
+Primary Amenorrhea - Pathophysiology and Clinical Features|6
+Primary Hemostasis|3
+Primary Level of Healthcare|25
+PSC & PBC|11
+Prion Disease|4
+Probability Value / p-value|14
+Progesterone|7
+Prokinetic Agents|5
+Prolactin|7
+Properties of Poisons|6
+Propranolol|3
+Proptosis / Exophthalmos|9
+Propylthiouracil|2
+Prostaglandin Analogs|16
+Prostate - Anatomy|3
+Prostate Carcinoma|15
+Protease Inhibitors|7
+Pseudogout|5
+Pseudomonas aeruginosa|4
+Psoas Abscess|1
+Psoriasis - Clinical Features|24
+Psoriasis - Management|10
+Psoriatic Arthritis|12
+Psychotherapy|1
+Pterygium & Pinguecula|4
+Ptosis - Clinical Features|6
+Ptosis - Management|2
+Pubertal Changes / Puberty|12
+Puerperal Changes|9
+Puerperal Complications|9
+Pulmonary Edema|2
+Pulmonary Embolism - Management|15
+PFTs - Flow Volume Loop / Curve|7
+PFTs / Spirometry & DLCO|22
+Pulmonary Hypertension|14
+Pulse|6
+Pupillary Defects - RAPD, Argyll Robertson, & Adie's Pupil|6
+Pupillary Pathway and Pupillary Reflexes|11
+Pure Tone Audiometry / PTA|5
+Pyruvate Dehydrogenase Complex|4
+qSOFA & Modified Shock Index|4
+QT Prolongation & Torsades de Pointes|17
+Quarantine and Isolation|6
+Quartiles, Deciles & Percentiles|8
+Quinsy / Peritonsillar Abscess|4
+Rabies - Investigations|2
+Radial Nerve|8
+Radiographic Contrast Media|9
+Radiology - Physics & Principles|1
+Range|1
+Ranula|1
+Rapid Cycling Disorder|3
+Rapid Sequence Intubation / RSI|5
+RPGN|4
+Rare Disorders of Amino Acid Metabolism|10
+Rasburicase & Pegloticase|2
+RBSK|1
+Raynaud's Phenomenon|9
+Reactive Arthritis|8
+Recombinant Interleukins & Interleukin Inhibitors|2
+Rectal Prolapse|3
+Recurrent Laryngeal Nerve Palsy|6
+Refeeding Syndrome|2
+Regulation of Gene Expression / Epigenetics|9
+Relative Risk, Attributable Risk, PAR|8
+Renal Absorption & Secretion|13
+Renal Angiomyolipoma|2
+Renal Blood Flow|12
+RFLP|2
+Restrictive Cardiomyopathy|4
+Retina - Cells and Layers|17
+Retinal Detachment|5
+Retinal Dystrophy|2
+Retinitis Pigmentosa|5
+Retinoblastoma - Clinical Features|4
+Retinoblastoma - Management|5
+Retinoblastoma - Pathophysiology|5
+Retractors|5
+Retrosternal Goiter|3
+Reversal of Anticoagulation|5
+Reversal of Neuromuscular Blockade|9
+Revised Jones Criteria|5
+Rhabdomyosarcoma|7
+Rhesus Isoimmunization|13
+Rheumatic Fever - Management|10
+Rheumatic Fever - Pathophysiology & Clinical Features|21
+Rheumatoid Arthritis - Articular Manifestations|11
+Rheumatoid Arthritis - Extra Articular Manifestations|16
+Rheumatoid Arthritis - Management / DMARDs|18
+Rhinitis|5
+Rhinosporidiosis|3
+Rhizopus|1
+Rickets - Non-Nutritional|7
+Rickets - Nutritional|15
+Rifampicin|12
+Rituximab|1
+RNA - Transcription and Translation|26
+Roseola Infantum|2
+Rotator Cuff|6
+Rotavirus|5
+Roth Spots|1
+Routes of Drug Administration|7
+Rubella|3
+SAFE Strategy|1
+Salivary Glands - Anatomy|13
+Salivary Glands Carcinoma|9
+Salmonella|7
+Salter-Harris Classification|1
+Sampling|10
+Sandfly|3
+Sarcoidosis|19
+Sarcomere|6
+Scabies - Clinical Features|10
+Scabies - Management|3
+Scalp|4
+Schizophrenia - Clinical Features|9
+Schizophrenia - Risk Factors & Prognostic Factors|3
+Schwannoma|2
+Sclera - Anatomy|4
+Scoliosis|13
+Scorpion and Other Animal Bites|3
+Scrub Typhus|7
+Sebaceous Cyst|1
+Sebaceous Gland|2
+Second Messengers|12
+Second Stage of Labor|4
+Secondary Amenorrhea|3
+Seizure Disorders & Status Epilepticus - Management|10
+SERMs|6
+SSRIs|12
+Semen Analysis|8
+Sensitivity & Specificity|13
+Sensorineural Hearing Loss|8
+Sensory Receptors|11
+Sentinel Lymph Node Biopsy / SLNB|6
+Sepsis / Septic Shock|5
+Septic Arthritis|5
+SNRIs|1
+Serotonin Syndrome|4
+Severe Acute Malnutrition / SAM|3
+SCID|4
+Sex Cord Stromal Tumors|2
+Sexual Abuse / Rape|21
+Sexual Maturity Rating / Tanner Staging|4
+SGLT2 Inhibitors|3
+Shaft of Femur Fracture|8
+Shigella dysenteriae|4
+Shock - Hypovolemic, Neurogenic, Cardiogenic & Obstructive|13
+Short Bowel Syndrome|5
+Sinusitis - Management|13
+Sjogren's Syndrome|9
+Skin - Embryology|3
+Skin Graft|8
+Skin Lesions - Histopathology|10
+Skin Lesions - Morphology|8
+Skin Lesions - Primary|5
+Skull - Bones and Sutures|10
+Skull Foramina|16
+Skull Fractures|11
+Small Intestine - Anatomy|12
+Snake Bite|6
+Sodium Nitroprusside|2
+Soft Tissue Sarcomas|7
+Somatostatin Analogs - Octreotide|2
+Spaces and Fossae of the Upper Limb|10
+Spectacles|4
+Spermatogenesis|23
+Sphingolipids, Phospholipids and Acylglycerols|18
+Spinal Cord Tracts|29
+Spinal Muscular Atrophy / SMA|2
+Spleen - Anatomy|9
+Splenectomy|6
+Splenomegaly & Hypersplenism|3
+Spondylosis and Spondylolisthesis|8
+Squamous Cell Carcinoma / SCC|17
+Stages of Sleep|17
+Staining & Fixation|16
+Standard Deviation|27
+Standard Error|5
+Staphylococcus aureus|16
+Statins|5
+Statistical Plots|8
+Status Epilepticus|3
+Steady State Concentration|3
+Stem Cells & Tissue Regeneration|10
+Steps of Disaster Management|7
+Sterilization & Disinfection|30
+SJS / TEN|6
+Stomach - Anatomy|12
+Streptococcus pyogenes|4
+Stress Incontinence|6
+Stridor|4
+Stroke - Brainstem Syndromes|17
+Stroke - TIA|5
+Strongyloides stercoralis|5
+Sturge-Weber Syndrome|6
+Sturm's Conoid|1
+SACD|3
+Subcenter|1
+Subcutaneous Mycosis|7
+Subdural Hematoma / SDH|7
+Subglottic Stenosis|1
+Substance Use Disorders - Clinical Features|9
+Substance Use Disorders - Management|1
+Substances Transported Across Placenta|2
+Succinylcholine - Adverse Effects|8
+Succinylcholine - MoA & Uses|12
+Sucralfate|2
+Suicide|7
+Sulfonamides|3
+Superior Mesenteric Artery Syndrome|4
+Superior Vena Cava / SVC|2
+Supports of Uterus|9
+Supracondylar Humerus Fracture|8
+Surfactant|9
+Surgical Blades|1
+Surgical Flaps|11
+Surgical Instruments - Forceps|10
+Surgical Positions|2
+Surgical Skin Incisions|3
+Surgical Wounds & Surgical Site Infections|3
+Sustainable Development Goals / SDG|2
+Suture Materials and Techniques|8
+Sympathetic Ophthalmitis|2
+Synapse|10
+SIADH|15
+Syndromic Management of STIs|6
+SLE - Lupus Nephritis|2
+SLE - Pathophysiology|10
+Systemic Mycosis|3
+Systemic Sclerosis / Scleroderma|25
+T Cells - Properties|12
+T Test / Parametric Tests|8
+Taenia Solium / Cysticercosis|5
+Takotsubo Cardiomyopathy|3
+Tendonitis, Synovitis and Tenosynovitis|6
+Tennis Elbow and Golfer's Elbow|3
+Tension Pneumothorax|5
+Teratogenic Drugs|8
+Testicular Carcinoma|15
+Testicular Torsion & Epididymo-orchitis|9
+Tetanus - Prophylaxis|2
+Tetracyclines|8
+Tetralogy of Fallot / TOF|12
+Thalamus|17
+Thalassemia|24
+Theophylline|5
+Therapeutic Drug Monitoring / TDM|1
+Therapeutic Index|4
+Thermal Injuries|19
+Thermometers|8
+Thiazide Diuretics - Adverse Effects|4
+Thiazide Diuretics - MoA & Uses|11
+Third Stage of Labor|4
+Thoracic Outlet Syndrome|7
+Thoracotomy & Thoracic Surgery|3
+Thymoma|3
+Thyroglossal Cyst|3
+Thyroid Carcinoma - Pathophysiology|23
+Thyroid Gland - Anatomy|8
+Thyroid Hormones - T3 & T4|16
+Thyroid Ophthalmopathy|8
+Thyroid Storm|5
+Thyroid Swelling Evaluation|11
+Thyroidectomy|17
+Tibial Fractures|4
+Ticks|6
+Tinea Capitis|4
+Tongue Papillae & Taste Sensation|4
+Tonsillectomy|3
+Tonsils - Anatomy|8
+Topical Antifungals|6
+TAPVC|4
+Total Body Water & Body Fluid Compartments|20
+Toxidromes - Anticholinergics|6
+Toxidromes - Cholinergics|12
+Toxoplasmosis|8
+Trace Minerals & Their Functions|4
+Tracheostomy|4
+Trachoma|8
+Transfusion - Complications|22
+Transfusion - Indications & Procedures|7
+Transient Tachypnea of Newborn|1
+Transmission of Communicable Diseases|12
+Transplantation - Heart|3
+Transplantation - Hematopoietic Stem Cells|3
+Transplantation - Immunosuppression|2
+Transplantation - Kidney|11
+Transplantation - Liver|19
+Transport Across Cell Membrane|2
+Transverse Lie|1
+Trauma - Abdomen|10
+Trauma - Flail Chest|2
+Trauma - Scores|5
+Trauma - Spinal Injuries|11
+Trauma - Urogenital|6
+Trauma Management & Damage Control Surgery|27
+Triage|5
+Trichomonas vaginalis|8
+Trichotillomania|3
+Trichuris trichiura|3
+Tricuspid Stenosis|0
+Tropical Pulmonary Eosinophilia|1
+Tryptophan Metabolism Disorders|3
+Tubectomy / Tubal Ligation|4
+Tubercular Otitis Media|1
+Tuberculosis - Abdominal|6
+Tuberculosis - Cutaneous|5
+Tuberculosis - Diagnosis|18
+Tuberculosis - Genital|8
+Tuberculosis - MDR-TB and XDR-TB|5
+Tuberculosis - Pulmonary Manifestations|7
+Tuberculosis - Renal|5
+Tuberculosis - Skeletal|13
+Tuberous Sclerosis / TS|10
+Tubes & Drains|8
+Tubotympanic CSOM|5
+Tumor Lysis Syndrome|3
+Tumor Markers|14
+Tuning Fork Tests|12
+Turner's Syndrome|6
+Twin Pregnancy - Complications|12
+Twin Pregnancy - Investigations|10
+Twin Pregnancy - Treatment|4
+Twin Pregnancy - Types|16
+Tympanic Membrane|10
+Tympanoplasty|6
+Type 1 Hypersensitivity|10
+Type 2 Hypersensitivity|5
+Type 4 Hypersensitivity|3
+Types and Forms of Memory|5
+Types of Blood Vessels|9
+Types of Calcification|3
+Types of Cartilage|12
+Types of Epithelium|17
+Types of Glands|11
+Types of Grafts|4
+Types of Immunity|3
+Types of Joints|16
+Types of Neck Dissection|2
+Types of Respiratory Failure|3
+Types of Screening|4
+Tyrosine Metabolism Disorders|13
+Ulcerative Keratitis / Corneal Ulcers|8
+Ulcers - Arterial, Venous, Neuropathic|4
+Ulnar Nerve|8
+Umbilical Artery|6
+UMN vs LMN Lesions|10
+Upper GI Bleeding|14
+Upper Limb - Blood Supply|16
+Urea Cycle & Its Disorders|18
+Ureter - Anatomy|7
+Ureteric Calculi|3
+PUJ Obstruction|4
+Urethra - Anatomy|5
+Urethral Stricture|3
+Urethritis - Gonococcal & Non-Gonococcal|10
+Urinary Bladder - Anatomy|7
+Urinary Incontinence|11
+Urinary Retention|5
+Urinary Tract Infections / UTI|24
+Urogenital Tract - Histology|9
+Urticaria|5
+Uterine Inversion|1
+Uterine Scar Dehiscence|1
+Uterus & Cervix - Anatomy|16
+Uveitis - Clinical Features|16
+Uveitis - Management|2
+Vaccine & Drug Storage|17
+Vaccine - BCG|10
+Vaccine - DPT|5
+Vaccine - Hepatitis B|3
+Vaccine - MMR|8
+Vaccine - Pneumococcus|2
+Vaccine - Polio|4
+Vaccine - Rabies|11
+Vaccine - Rotavirus|1
+Vaccines - Adverse Effects|5
+Vaccines - Contraindications|7
+Vaccines - Types|15
+Vacutainers|3
+VBAC|2
+Vaginal Infections|21
+Vagus Nerve / 10th Cranial Nerve|3
+Validity and Reliability of a Screening Test|3
+Valproate|15
+Vancomycin|3
+Varicella Zoster Virus / Chickenpox|20
+Varicose Veins - Clinical Features|6
+Varicose Veins - Management|10
+Vasculitis - Henoch-Schonlein Purpura|5
+Vasculitis - Kawasaki Disease|7
+Vasculitis - Microscopic Polyangiitis|6
+Vasculitis - Behcet's Disease|8
+Vasculitis - Giant Cell Arteritis & PMR|10
+Vasculitis - GPA / Wegener's|8
+Vasculitis - Polyarteritis Nodosa / PAN|7
+Vasculitis - Takayasu Arteritis|6
+Vaptans|5
+Ventilation|5
+V/Q ratio|4
+Ventricles of Brain|8
+Ventricular Septal Defect / VSD|10
+Ventricular Tachycardia / VT|8
+Verapamil|2
+Verruca Vulgaris|1
+Vertebral Fractures|13
+Vertebral Levels / Planes|18
+Vertebral Column - Anatomy|13
+Vesicoureteric Reflux / VUR|8
+Vesicovaginal Fistula / VVF|7
+Vibrio parahemolyticus|3
+Vigabatrin|3
+Viral Hemorrhagic Fevers|8
+Viral Hepatitis|17
+Viral Morphology|7
+Visual Acuity Assessment|5
+Visual Field Examination|3
+Visual Pathway and Visual Field Defects|25
+Vitamin A|27
+Vitamin B1 / Thiamine|12
+Vitamin B12 / Cobalamin|32
+Vitamin B2 / Riboflavin|3
+Vitamin B3 / Niacin|10
+Vitamin B6 / Pyridoxine|8
+Vitamin B7 / Biotin|4
+Vitamin B9 / Folic Acid|17
+Vitamin C Deficiency / Scurvy|12
+Vitamin D|12
+Vitamin K|6
+Vitiligo|7
+Vocal Cord Palsy|9
+Volume of Distribution / Vd|2
+Volvulus|9
+von Hippel-Lindau Disease / VHL|4
+von Willebrand Disease|11
+Vulval Carcinoma|8
+VIN|4
+Vaccine Vial Monitors / VVM|3
+Warfarin - Adverse Effects & Toxicity|4
+Warfarin - MoA & Uses|9
+Water & Milk Contamination|3
+Well's Criteria & Well's Score|3
+Wernicke-Korsakoff Syndrome|5
+Whipple's Disease|6
+Whipple's Procedure|5
+WHO Death Certificate|3
+WHO Drinking Water Quality Guidelines|14
+WHO Grading of Vitamin A Deficiency|8
+Widal Test|2
+Restless Leg Syndrome|5
+Wilms' Tumor|17
+Wilson's Disease|25
+Wiskott-Aldrich Syndrome|5
+Wound Healing|19
+WPW Syndrome, AVRT, & AVNRT|9
+X-Ray Special Views|3
+Xa Inhibitors|4
+Xeroderma Pigmentosum|4
+Yellow Fever|7
+Zenker's Diverticulum|4
+Zero Order & First Order Kinetics|8
+Zika|3
+Zollinger-Ellison Syndrome / Gastrinoma|16

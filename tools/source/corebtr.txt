@@ -1,0 +1,153 @@
+#ren|Renal and electrolytes|133|78|1
+Renal physiology, tubules, diuretics|78|79
+Glomerular diseases, AKI, CKD, acid-base|73|129
+#gi|GI and liver|108|49|0
+GI physiology, drugs, ascites, diarrhoea|54|69
+Polyps, IBD, liver diseases, hepatitis|55|96
+#res|Respiratory|123|92|1
+Respiratory physiology and spirometry|89|48
+ARDS, effusion, PE, infections, asthma, COPD|56|112
+ILD and carcinoma lung|24|37
+#end|Endocrine|142|109|0
+Diabetes|61|58
+Pituitary, adrenal and carcinoid|66|94
+Thyroid and parathyroid|27|52
+#cvs|Cardiovascular|187|110|1
+Arrhythmias and ECG|97|83
+Acute coronary syndrome and MI|27|32
+JVP, pulse, heart sounds, murmurs|43|55
+CVS graphs, cardiomyopathy, ARF|47|72
+Dyslipidaemia and heart failure|38|48
+Hypertension|6|29
+#psy|Psychiatry|140|97|0
+Basics of psychiatry|65|58
+Psychotic disorders, antipsychotics|27|51
+Mood disorders, antidepressants|32|69
+Anxiety and childhood psychiatry|23|76
+Sleep disorders and miscellaneous|25|52
+#hem|Haematology|173|107|0
+RBC disorders|96|97
+WBC disorders|62|81
+Platelets, coagulation, transfusion|70|87
+#rhe|Rheumatology|74|55|0
+Connective tissue diseases and arthritis|59|95
+Vasculitis, myopathy, miscellaneous|29|39
+#neu|Neurology|174|112|0
+Receptors, nerve fibres, thalamus, memory|60|34
+Basal ganglia, movement, headache, dementia|30|70
+Meningitis, demyelination, spinal cord|46|72
+Stroke and seizures|69|80
+Brain death|10|9
+#der|Dermatology|191|136|0
+Basics of skin, papulosquamous|57|57
+Infections, leprosy, STI|55|136
+Alopecia, vesicobullous, dermatitis, acne|49|92
+Pigmentation, malignancies, miscellaneous|44|76
+#sur|Surgery|575|263|0
+General surgery (with orientation)|90|116
+Trauma and burns|110|162
+Thyroid and parathyroid|52|71
+Breast|48|79
+Vascular surgery, wounds, grafts|40|97
+Urology|38|94
+GI surgery|111|185
+Hepatobiliary surgery|44|90
+Pancreas and hernia|28|70
+Transplant surgery|9|11
+#pat|General pathology|66|52|1
+Cell injury and miscellaneous|45|82
+Neoplasia|32|40
+#imm|Immunology|38|41|1
+Basics of immunology|51|44
+Immunodeficiency and transplant|21|35
+#ane|Anaesthesia|107|77|0
+Airway and other instruments|71|63
+Pharmacology in anaesthesia|29|84
+Regional, capnography, pre-op, ventilation|41|79
+BLS, ACLS, NRP|24|26
+#obg|Obstetrics and gynaecology|578|335|0
+Anatomy, prolapse, menstrual physiology|55|74
+Mullerian anomalies, infertility, amenorrhoea|61|105
+AUB, endometriosis, PCOS|43|79
+Urogynaecology and gynae-oncology|58|122
+Contraception|44|78
+Basics of obstetrics|52|102
+Early pregnancy complications|59|74
+Medical diseases in pregnancy|36|91
+Twins, Rh isoimmunisation, IUGR|28|52
+Placenta, APH, fetal monitoring, pelvis|104|69
+Labour and its complications|0|134
+#ped|Paediatrics|251|155|0
+Neonatology|109|121
+Growth and nutrition|42|66
+Genetics and congenital heart disease|63|89
+Cystic fibrosis, pneumonia, GI|47|77
+Miscellaneous and milestones|30|103
+#pha|General pharmacology|73|51|1
+General pharmacology|40|68
+ANS and anticancer drugs|70|54
+#psm|Community medicine|399|139|0
+Epidemiology|100|179
+Biostatistics|56|130
+Vaccines|46|98
+Demography|25|50
+Nutrition|12|46
+Health programmes|54|102
+Environment|25|67
+Miscellaneous|41|57
+#rad|Radiology|135|101|0
+General radiology|84|48
+GI, hepatobiliary and GU radiology|62|80
+Thoracic and neuroradiology|71|115
+Radiotherapy and nuclear medicine|34|35
+#mic|Microbiology|466|229|0
+Bacteriology|145|199
+Antimicrobials, tuberculosis, ATT|47|72
+Vector-borne diseases and mycology|54|163
+Virology|55|96
+HIV, ART and parasitology|60|147
+General microbiology, sterilisation|19|56
+#oph|Ophthalmology|173|133|0
+Cornea, sclera, lens, cataract|81|83
+Uveitis and glaucoma|33|47
+Neuro-ophthalmology|32|51
+Retina|57|71
+Conjunctiva, orbit, squint|73|69
+Refractive errors|22|38
+#ent|ENT|210|144|0
+Ear anatomy|62|29
+Pathologies of ear|84|129
+Facial nerve|12|19
+Nose and paranasal sinuses|41|78
+ENT trauma, infections, tonsils|40|28
+Neck spaces, larynx, vocal cord palsy|18|71
+Oral cavity and salivary glands|24|32
+#ort|Orthopaedics|155|118|0
+Clinical tests and nerve injuries|50|70
+Fractures|118|88
+Bone infections, spine, bone tumours|51|77
+Metabolic bone, paediatric orthopaedics|49|56
+Miscellaneous|11|32
+#fmt|Forensic medicine|221|156|0
+Injuries and ballistics|68|64
+Asphyxia, thanatology, autopsy|49|62
+Medical law and sexual offences|53|83
+Identification and toxicology|82|190
+#phy|General physiology|41|38|1
+Body fluids, nerve and muscle|47|45
+Cell, cytoskeleton, exercise|34|47
+#bio|Biochemistry|267|188|0
+Basics of metabolism|72|52
+Carbohydrate and lipid metabolism|66|120
+Protein metabolism and minerals|56|93
+Enzyme kinetics and vitamins|40|118
+Molecular biology|89|150
+#ana|Anatomy|241|164|0
+Neuroanatomy|79|101
+Head and neck|35|56
+Embryology|94|72
+Thorax|19|35
+Upper limb|29|37
+Abdomen and pelvis|29|52
+Lower limb, histology, osteology|69|103
+Cadaveric sections|7|9
