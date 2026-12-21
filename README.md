@@ -9,7 +9,7 @@ Static site, no build step, no server, no tracking. Progress stays in the phone'
 - **Today**: pick the day's page in the morning (at most four cards), then see one step at a time with a timer.
 - **Subjects**: every topic with three marks: video, recall, questions. Marrow modules are listed by how often their topics are asked.
 - **Plan**: four rounds, the next seven days, exam countdowns. Dates move by themselves when a day is missed.
-- **More**: mistakes list, most asked topics, rules, settings, backup.
+- **More**: mistakes list, important topics with ticks, rules, settings, backup.
 
 ## The plan
 

@@ -33,7 +33,7 @@
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
   const isSun = s => parse(s).getDay() === 0;
-  const st = (kind, label, min, q) => ({ kind, label, min: Math.max(5, Math.round(min)), q: q || 0 });
+  const st = (kind, label, min, q, mod) => ({ kind, label, min: Math.max(5, Math.round(min)), q: q || 0, mod });
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   /* Every card of every phase, in order. order = subject order, speed = video speed. */
@@ -41,7 +41,7 @@
     const order = (set.order && set.order.length === D.blocks.length) ? set.order : ORDER, sp = set.speed || 1.25;
     const B = Object.fromEntries(D.blocks.map(b => [b[0], b])), out = { a: [], b: [], f: [], c: [] };
     const card = (ph, id, blk, title, steps) => out[ph].push({ id, ph, blk, title, steps });
-    const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3]);
+    const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3], m[0] + '|' + m[1]);
     const modsOf = (blk, tier) => D.mods.filter(m => m[4] === blk && m[5] === tier).map(modStep);
     // Cuts one subject's long list of steps into sittings of about two and a half hours.
     const sittings = (ph, k, steps, title, pre) => {

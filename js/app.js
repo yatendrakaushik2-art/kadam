@@ -21,8 +21,8 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true } catch (e) { saveOk = false; toast('Could not save on this phone. Take a backup from More.') } };
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 
-  let cards, byId;
-  const rebuild = () => { cards = P.build(D, S.set); byId = {}; Object.values(cards).flat().forEach(c => byId[c.id] = c) };
+  let cards, byId, modKey;    // modKey: Marrow module -> the step that covers it
+  const rebuild = () => { cards = P.build(D, S.set); byId = {}; Object.values(cards).flat().forEach(c => byId[c.id] = c); modKey = {}; Object.values(cards).flat().forEach(c => c.steps.forEach((x, i) => { if (x.mod) modKey[x.mod] = c.id + '#' + i })) };
   rebuild();
 
   /* ---------- small helpers ---------- */
@@ -137,7 +137,7 @@
       + L.map(c => '<div class="row"><span class="grow">' + esc(c.title) + '</span><span class="marks">' + c.steps.map((s, i) => mk(c.id, i, c.title + ', ' + s.kind)).join('') + '</span></div>').join('') + '</div>'
       + rounds.map(([p, n]) => { const [d, a] = prog(k, p); return '<div class="set"><span>' + n + '</span><b>' + d + ' of ' + a + ' steps</b></div>' }).join('')
       + '<h2>Marrow, all ' + M.length + ' modules</h2><p>Every one is planned before INI-CET. The groups only show the order.</p>'
-      + [[1, 'In the second round'], [2, 'In the third round'], [3, 'At the end of the third round']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + g.map(m => '<div class="topicrow"><span>' + esc(m[2]) + '</span><b>' + (m[3] || '?') + '</b></div>').join('') + '<br>' : '' }).join('') + '</div>';
+      + [[1, 'In the second round'], [2, 'In the third round'], [3, 'At the end of the third round']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + '<div class="' + COL[k] + '">' + g.map(m => { const q = modKey[m[0] + '|' + m[1]]; return '<div class="row"><span class="grow">' + esc(m[2]) + '<br><small>' + (m[3] ? m[3] + ' questions' : 'question count not read') + '</small></span><button class="mk' + (S.done[q] ? ' on' : '') + '" data-d="' + q + '" aria-pressed="' + !!S.done[q] + '" aria-label="' + esc(m[2]) + ' done"><i></i></button></div>' }).join('') + '</div><br>' : '' }).join('') + '</div>';
     $('#bk').onclick = () => { sub = null; draw(true) };
     app.querySelectorAll('[data-d]').forEach(x => x.onclick = () => { const q = x.dataset.d; if (S.done[q]) delete S.done[q]; else S.done[q] = today(); save(); x.classList.toggle('on'); x.setAttribute('aria-pressed', !!S.done[q]) });
   }
@@ -153,6 +153,7 @@
     const nice = d => dt(d, { day: 'numeric', month: 'short' });
     app.innerHTML = '<div class="page"><h1>Plan</h1><p>Miss a day and nothing turns red. The next day simply carries on, and these dates move.</p><ol class="path">'
       + P.PHASES.map((p, i) => { const e = w.ends[p.id], late = e && p.id === 'a' && e > '2027-01-31'; return '<li class="' + (p.id === cur ? 'cur' : '') + '"><span class="tile ' + ['aqua', 'mango', 'guava', 'jamun'][i] + '">' + (i + 1) + '</span><div><b>' + p.name + '</b><span>' + p.what + '</span><span>' + (cards[p.id].every(c => P.isDone(c, S.done)) ? 'Finished' : e ? 'Ends about ' + nice(e) + (late ? ', a little after January' : '') : 'Will not fit before INI-CET at this pace. Do the first cards of each day; the most asked work comes first.') + '</span></div></li>' }).join('') + '</ol>'
+      + '<h2>Finished so far</h2>' + (() => { const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['Marrow modules', md, D.mods.length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
       + '<h2>Next 7 days</h2>' + w.days.slice(0, 7).map(d => '<div class="wk"><time>' + dt(d.date, { weekday: 'short', day: 'numeric' }) + '</time><div>' + (d.off ? 'Day off' : [...new Set(d.ids.map(id => headOf(cardOf(id, d.date))))].map(esc).join(', ') || 'Free') + '</div></div>').join('')
       + '<h2>Exams</h2>' + EXAMS.map(([k, n, df, note]) => { const v = S.set.exams[k] || df, g = v && daysTo(v); return '<div class="exam"><span>' + n + '</span><b>' + (v ? (g > 0 ? g + ' days' : g === 0 ? 'Today' : 'Done') + (note && !S.set.exams[k] ? ', ' + note : '') : note) + '</b></div>' }).join('') + '</div>';
   }
@@ -161,7 +162,7 @@
   function vMore() {
     const pages = { mist: vMist, imp: vImp, how: vHow, set: vSet };
     if (sub && pages[sub]) return pages[sub]();
-    app.innerHTML = '<div class="page"><h1>More</h1>' + [['mist', 'My mistakes', S.log.length + ' saved', 'guava'], ['imp', 'Most asked topics', 'Marrow important topics, ranked', 'mango'], ['how', 'How this plan works', 'The rules on one page', 'mint'], ['set', 'Settings and backup', 'Hours, days off, order, exam dates', 'sky']].map(([k, n, t, c]) => '<button class="row ' + c + '" data-k="' + k + '"><span class="tile"></span><span class="grow"><b>' + n + '</b><small>' + t + '</small></span></button>').join('') + '</div>';
+    app.innerHTML = '<div class="page"><h1>More</h1>' + [['mist', 'My mistakes', S.log.length + ' saved', 'guava'], ['imp', 'Important topics', 'Tick the ones you have completed', 'mango'], ['how', 'How this plan works', 'The rules on one page', 'mint'], ['set', 'Settings and backup', 'Hours, days off, order, exam dates', 'sky']].map(([k, n, t, c]) => '<button class="row ' + c + '" data-k="' + k + '"><span class="tile"></span><span class="grow"><b>' + n + '</b><small>' + t + '</small></span></button>').join('') + '</div>';
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sub = b.dataset.k; draw(true) });
   }
   const back = '<button class="back" id="bk">Back</button>', wireBack = () => $('#bk').onclick = () => { sub = null; draw(true) };
@@ -170,10 +171,11 @@
     wireBack(); app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const r = S.log.splice(+b.dataset.x, 1)[0]; save(); draw(); toast('Removed', () => { S.log.push(r); save(); draw() }) });
   }
   function vImp() {
-    app.innerHTML = '<div class="page">' + back + '<h1>Most asked topics</h1><p>The number is how many Marrow questions touch the topic, across all subjects. It is a guide to what matters, not a set to solve.</p><input class="field-in" id="q" type="search" placeholder="Search a topic" aria-label="Search a topic"><div id="list"></div></div>';
+    app.innerHTML = '<div class="page">' + back + '<h1>Important topics</h1><p>Your own list. Tick a topic when you feel it is complete. Ticking changes nothing in the plan.</p><input class="field-in" id="q" type="search" placeholder="Search a topic" aria-label="Search a topic"><div id="list"></div></div>';
     wireBack();
-    let n = 40;
-    const show = () => { const q = $('#q').value.trim().toLowerCase(), L = q ? D.schema.filter(x => x[0].toLowerCase().includes(q)) : D.schema; $('#list').innerHTML = L.slice(0, n).map(x => '<div class="topicrow"><span>' + esc(x[0]) + '</span><b>' + x[1] + '</b></div>').join('') + (L.length > n ? '<div class="acts"><button class="btn plain" id="mr">Show 40 more</button></div>' : L.length ? '' : '<div class="note">No topic with that name. Try a shorter word.</div>'); if ($('#mr')) $('#mr').onclick = () => { n += 40; show() } };
+    let n = 40; const T = S.topics = S.topics || {};
+    $('#list').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; if (T[t]) delete T[t]; else T[t] = today(); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', !!T[t]) };
+    const show = () => { const q = $('#q').value.trim().toLowerCase(), L = q ? D.schema.filter(x => x[0].toLowerCase().includes(q)) : D.schema; $('#list').innerHTML = L.slice(0, n).map(x => '<div class="row mango"><span class="grow">' + esc(x[0]) + '<br><small>' + x[1] + ' questions touch this</small></span><button class="mk' + (T[x[0]] ? ' on' : '') + '" data-t="' + esc(x[0]) + '" aria-pressed="' + !!T[x[0]] + '" aria-label="' + esc(x[0]) + ' done"><i></i></button></div>').join('') + (L.length > n ? '<div class="acts"><button class="btn plain" id="mr">Show 40 more</button></div>' : L.length ? '' : '<div class="note">No topic with that name. Try a shorter word.</div>'); if ($('#mr')) $('#mr').onclick = () => { n += 40; show() } };
     $('#q').oninput = () => { n = 40; show() }; show();
   }
   function vHow() {
