@@ -34,10 +34,11 @@
   const daysTo = s => Math.round((P.parse(s) - P.parse(today())) / 864e5);
   const blkName = c => c.id[0] === 't' ? 'Sunday' : c.own ? 'My own' : BLK[c.blk][1];
 
+  const own1 = o => typeof o === 'string' ? { t: o, m: 30, on: true } : o || { t: '', m: 30, on: true };   // before 1.3.0 own items were plain text
   function cardOf(id, day) {
     if (id === 'bad') { return { id: 'bad@' + day, blk: 'ren', col: 'sky', head: 'Small day', title: 'This still counts as a day kept', steps: [{ kind: 'mcq', label: 'Any 25 questions from your current topic', min: 35, q: 25 }, { kind: 'recall', label: 'Read the wrong ones and write one line each', min: 15, q: 0 }] } }
     if (id[0] === 't') { const t = P.testSteps(id.slice(2)); return { id, blk: null, col: 'mango', head: t.title, title: P.TESTS[id.slice(2)] ? 'Test, then learn from it, then rest' : 'Rest today. Only this one small thing', steps: t.steps } }
-    if (id.startsWith('own:')) { const o = (S.days[day].own || [])[+id.slice(4)] || ''; return { id: id + '@' + day, own: 1, col: 'lime', head: o, title: 'You added this one', steps: [{ kind: 'own', label: 'Do it now', min: 30, q: 0 }] } }
+    if (id.startsWith('own:')) { const o = own1((S.days[day].own || [])[+id.slice(4)]); return { id: id + '@' + day, own: 1, col: 'lime', head: o.t, title: 'You added this one', steps: [{ kind: 'own', label: 'Do it now', min: o.m, q: 0 }] } }
     return byId[id];
   }
   const col = c => c.col || COL[c.blk], headOf = c => c.head || BLK[c.blk][1];
@@ -77,7 +78,7 @@
     if ($('#stop')) $('#stop').onclick = () => { S.paused = { k: S.timer.k, left: Math.max(0, S.timer.end - now().getTime()) }; S.timer = null; save(); draw() };
     $('#done').onclick = () => finish(c, i, day);
     if ($('#bad')) $('#bad').onclick = () => { S.days[day] = { ids: ['bad'], was: rec }; S.timer = null; save(); draw() };
-    $('#redo').onclick = () => { draft = null; S.days[day] = undefined; delete S.days[day]; S.timer = null; save(); draw() };
+    $('#redo').onclick = () => { { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids, on: p.ids.map(() => true), own: (rec.own || []).map(own1).filter((o, j) => !S.done['own:' + j + '@' + day + '#0']), cut: p.cut || {} }; S.draft = draft } Object.keys(S.done).forEach(k => { if (k.startsWith('own:') && k.includes('@' + day)) delete S.done[k] }); delete S.days[day]; S.timer = null; save(); draw() };
     tick();
   }
   function finish(c, i, day) {
@@ -93,19 +94,42 @@
     });
   }
 
+  // A changed setting refits the suggestions but keeps what he wrote himself
+  function dropDraft() { const d = draft || S.draft, day = today(); draft = null; delete S.draft; if (d && d.day === day && d.own.length && !S.days[day]) { const p = P.propose(cards, S.done, S.set, day); S.draft = { day, ids: p.ids, on: p.ids.map(() => true), own: d.own, cut: p.cut || {}, off: p.off } } }
+
   /* Morning page: he decides, the app only suggests */
   function vPick(day) {
+    if (!draft && S.draft && S.draft.day === day) draft = S.draft;
     if (!draft || draft.day !== day) { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: [], cut: p.cut || {}, off: p.off } }
-    const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0);
+    const keep = () => { S.draft = draft; save(); draw() };
+    const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
     app.innerHTML = clockHtml() + '<div class="page"><h1>Today\'s page</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : 'These fit today. Tap one to leave it for another day, or add your own.') + '</p>'
       + T.map((c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small></span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>').join('')
-      + draft.own.map(o => '<div class="pick lime"><span class="grow"><b>' + esc(o) + '</b></span></div>').join('')
-      + '<input class="field-in" id="own" placeholder="Write one more thing" aria-label="Write one more thing">'
+      + draft.own.map((o, i) => '<div class="pick mine lime" aria-pressed="' + o.on + '"><button class="grow" data-o="' + i + '" aria-pressed="' + o.on + '"><b>' + esc(o.t) + '</b><small>Added by you</small></button><button class="m" data-e="' + i + '" aria-label="Change ' + esc(o.t) + ', ' + mins(o.m) + '">' + mins(o.m) + '</button></div>').join('')
+      + '<div class="add"><input class="field-in" id="own" placeholder="Write one more thing" aria-label="Write one more thing" enterkeyhint="done"><button class="btn plain" id="add">Add</button></div>'
       + '<div class="acts"><button class="btn" id="go">' + (m ? 'This is my day, ' + mins(m) : 'This is my day') + '</button></div></div>';
-    app.querySelectorAll('.pick[data-i]').forEach(b => b.onclick = () => { draft.on[b.dataset.i] = !draft.on[b.dataset.i]; keepOwn(); draw() });
-    const keepOwn = () => { const v = $('#own').value.trim(); if (v) draft.own.push(v) };
-    $('#own').onkeydown = e => { if (e.key === 'Enter') { keepOwn(); draw() } };
-    $('#go').onclick = () => { keepOwn(); S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i]).concat(draft.own.map((o, i) => 'own:' + i)), own: draft.own, cut: draft.cut }; draft = null; save(); draw() };
+    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { draft.on[b.dataset.i] = !draft.on[b.dataset.i]; keep() });
+    app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = draft.own[b.dataset.o]; o.on = !o.on; keep() });
+    app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => askTime(draft.own[b.dataset.e], +b.dataset.e, keep));
+    const add = () => { const t = $('#own').value.trim(); if (t) askTime({ t, m: 30, on: true }, -1, keep); else $('#own').focus() };
+    $('#add').onclick = add; $('#own').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add() } };
+    $('#go').onclick = () => {
+      if ($('#own').value.trim()) return add();           // something is typed but not added yet
+      const own = draft.own.filter(o => o.on);
+      S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i]).concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut }; draft = null; delete S.draft; save(); draw();
+    };
+  }
+  /* Name and exact time of an item he adds himself. at = its place in the list, -1 for a new one */
+  function askTime(o, at, keep) {
+    sheet('<h2>How long will it take?</h2><input class="field-in" id="ot" aria-label="What to do" value="' + esc(o.t) + '"><div class="hm"><label><input class="field-in" id="oh" type="number" inputmode="numeric" min="0" max="16" step="1" value="' + Math.floor(o.m / 60) + '"> hours</label><label><input class="field-in" id="om" type="number" inputmode="numeric" min="0" max="59" step="1" value="' + o.m % 60 + '"> minutes</label></div><div class="acts">' + (at < 0 ? '<button class="btn plain" id="ox">Cancel</button>' : '<button class="btn plain" id="ox">Remove</button>') + '<button class="btn" id="ok">' + (at < 0 ? 'Add' : 'Save') + '</button></div>', () => {
+      ['oh', 'om'].forEach(i => $('#' + i).onfocus = e => e.target.select());
+      $('#ox').onclick = () => { closeSheet(); if (at >= 0) { const x = draft.own.splice(at, 1)[0]; keep(); toast('Removed', () => { draft.own.splice(at, 0, x); keep() }) } };
+      $('#ok').onclick = () => {
+        const t = $('#ot').value.trim(), m = Math.round((parseFloat($('#oh').value) || 0) * 60 + (parseFloat($('#om').value) || 0));
+        if (!t) return $('#ot').focus(); if (m < 1 || m > 960) { $('#om').focus(); return toast('Type a time between 1 minute and 16 hours') }
+        const n = { t, m, on: true }; if (at < 0) draft.own.push(n); else draft.own[at] = n; closeSheet(); keep();
+      };
+    });
   }
   const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x, i) => s + (S.done[c.id + '#' + i] ? 0 : x.min), 0);
 
@@ -196,12 +220,12 @@
       + '<h2>Backup</h2><p>Everything is saved only on this phone. Copy a backup once a week and send it to yourself.</p><div class="acts"><button class="btn plain" id="cp">Copy backup</button><button class="btn plain" id="rs">Restore</button></div>'
       + '<h2>Subject order</h2>' + o.map((k, i) => '<div class="row ' + COL[k] + '"><span class="dot"></span><span class="grow">' + esc(BLK[k][1]) + '</span><button class="mv" data-up="' + i + '" aria-label="Move ' + esc(BLK[k][1]) + ' up"' + (i ? '' : ' disabled') + '>↑</button><button class="mv" data-dn="' + i + '" aria-label="Move ' + esc(BLK[k][1]) + ' down"' + (i < o.length - 1 ? '' : ' disabled') + '>↓</button></div>').join('') + '</div>';
     wireBack();
-    const num = (id, key, lo, hi, dflt) => $('#' + id).onchange = e => { const v = parseFloat(e.target.value); S.set[key] = v >= lo && v <= hi ? v : dflt; rebuild(); draft = null; save(); draw(); toast('Saved') };
+    const num = (id, key, lo, hi, dflt) => $('#' + id).onchange = e => { const v = parseFloat(e.target.value); S.set[key] = v >= lo && v <= hi ? v : dflt; rebuild(); dropDraft(); save(); draw(); toast('Saved') };
     num('hrs', 'hours', 1, 16, null); num('spd', 'speed', 1, 3, 1.25);
-    $('#off').onchange = e => { if (e.target.value) { S.set.off[e.target.value] = 1; draft = null; save(); draw(); toast('Day off added') } };
-    app.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { delete S.set.off[b.dataset.off]; draft = null; save(); draw() });
+    $('#off').onchange = e => { if (e.target.value) { S.set.off[e.target.value] = 1; dropDraft(); save(); draw(); toast('Day off added') } };
+    app.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { delete S.set.off[b.dataset.off]; dropDraft(); save(); draw() });
     app.querySelectorAll('[data-ex]').forEach(b => b.onchange = () => { S.set.exams[b.dataset.ex] = b.value; save(); toast('Saved') });
-    const mv = (i, d) => { const a = o.slice();[a[i], a[i + d]] = [a[i + d], a[i]]; S.set.order = a; rebuild(); draft = null; save(); const y = scrollY; draw(); scrollTo(0, y) };
+    const mv = (i, d) => { const a = o.slice();[a[i], a[i + d]] = [a[i + d], a[i]]; S.set.order = a; rebuild(); dropDraft(); save(); const y = scrollY; draw(); scrollTo(0, y) };
     app.querySelectorAll('[data-up]').forEach(b => b.onclick = () => mv(+b.dataset.up, -1)); app.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => mv(+b.dataset.dn, 1));
     $('#cp').onclick = async () => { const t = JSON.stringify(S); try { await navigator.clipboard.writeText(t); toast('Backup copied. Paste it in a message to yourself.') } catch (e) { sheet('<h2>Copy this text</h2><textarea class="field-in" readonly>' + esc(t) + '</textarea><div class="acts"><button class="btn" id="x">Close</button></div>', () => { $('#x').onclick = closeSheet }) } };
     $('#rs').onclick = () => sheet('<h2>Restore a backup</h2><p>Paste the backup text. It replaces what is on this phone.</p><textarea class="field-in" id="rt" aria-label="Backup text"></textarea><div class="acts"><button class="btn plain" id="x">Cancel</button><button class="btn" id="ok">Restore</button></div>', () => { $('#x').onclick = closeSheet; $('#ok').onclick = () => { try { const n = JSON.parse($('#rt').value); if (n.v !== 1 || !n.done || !n.days || !n.set) throw 0; S = n; rebuild(); draft = null; save(); closeSheet(); draw(); toast('Backup restored') } catch (e) { toast('That is not a Kadam backup. Paste the whole text.') } } });

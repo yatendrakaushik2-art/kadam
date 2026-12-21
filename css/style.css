@@ -39,6 +39,7 @@ button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-c
 .acts{margin-top:auto;padding-top:24px;display:flex;gap:12px}
 .btn{flex:1;min-height:58px;border-radius:20px;font:700 20px/1 Baloo;padding:4px 18px 0;background:var(--ink);color:#fff;transition:transform .12s}
 .btn:active{transform:scale(.97)}
+.hm+.acts{margin-top:18px}
 .btn.alt{background:rgba(255,255,255,.75);color:var(--ink)}
 .btn.plain{background:#eef2fb;color:var(--ink)}
 .then{margin:20px 4px 0;display:grid;gap:10px}
@@ -46,6 +47,9 @@ button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-c
 .dot{flex:none;width:18px;height:15px;background:var(--c);border-radius:58% 42% 55% 45%/56% 60% 40% 44%}
 .link{color:var(--soft);text-decoration:underline;text-underline-offset:4px;min-height:44px;text-align:left}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 4px 0}
+
+.pick.mine{padding:0;gap:0}.mine .grow{text-align:left;padding:16px 0 16px 18px}.mine .m{align-self:stretch;padding:0 18px;text-decoration:underline;text-underline-offset:4px}
+.add{display:flex;gap:10px}.add .btn{flex:none;height:56px;min-height:56px}.hm{display:flex;gap:14px}.hm label{flex:1;display:flex;align-items:center;gap:10px}.hm input{margin:0}
 
 /* pages */
 .page>h1{font-size:34px;margin-bottom:6px}
