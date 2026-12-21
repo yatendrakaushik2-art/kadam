@@ -22,7 +22,7 @@
     '2027-03-28': G('Marrow Grand Test, newest', 180, 210), '2027-04-04': G('CoreBTR Grand Test 7', 180, 210),
     '2027-04-11': G('CoreBTR Grand Test 10, INI-CET pattern', 200, 180), '2027-04-18': G('Marrow Grand Test, newest', 180, 210),
     '2027-04-25': G('CoreBTR Grand Test 11, INI-CET pattern', 200, 180), '2027-05-02': G('CoreBTR INI-CET Mock', 200, 180),
-    '2027-05-09': G('Marrow INI-CET pattern test', 200, 180), '2027-05-16': G('INI-CET May 2026 paper', 200, 180)
+    '2027-05-09': G('Marrow INI-CET pattern test', 200, 180), '2027-05-16': G('An INI-CET mock you have not taken yet', 200, 180)   // the May 2026 paper is already inside the sprint, subject by subject
   };
   // Which plan subject carries each Marrow paper
   const S2B = { Anatomy: 'ana', Physiology: 'phy', Biochemistry: 'bio', Pharmacology: 'pha', Microbiology: 'mic', Pathology: 'pat', PSM: 'psm', FMT: 'fmt', Ophthalmology: 'oph', ENT: 'ent', Anaesthesia: 'ane', Dermatology: 'der', Psychiatry: 'psy', Radiology: 'rad', Medicine: 'cvs', Surgery: 'sur', Orthopaedics: 'ort', Paediatrics: 'ped', OBG: 'obg' };
@@ -33,15 +33,18 @@
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
   const isSun = s => parse(s).getDay() === 0;
-  const st = (kind, label, min, q, mod) => ({ kind, label, min: Math.max(5, Math.round(min)), q: q || 0, mod });
+  // k is the step's own name in the saved ticks. It never depends on where the step sits in a card,
+  // so corrected data can regroup sittings without moving a tick.
+  const st = (kind, label, min, q, mod, k) => ({ kind, label, min: Math.max(5, Math.round(min)), q: q || 0, mod, k });
+  const name = c => { c.steps.forEach((x, i) => { if (!x.k) x.k = c.id + '#' + i }); return c };
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   /* Every card of every phase, in order. order = subject order, speed = video speed. */
   function build(D, set) {
     const order = (set.order && set.order.length === D.blocks.length) ? set.order : ORDER, sp = set.speed || 1.25;
     const B = Object.fromEntries(D.blocks.map(b => [b[0], b])), out = { a: [], b: [], f: [], c: [] };
-    const card = (ph, id, blk, title, steps) => out[ph].push({ id, ph, blk, title, steps });
-    const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3], m[0] + '|' + m[1]);
+    const card = (ph, id, blk, title, steps) => out[ph].push(name({ id, ph, blk, title, steps }));
+    const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3], m[0] + '|' + m[1], 'M:' + m[0] + '|' + m[1]);
     const modsOf = (blk, tier) => D.mods.filter(m => m[4] === blk && m[5] === tier).map(modStep);
     // Cuts one subject's long list of steps into sittings of about two and a half hours.
     const sittings = (ph, k, steps, title, pre) => {
@@ -63,24 +66,24 @@
       const m1 = modsOf(k, 1), m2 = modsOf(k, 2);
       const second = [], third = [];
       b[6].forEach((p, i) => {
-        second.push(st('revise', 'Revise from your BTR book: ' + p[0], clamp((p[1] || 60) * .3, 10, 35)), st('mcq', 'CoreBTR PYQs not done yet: ' + p[0], p[4] * Q_MIN, p[4]), ...share(m1, i));
+        second.push(st('revise', 'Revise from your BTR book: ' + p[0], clamp((p[1] || 60) * .3, 10, 35), 0, null, 'b:' + k + ':rev:' + i), st('mcq', 'CoreBTR PYQs not done yet: ' + p[0], p[4] * Q_MIN, p[4], null, 'b:' + k + ':pyq:' + i), ...share(m1, i));
         const rest = Math.max(0, p[2] - p[3] - p[4]);
-        third.push(st('revise', 'Revise from book and pearls: ' + p[0], clamp((p[1] || 60) * .25, 10, 30)), st('mcq', 'Rest of CoreBTR questions: ' + p[0], rest * Q_MIN, rest), ...share(m2, i));
+        third.push(st('revise', 'Revise from book and pearls: ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'Rest of CoreBTR questions: ' + p[0], rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
       });
       sittings('b', k, second, 'Second revision'); sittings('f', k, third, 'Third revision');
       (EXTRA[k] || []).forEach((x, i) => card('b', 'x:' + k + ':' + i, k, x[0], [st('watch', 'Watch this short extra on CoreBTR', x[1] / sp)]));
       const tot = b[6].reduce((s, p) => s + (p[1] || 60), 0);
-const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, y]) => [st('mcq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0]), st('mcq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1])]);
+const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, y]) => [st('mcq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0], null, 'c:' + k + ':ini:' + n + ':0'), st('mcq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1], null, 'c:' + k + ':ini:' + n + ':1')]);
       const seen = b[3] + D.mods.filter(m => m[4] === k).reduce((x, m) => x + m[3], 0), again = Math.round(.25 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
-      sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150))].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q, q))), 'Fourth revision');
+      sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150), 0, null, 'c:' + k + ':rev')].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q, q, null, 'c:' + k + ':again:' + i))), 'Fourth revision');
     });
     // The remaining Marrow modules close the third round, so that a late week costs the least-asked ones first
     order.forEach(k => { const m = modsOf(k, 3); if (m.length) sittings('f', k, m, 'Rest of Marrow', 'r') });
     return out;
   }
 
-  const left = (c, done) => c.steps.reduce((s, x, i) => s + (done[c.id + '#' + i] ? 0 : x.min), 0);
-  const isDone = (c, done) => c.steps.every((x, i) => done[c.id + '#' + i]);
+  const left = (c, done) => c.steps.reduce((s, x, i) => s + (done[x.k] ? 0 : x.min), 0);
+  const isDone = (c, done) => c.steps.every(x => done[x.k]);
 
   /* Which queue feeds this date */
   function phaseFor(cards, done, date) {
@@ -105,7 +108,7 @@ const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, 
     if (isSun(date)) return { ph, ids: ['t:' + date], sunday: true };
     if (!ph) return { ph, ids: [] };
     const cap = capacity(set, date), todo = cards[ph].filter(c => !isDone(c, done));
-    const started = c => c.steps.some((x, i) => done[c.id + '#' + i]) && !(c.ph === 'a' && c.steps.length === 3 && done[c.id + '#0'] && !done[c.id + '#1']);
+    const started = c => c.steps.some(x => done[x.k]) && !(c.ph === 'a' && c.steps.length === 3 && done[c.steps[0].k] && !done[c.steps[1].k]);
     todo.sort((x, y) => started(y) - started(x));         // stable: queue order is kept otherwise
     const pick = [], cut = {}; let t = 0;
     for (let i = 0, looked = 0; i < todo.length && pick.length < 4 && looked < 12; i++, looked++) {
@@ -117,7 +120,7 @@ const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, 
     if (ph !== 'a' && pick.length < 4 && cap - t > 30) {
       const c = todo.find(x => !pick.includes(x)); let n = 0, m = 0;
       if (c) {
-        for (; n < c.steps.length; n++) { if (done[c.id + '#' + n]) continue; if (t + m + c.steps[n].min > cap * 1.05) break; m += c.steps[n].min }
+        for (; n < c.steps.length; n++) { if (done[c.steps[n].k]) continue; if (t + m + c.steps[n].min > cap * 1.05) break; m += c.steps[n].min }
         if (m) { pick.push(c); cut[c.id] = n; t += m }
       }
     }
@@ -125,8 +128,8 @@ const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, 
   }
   function testSteps(date) {
     const t = TESTS[date];
-    return t ? { title: t.name, steps: [st('test', t.q + ' questions in one sitting', t.m, t.q), st('recall', 'Go through every wrong and doubtful one', 150), st('revise', 'Read this week\'s mistakes', 20)] }
-      : { title: 'Easy Sunday', steps: [st('revise', 'Read this week\'s mistakes', 20)] };
+    return name(Object.assign({ id: 't:' + date }, t ? { title: t.name, steps: [st('test', t.q + ' questions in one sitting', t.m, t.q), st('recall', 'Go through every wrong and doubtful one', 150), st('revise', 'Read this week\'s mistakes', 20)] }
+      : { title: 'Easy Sunday', steps: [st('revise', 'Read this week\'s mistakes', 20)] }));
   }
   /* Walk forward assuming each day is finished. Returns [{date, ids, ph, sunday, off}] and phase end dates. */
   function walk(cards, done0, set, from, days) {
@@ -134,11 +137,13 @@ const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, 
     Object.values(cards).flat().forEach(c => byId[c.id] = c);
     for (let i = 0, d = from; i < days; i++, d = addDays(d, 1)) {
       const p = propose(cards, done, set, d); out.push(Object.assign({ date: d }, p));
-      p.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, (p.cut || {})[id]).forEach((x, j) => done[id + '#' + j] = 1) });
-      ['a', 'b', 'f', 'c'].forEach(k => { if (!ends[k] && cards[k].every(c => isDone(c, done))) ends[k] = d });
+      p.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, (p.cut || {})[id]).forEach((x, j) => done[x.k] = 1) });
+      ['a', 'b', 'f', 'c'].forEach(k => { if (!ends[k] && (k === p.ph || i === 0) && cards[k].every(c => isDone(c, done))) ends[k] = d });
     }
     return { days: out, ends };
   }
-  const api = { INI, PHASES, ORDER, TESTS, build, propose, walk, left, isDone, phaseFor, capacity, testSteps, iso, parse, addDays, isSun };
+  /* Ticks saved before 1.4.0 were named by place (card + step number). Rename them once. */
+  function migrate(cards, done) { Object.values(cards).flat().forEach(c => c.steps.forEach((x, i) => { const old = c.id + '#' + i; if (old !== x.k && done[old]) { done[x.k] = done[old]; delete done[old] } })); return done }
+  const api = { migrate, name, INI, PHASES, ORDER, TESTS, build, propose, walk, left, isDone, phaseFor, capacity, testSteps, iso, parse, addDays, isSun };
   if (typeof module !== 'undefined') module.exports = api; else root.KPlan = api;
 })(this);

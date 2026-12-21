@@ -20,4 +20,13 @@ const mq = all.flatMap(c => c.steps).filter(x => x.kind === 'marrow').reduce((s,
 assert(w.ends.a <= '2027-01-31' && w.ends.c < P.INI, 'everything ends before INI-CET');
 const cq = all.filter(c => /^[abf]$/.test(c.ph)).flatMap(c => c.steps).filter(x => x.kind === 'mcq').reduce((s, x) => s + x.q, 0); assert(Math.abs(cq - 9707) < 30, 'the whole CoreBTR QBank is planned: ' + cq);
 assert.equal(new Set(all.flatMap(c => c.steps).map(s => s.mod).filter(Boolean)).size, 835, 'each Marrow module has exactly one step');
+// every step has its own saved name, and the name survives a new subject order or video speed
+const names = all.flatMap(c => c.steps.map(x => x.k)); assert.equal(new Set(names).size, names.length, 'step names are unique');
+const other = new Set(Object.values(P.build(D, { order: P.ORDER.slice().reverse(), speed: 2 })).flat().flatMap(c => c.steps.map(x => x.k)));
+assert(names.every(k => other.has(k)) && other.size === names.length, 'names do not depend on order or speed');
+// ticks saved by place before 1.4.0 are renamed without loss
+const old = {}; all.forEach(c => c.steps.forEach((x, i) => old[c.id + '#' + i] = 1)); P.migrate(cards, old); assert(all.every(c => P.isDone(c, old)), 'old ticks survive');
+// a finished plan has done every question exactly once
+const fin = {}; w.days.forEach(d => d.ids.forEach(i => { const c = B[i]; if (c) c.steps.slice(0, (d.cut || {})[i]).forEach(x => { fin[x.k] = (fin[x.k] || 0) + 1 }) }));
+assert(names.every(k => fin[k] >= 1), 'no step is left out of the walk');
 console.log('ok');

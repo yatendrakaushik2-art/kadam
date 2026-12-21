@@ -31,7 +31,7 @@ All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions are sc
 | `js/data.js` | Generated. Do not edit |
 | `tools/build_data.py` | Builds `js/data.js` from `tools/source/*.txt` |
 | `tests/plan.test.js` | Checks totals, no repeats, and that everything ends before the exam |
-| `sw.js` | Network-first service worker. Raise `VERSION` on each release |
+| `sw.js` | Cache-first service worker. Each `VERSION` precaches a complete copy; the page reloads itself once when a new one is ready. Raise `VERSION` on each release |
 
 ```sh
 python3 tools/build_data.py   # after editing tools/source
@@ -42,6 +42,8 @@ node tests/plan.test.js       # before every push
 
 - The study day changes at 04:00, not midnight.
 - There is no "overdue" state, on purpose. Unfinished cards are simply next.
-- Card ids (`a:ren:0`) are saved on the phone. Changing them loses progress, so add a migration.
+- Ticks are saved under each step's own name (`step.k`), not its place in a card: `a:ren:0#1` (first round), `b:ren:pyq:0`, `f:ren:rest:0`, `M:Medicine|2` (a Marrow module), `c:ren:again:3`. Sittings can therefore regroup after a data fix without moving a tick. Renaming a step loses its tick, so add a migration (`migrate` in `plan.js` shows the pattern; `S.k2` marks it done).
+- Marrow groups are frozen in `tools/source/groups.txt`. A new module needs a line there, or it gets a group from the name matching.
+- Not planned, on purpose and stated in the app: Marrow PYQ papers other than INI-CET 2023 to 2026 (4,719 questions).
 - Question counts per topic are shared out from subject totals, so they are estimates. Module tiers come from matching names to the important-topics list, also an estimate.
 - Time assumptions: 1.5 minutes per question with its explanation, videos at 1.25x.

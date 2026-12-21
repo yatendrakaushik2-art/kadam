@@ -16,14 +16,18 @@
   }
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
-  if (!S || S.v !== 1) S = fresh();
+  // A backup or an older save may miss a field: fill it, never crash on it
+  const whole = x => { const f = fresh(); if (!x || x.v !== 1 || typeof x.done !== 'object' || !x.done) return f; x.days = x.days || {}; x.log = Array.isArray(x.log) ? x.log : []; x.set = Object.assign(f.set, x.set || {}); x.set.off = x.set.off || {}; x.set.exams = x.set.exams || {}; if (!(x.set.speed >= 1 && x.set.speed <= 3)) x.set.speed = 1.25; if (x.set.order && (x.set.order.length !== D.blocks.length || !x.set.order.every(k => BLK[k]))) x.set.order = null; return x };
+  S = whole(S);
   let saveOk = true;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true } catch (e) { saveOk = false; toast('Could not save on this phone. Take a backup from More.') } };
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 
   let cards, byId, modKey;    // modKey: Marrow module -> the step that covers it
-  const rebuild = () => { cards = P.build(D, S.set); byId = {}; Object.values(cards).flat().forEach(c => byId[c.id] = c); modKey = {}; Object.values(cards).flat().forEach(c => c.steps.forEach((x, i) => { if (x.mod) modKey[x.mod] = c.id + '#' + i })) };
+  const rebuild = () => { cards = P.build(D, S.set); byId = {}; Object.values(cards).flat().forEach(c => byId[c.id] = c); modKey = {}; Object.values(cards).flat().forEach(c => c.steps.forEach((x, i) => { if (x.mod) modKey[x.mod] = x.k })) };
   rebuild();
+  const rename = () => { if (!S.k2) { P.migrate(cards, S.done); S.k2 = 1; save() } };   // ticks saved before 1.4.0
+  rename();
 
   /* ---------- small helpers ---------- */
   // The study day changes at 4 in the morning, so a late night still counts.
@@ -35,15 +39,16 @@
   const blkName = c => c.id[0] === 't' ? 'Sunday' : c.own ? 'My own' : BLK[c.blk][1];
 
   const own1 = o => typeof o === 'string' ? { t: o, m: 30, on: true } : o || { t: '', m: 30, on: true };   // before 1.3.0 own items were plain text
-  function cardOf(id, day) {
-    if (id === 'bad') { return { id: 'bad@' + day, blk: 'ren', col: 'sky', head: 'Small day', title: 'This still counts as a day kept', steps: [{ kind: 'mcq', label: 'Any 25 questions from your current topic', min: 35, q: 25 }, { kind: 'recall', label: 'Read the wrong ones and write one line each', min: 15, q: 0 }] } }
+  function cardOf(id, day) { const c = cardOf0(id, day); return c && P.name(c) }
+  function cardOf0(id, day) {
+    if (id === 'bad') { const w = (S.days[day] || {}).was, f = w && w.ids.map(i => byId[i]).find(Boolean); return { id: 'bad@' + day, blk: f ? f.blk : null, col: 'sky', head: 'Small day', title: 'This still counts as a day kept', steps: [{ kind: 'mcq', label: 'Any 25 questions from your current topic', min: 35, q: 25 }, { kind: 'recall', label: 'Read the wrong ones and write one line each', min: 15, q: 0 }] } }
     if (id[0] === 't') { const t = P.testSteps(id.slice(2)); return { id, blk: null, col: 'mango', head: t.title, title: P.TESTS[id.slice(2)] ? 'Test, then learn from it, then rest' : 'Rest today. Only this one small thing', steps: t.steps } }
     if (id.startsWith('own:')) { const o = own1((S.days[day].own || [])[+id.slice(4)]); return { id: id + '@' + day, own: 1, col: 'lime', head: o.t, title: 'You added this one', steps: [{ kind: 'own', label: 'Do it now', min: o.m, q: 0 }] } }
     return byId[id];
   }
   const col = c => c.col || COL[c.blk], headOf = c => c.head || BLK[c.blk][1];
   const upto = (c, day) => { const n = S.days[day] && S.days[day].cut && S.days[day].cut[c.id]; return n || c.steps.length };
-  const nextStep = (c, day) => { const n = upto(c, day); for (let i = 0; i < n; i++) if (!S.done[c.id + '#' + i]) return i; return -1 };
+  const nextStep = (c, day) => { const n = upto(c, day); for (let i = 0; i < n; i++) if (!S.done[c.steps[i].k]) return i; return -1 };
 
   /* ---------- toast and sheet ---------- */
   let tt;
@@ -66,15 +71,15 @@
     const list = rec.ids.map(id => cardOf(id, day)).filter(Boolean), open = list.filter(c => nextStep(c, day) >= 0);
     if (!open.length) return vDone(day, list);
     const c = open[0], i = nextStep(c, day), x = c.steps[i], n = upto(c, day);
-    const run = S.timer && S.timer.k === c.id + '#' + i ? S.timer : null;
+    const run = S.timer && S.timer.k === x.k ? S.timer : null;
     app.innerHTML = clockHtml() + '<section class="field ' + col(c) + '"><h1>' + esc(headOf(c)) + '</h1><p class="topic">' + esc(c.title) + '</p>'
-      + '<div class="stones" role="img" aria-label="Step ' + (i + 1) + ' of ' + n + '">' + c.steps.slice(0, n).map((s, j) => '<span class="stone' + (S.done[c.id + '#' + j] ? ' ok' : j === i ? ' now' : '') + '"></span>').join('') + '</div>'
+      + '<div class="stones" role="img" aria-label="Step ' + (i + 1) + ' of ' + n + '">' + c.steps.slice(0, n).map((s, j) => '<span class="stone' + (S.done[s.k] ? ' ok' : j === i ? ' now' : '') + '"></span>').join('') + '</div>'
       + '<p class="do">' + esc(x.label) + '</p>'
       + '<p class="time' + (run ? ' run' : '') + '" id="tm">' + (run ? '' : 'About ' + mins(x.min) + (x.q ? ', ' + x.q + ' questions' : '')) + '</p>'
       + '<div class="acts">' + (run ? '<button class="btn alt" id="stop">Pause</button>' : '<button class="btn alt" id="start">Start</button>') + '<button class="btn" id="done">Done</button></div></section>'
       + '<div class="then">' + open.slice(1).map(o => '<div class="' + col(o) + '"><span class="dot"></span><span>Then ' + esc(headOf(o)) + '</span></div>').join('') + '</div>'
       + '<div class="links">' + (rec.ids[0] === 'bad' ? '' : '<button class="link" id="bad">I can\'t do much today</button>') + '<button class="link" id="redo">Change today\'s page</button></div>';
-    if ($('#start')) $('#start').onclick = () => { const left = S.paused && S.paused.k === c.id + '#' + i ? S.paused.left : x.min * 60e3; S.timer = { k: c.id + '#' + i, end: now().getTime() + left, name: x.label }; delete S.paused; save(); draw() };
+    if ($('#start')) $('#start').onclick = () => { const left = S.paused && S.paused.k === x.k ? S.paused.left : x.min * 60e3; S.timer = { k: x.k, end: now().getTime() + left, name: x.label }; delete S.paused; save(); draw() };
     if ($('#stop')) $('#stop').onclick = () => { S.paused = { k: S.timer.k, left: Math.max(0, S.timer.end - now().getTime()) }; S.timer = null; save(); draw() };
     $('#done').onclick = () => finish(c, i, day);
     if ($('#bad')) $('#bad').onclick = () => { S.days[day] = { ids: ['bad'], was: rec }; S.timer = null; save(); draw() };
@@ -82,7 +87,7 @@
     tick();
   }
   function finish(c, i, day) {
-    const k = c.id + '#' + i, x = c.steps[i];
+    const x = c.steps[i], k = x.k;
     S.done[k] = day; S.timer = null; delete S.paused; save(); draw();
     const undo = () => { delete S.done[k]; save(); draw() };
     if (x.kind === 'mcq' || x.kind === 'marrow' || x.kind === 'test' || c.id.startsWith('bad@')) askMistakes(c, undo); else toast('Step done', undo);
@@ -100,6 +105,7 @@
   /* Morning page: he decides, the app only suggests */
   function vPick(day) {
     if (!draft && S.draft && S.draft.day === day) draft = S.draft;
+    if (draft && draft.day === day && draft.ids.some(id => !cardOf(id, day))) { const own = draft.own || []; draft = null; const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own, cut: p.cut || {}, off: p.off } }   // the plan was updated since this page was drafted
     if (!draft || draft.day !== day) { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: [], cut: p.cut || {}, off: p.off } }
     const keep = () => { S.draft = draft; save(); draw() };
     const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
@@ -131,7 +137,7 @@
       };
     });
   }
-  const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x, i) => s + (S.done[c.id + '#' + i] ? 0 : x.min), 0);
+  const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x, i) => s + (S.done[x.k] ? 0 : x.min), 0);
 
   function vDone(day, list) {
     const tm = P.propose(cards, S.done, S.set, P.addDays(day, 1)), f = tm.ids[0] && cardOf(tm.ids[0], day), more = P.propose(cards, S.done, S.set, P.isSun(day) ? P.addDays(day, 1) : day).ids.find(i => !S.days[day].ids.includes(i) && i[0] !== 't');
@@ -143,7 +149,7 @@
   }
 
   /* ---------- Subjects ---------- */
-  function prog(k, ph) { const L = cards[ph].filter(c => c.blk === k), all = L.reduce((s, c) => s + c.steps.length, 0), d = L.reduce((s, c) => s + c.steps.filter((x, i) => S.done[c.id + '#' + i]).length, 0); return [d, all] }
+  function prog(k, ph) { const L = cards[ph].filter(c => c.blk === k), all = L.reduce((s, c) => s + c.steps.length, 0), d = L.reduce((s, c) => s + c.steps.filter(x => S.done[x.k]).length, 0); return [d, all] }
   const order = () => S.set.order || P.ORDER;
   function vSubjects() {
     if (sub) return vSubject(sub);
@@ -169,7 +175,7 @@
   /* ---------- Plan ---------- */
   function forward() {      // from tomorrow if today's page is made, assuming that page gets finished
     const day = today(), rec = S.days[day], done = Object.assign({}, S.done); let from = day;
-    if (rec) { rec.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, upto(c, day)).forEach((x, i) => done[id + '#' + i] = 1) }); from = P.addDays(day, 1) }
+    if (rec) { rec.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, upto(c, day)).forEach(x => done[x.k] = 1) }); from = P.addDays(day, 1) }
     return P.walk(cards, done, S.set, from, Math.max(8, daysTo(P.INI)));
   }
   function vPlan() {
@@ -177,7 +183,7 @@
     const nice = d => dt(d, { day: 'numeric', month: 'short' });
     app.innerHTML = '<div class="page"><h1>Plan</h1><p>Miss a day and nothing turns red. The next day simply carries on, and these dates move.</p><ol class="path">'
       + P.PHASES.map((p, i) => { const e = w.ends[p.id], late = e && p.id === 'a' && e > '2027-01-31'; return '<li class="' + (p.id === cur ? 'cur' : '') + '"><span class="tile ' + ['aqua', 'mango', 'guava', 'jamun'][i] + '">' + (i + 1) + '</span><div><b>' + p.name + '</b><span>' + p.what + '</span><span>' + (cards[p.id].every(c => P.isDone(c, S.done)) ? 'Finished' : e ? 'Ends about ' + nice(e) + (late ? ', a little after January' : '') : 'Will not fit before INI-CET at this pace. Do the first cards of each day; the most asked work comes first.') + '</span></div></li>' }).join('') + '</ol>'
-      + '<h2>Finished so far</h2>' + (() => { const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['Marrow modules', md, D.mods.length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
+      + '<h2>Finished so far</h2>' + (() => { const main = cards.a.concat(cards.b, cards.f).flatMap(c => c.steps), qa = k => main.reduce((s, x) => s + (x.kind === k ? x.q : 0), 0).toLocaleString('en-IN'), qd = k => main.reduce((s, x) => s + (x.kind === k && S.done[x.k] ? x.q : 0), 0).toLocaleString('en-IN'); const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['CoreBTR questions', qd('mcq'), qa('mcq')], ['Marrow modules', md, D.mods.length], ['Marrow questions', qd('marrow'), qa('marrow')], ['Sunday tests', Object.keys(P.TESTS).filter(d => S.done['t:' + d + '#0']).length, Object.keys(P.TESTS).length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
       + '<h2>Next 7 days</h2>' + w.days.slice(0, 7).map(d => '<div class="wk"><time>' + dt(d.date, { weekday: 'short', day: 'numeric' }) + '</time><div>' + (d.off ? 'Day off' : [...new Set(d.ids.map(id => headOf(cardOf(id, d.date))))].map(esc).join(', ') || 'Free') + '</div></div>').join('')
       + '<h2>Exams</h2>' + EXAMS.map(([k, n, df, note]) => { const v = S.set.exams[k] || df, g = v && daysTo(v); return '<div class="exam"><span>' + n + '</span><b>' + (v ? (g > 0 ? g + ' days' : g === 0 ? 'Today' : 'Done') + (note && !S.set.exams[k] ? ', ' + note : '') : note) + '</b></div>' }).join('') + '</div>';
   }
@@ -206,7 +212,7 @@
     app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you closed everything and wrote what you remember.</li><li>You did its ZV Recommended questions.</li><li>You wrote one line for each wrong one.</li></ol>'
       + '<h2>The four rounds</h2><ol class="rules"><li>By 31 January: the whole course once, with 3,300 questions.</li><li>By early March: second revision, every CoreBTR PYQ, the most asked Marrow modules.</li><li>By 21 April: third revision, the rest of CoreBTR and all of Marrow.</li><li>Before 22 May: fourth revision, INI-CET papers, and your wrong questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
-      + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p></div>';
+      + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p><h2>What is not in the plan</h2><p>From Marrow\'s previous year papers, only INI-CET 2023 to 2026 are planned (1,399 questions). The older and NEET PG papers there (4,719 questions) are left out, because the 5,441 CoreBTR PYQs already cover those exams. Everything else on CoreBTR and the whole Marrow QBank is planned.</p></div>';
     wireBack();
   }
   function vSet() {
@@ -222,13 +228,13 @@
     wireBack();
     const num = (id, key, lo, hi, dflt) => $('#' + id).onchange = e => { const v = parseFloat(e.target.value); S.set[key] = v >= lo && v <= hi ? v : dflt; rebuild(); dropDraft(); save(); draw(); toast('Saved') };
     num('hrs', 'hours', 1, 16, null); num('spd', 'speed', 1, 3, 1.25);
-    $('#off').onchange = e => { if (e.target.value) { S.set.off[e.target.value] = 1; dropDraft(); save(); draw(); toast('Day off added') } };
+    $('#off').onchange = e => { if (e.target.value) { S.set.off[e.target.value] = 1; dropDraft(); save(); draw(); toast(P.TESTS[e.target.value] ? 'Day off added. That Sunday\'s test is skipped' : 'Day off added') } };
     app.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { delete S.set.off[b.dataset.off]; dropDraft(); save(); draw() });
     app.querySelectorAll('[data-ex]').forEach(b => b.onchange = () => { S.set.exams[b.dataset.ex] = b.value; save(); toast('Saved') });
     const mv = (i, d) => { const a = o.slice();[a[i], a[i + d]] = [a[i + d], a[i]]; S.set.order = a; rebuild(); dropDraft(); save(); const y = scrollY; draw(); scrollTo(0, y) };
     app.querySelectorAll('[data-up]').forEach(b => b.onclick = () => mv(+b.dataset.up, -1)); app.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => mv(+b.dataset.dn, 1));
     $('#cp').onclick = async () => { const t = JSON.stringify(S); try { await navigator.clipboard.writeText(t); toast('Backup copied. Paste it in a message to yourself.') } catch (e) { sheet('<h2>Copy this text</h2><textarea class="field-in" readonly>' + esc(t) + '</textarea><div class="acts"><button class="btn" id="x">Close</button></div>', () => { $('#x').onclick = closeSheet }) } };
-    $('#rs').onclick = () => sheet('<h2>Restore a backup</h2><p>Paste the backup text. It replaces what is on this phone.</p><textarea class="field-in" id="rt" aria-label="Backup text"></textarea><div class="acts"><button class="btn plain" id="x">Cancel</button><button class="btn" id="ok">Restore</button></div>', () => { $('#x').onclick = closeSheet; $('#ok').onclick = () => { try { const n = JSON.parse($('#rt').value); if (n.v !== 1 || !n.done || !n.days || !n.set) throw 0; S = n; rebuild(); draft = null; save(); closeSheet(); draw(); toast('Backup restored') } catch (e) { toast('That is not a Kadam backup. Paste the whole text.') } } });
+    $('#rs').onclick = () => sheet('<h2>Restore a backup</h2><p>Paste the backup text. It replaces what is on this phone.</p><textarea class="field-in" id="rt" aria-label="Backup text"></textarea><div class="acts"><button class="btn plain" id="x">Cancel</button><button class="btn" id="ok">Restore</button></div>', () => { $('#x').onclick = closeSheet; $('#ok').onclick = () => { try { const n = JSON.parse($('#rt').value); if (!n || n.v !== 1 || !n.done || !n.days || !n.set) throw 0; S = whole(n); rebuild(); rename(); draft = null; save(); closeSheet(); draw(); toast('Backup restored') } catch (e) { toast('That is not a Kadam backup. Paste the whole text.') } } });
   }
 
   /* ---------- clock and timer ---------- */
@@ -251,5 +257,14 @@
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; sub = null; draw(true) });
   draw();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+  /* A new version arrives in the background. Reload once to use it, unless he is in the middle of typing. */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const had = !!navigator.serviceWorker.controller; let once = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!had || once) return; once = true;
+      const busy = !$('#sheet').hidden || ($('#own') && $('#own').value) || ($('#q') && $('#q').value);
+      if (busy) toast('Kadam was updated. Close it and open it again.'); else location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => { }) }) }).catch(() => { });
+  }
 })();
