@@ -18,6 +18,7 @@ w.days.slice(0, 14).forEach(d => console.log(d.date, (d.min / 60 || 0).toFixed(1
 const late = P.walk(cards, done, set, '2026-12-25', 260); assert(late.ends.a >= w.ends.a); console.log('start 3 days late ->', late.ends.a);
 const mq = all.flatMap(c => c.steps).filter(x => x.kind === 'marrow').reduce((s, x) => s + x.q, 0); assert.equal(mq, 16181, 'every Marrow module is planned'); console.log('Marrow before INI-CET', mq);
 assert(w.ends.a <= '2027-01-31' && w.ends.c < P.INI, 'everything ends before INI-CET');
+const pq = all.flatMap(c => c.steps).filter(x => x.kind === 'pyq').reduce((s, x) => s + x.q, 0); assert.equal(pq, 6118, 'every Marrow PYQ question is planned');
 const cq = all.filter(c => /^[abf]$/.test(c.ph)).flatMap(c => c.steps).filter(x => x.kind === 'mcq').reduce((s, x) => s + x.q, 0); assert(Math.abs(cq - 9707) < 30, 'the whole CoreBTR QBank is planned: ' + cq);
 assert.equal(new Set(all.flatMap(c => c.steps).map(s => s.mod).filter(Boolean)).size, 835, 'each Marrow module has exactly one step');
 // every step has its own saved name, and the name survives a new subject order or video speed

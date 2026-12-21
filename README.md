@@ -16,11 +16,11 @@ Static site, no build step, no server, no tracking. Progress stays in the phone'
 | Round | Ends about | Work |
 |---|---|---|
 | First | 29 Jan 2027 | each video once, same-day recall, ZV Recommended questions |
-| Second | 5 Mar | revision 2, remaining CoreBTR PYQs, Marrow group 1 |
-| Third | 21 Apr | revision 3, rest of CoreBTR questions, Marrow groups 2 and 3 |
-| INI-CET sprint | 13 May | revision 4, INI-CET 2023 to 2026 papers, wrong questions again |
+| Second | 8 Mar | revision 2, remaining CoreBTR PYQs, Marrow NEET PG 2022 to 2026 papers, Marrow group 1 |
+| Third | 24 Apr, oldest papers to 19 May | revision 3, rest of CoreBTR questions, INI-CET 2021-22 papers, Marrow groups 2 and 3, then NEET PG 2018-21 and AIIMS 2017-20 papers |
+| INI-CET sprint | 18 May | revision 4, INI-CET 2023 to 2026 papers, a quarter of Marrow questions again |
 
-All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions are scheduled before the exam. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
+All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions and all 6,118 Marrow PYQ questions are scheduled before the exam, with no spare days. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
 
 ## Code map
 
@@ -44,6 +44,6 @@ node tests/plan.test.js       # before every push
 - There is no "overdue" state, on purpose. Unfinished cards are simply next.
 - Ticks are saved under each step's own name (`step.k`), not its place in a card: `a:ren:0#1` (first round), `b:ren:pyq:0`, `f:ren:rest:0`, `M:Medicine|2` (a Marrow module), `c:ren:again:3`. Sittings can therefore regroup after a data fix without moving a tick. Renaming a step loses its tick, so add a migration (`migrate` in `plan.js` shows the pattern; `S.k2` marks it done).
 - Marrow groups are frozen in `tools/source/groups.txt`. A new module needs a line there, or it gets a group from the name matching.
-- Not planned, on purpose and stated in the app: Marrow PYQ papers other than INI-CET 2023 to 2026 (4,719 questions).
+- All 6,118 Marrow PYQ questions are planned at 1 minute each (repeats of CoreBTR PYQs). The oldest papers are the last cards of the third round, so lost days cost those first. The sprint repeats 25% of Marrow QBank questions only.
 - Question counts per topic are shared out from subject totals, so they are estimates. Module tiers come from matching names to the important-topics list, also an estimate.
 - Time assumptions: 1.5 minutes per question with its explanation, videos at 1.25x.

@@ -5,9 +5,9 @@
   const Q_MIN = 1.5;                       // minutes per question, explanation included
   const PHASES = [
     { id: 'a', name: 'First round', what: 'Watch once, recall, then that topic\'s questions', start: '2026-12-22' },
-    { id: 'b', name: 'Second round', what: 'Second revision, all PYQs, the most-asked Marrow modules', start: '2027-02-01' },
-    { id: 'f', name: 'Third round', what: 'Third revision, the rest of CoreBTR and all of Marrow', start: '2027-03-06' },
-    { id: 'c', name: 'INI-CET sprint', what: 'Fourth revision, INI-CET papers, wrong questions again', start: '2027-04-22' }
+    { id: 'b', name: 'Second round', what: 'Second revision, all PYQs, NEET PG papers, the most-asked Marrow modules', start: '2027-02-01' },
+    { id: 'f', name: 'Third round', what: 'Third revision, the rest of CoreBTR, all of Marrow, older papers', start: '2027-03-06' },
+    { id: 'c', name: 'INI-CET sprint', what: 'Fourth revision, INI-CET papers, wrong Marrow questions again', start: '2027-04-22' }
   ];
   const ORDER = ['ren', 'gi', 'cvs', 'end', 'psy', 'res', 'hem', 'neu', 'rhe', 'der', 'sur', 'pat', 'imm', 'obg', 'ane', 'ped', 'pha', 'psm', 'rad', 'mic', 'oph', 'ent', 'ort', 'fmt', 'phy', 'bio', 'ana'];
   // [name, questions, minutes]
@@ -53,6 +53,7 @@
       if (cur.length) cards.push(cur);
       cards.forEach((c, i) => card(ph, (pre || ph) + ':' + k + ':' + i, k, title + (cards.length > 1 ? ', sitting ' + (i + 1) + ' of ' + cards.length : ''), c));
     };
+    const oldest = {};
     order.forEach(k => {
       const b = B[k];
       b[6].forEach((p, i) => {
@@ -70,15 +71,23 @@
         const rest = Math.max(0, p[2] - p[3] - p[4]);
         third.push(st('revise', 'Revise from book and pearls: ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'Rest of CoreBTR questions: ' + p[0], rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
       });
+      // Marrow previous year papers. Second round: NEET PG 2022 to 2026. Third round: everything older.
+      const PY = Object.entries(D.pyq).filter(([n]) => S2B[n] === k), R = 1;   // a minute each: these are questions he has already met in the CoreBTR PYQs
+      const py = (n, y, j, what) => y[j] ? [st('pyq', n + ': ' + what + ' (Marrow PYQ)', y[j] * R, y[j], null, 'p:' + n + ':' + j)] : [];
+      PY.forEach(([n, y]) => { second.push(...py(n, y, 2, 'NEET PG 2022 to 2024'), ...py(n, y, 3, 'NEET PG 2025 and 2026')); third.push(...py(n, y, 7, 'INI-CET 2021 and 2022')) });
+      oldest[k] = PY.flatMap(([n, y]) => [...py(n, y, 6, 'NEET PG 2018 to 2021'), ...py(n, y, 5, 'AIIMS 2017 to 2020')]);
       sittings('b', k, second, 'Second revision'); sittings('f', k, third, 'Third revision');
       (EXTRA[k] || []).forEach((x, i) => card('b', 'x:' + k + ':' + i, k, x[0], [st('watch', 'Watch this short extra on CoreBTR', x[1] / sp)]));
       const tot = b[6].reduce((s, p) => s + (p[1] || 60), 0);
-const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, y]) => [st('mcq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0], null, 'c:' + k + ':ini:' + n + ':0'), st('mcq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1], null, 'c:' + k + ':ini:' + n + ':1')]);
-      const seen = b[3] + D.mods.filter(m => m[4] === k).reduce((x, m) => x + m[3], 0), again = Math.round(.25 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
+const papers = PY.flatMap(([n, y]) => [st('pyq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0], null, 'c:' + k + ':ini:' + n + ':0'), st('pyq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1], null, 'c:' + k + ':ini:' + n + ':1')]);
+      // CoreBTR PYQs get their second meeting through the Marrow papers, so only Marrow modules are repeated here
+      const seen = D.mods.filter(m => m[4] === k).reduce((x, m) => x + m[3], 0), again = Math.round(.25 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
       sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150), 0, null, 'c:' + k + ':rev')].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q, q, null, 'c:' + k + ':again:' + i))), 'Fourth revision');
     });
     // The remaining Marrow modules close the third round, so that a late week costs the least-asked ones first
     order.forEach(k => { const m = modsOf(k, 3); if (m.length) sittings('f', k, m, 'Rest of Marrow', 'r') });
+    // The oldest papers come last of all: if days are lost, these are what a late finish costs
+    order.forEach(k => { if (oldest[k].length) sittings('f', k, oldest[k], 'Oldest papers', 'o') });
     return out;
   }
 

@@ -84,7 +84,8 @@ for m in mods:m['tier']=frozen.get((m['s'],str(m['n'])),m['tier'])
 pyq={}
 for l in rd('pyq.txt'):
     n_,v=l.split('|');v=list(map(int,v.split(',')));cols="A17 A18 A19 A20 N18 N19 N20 I21 N21 I22 N22 N23 I23 I24 N24 I25 N25 I26 N26".split();d=dict(zip(cols,v))
-    pyq[n_]=[d['I23']+d['I24'],d['I25']+d['I26'],d['N22']+d['N23']+d['N24'],d['N25']+d['N26'],sum(v)]
+    pyq[n_]=[d['I23']+d['I24'],d['I25']+d['I26'],d['N22']+d['N23']+d['N24'],d['N25']+d['N26'],sum(v),d['A17']+d['A18']+d['A19']+d['A20'],d['N18']+d['N19']+d['N20']+d['N21'],d['I21']+d['I22']]
+    assert sum(pyq[n_])-pyq[n_][4]==pyq[n_][4]
 out=dict(blocks=[[b['id'],b['name'],b['w'],b['q'],b['zv'],b['pyq'],b['parts']] for b in blocks],
  mods=[[m['s'],m['n'],m['t'],m['q'],m['b'],m['tier']] for m in mods],pyq=pyq,
  schema=[[t,c] for t,c in sorted(sch,key=lambda x:(-x[1],x[0]))])
