@@ -6,8 +6,8 @@
   const PHASES = [
     { id: 'a', name: 'First round', what: 'Watch once, recall, then that topic\'s questions', start: '2026-12-22' },
     { id: 'b', name: 'Second round', what: 'Second revision, all PYQs, the most-asked Marrow modules', start: '2027-02-01' },
-    { id: 'f', name: 'Third round', what: 'Third revision, the rest of CoreBTR questions, more Marrow', start: '2027-03-16' },
-    { id: 'c', name: 'INI-CET sprint', what: 'Fourth revision, INI-CET papers, wrong questions again', start: '2027-04-17' }
+    { id: 'f', name: 'Third round', what: 'Third revision, the rest of CoreBTR and all of Marrow', start: '2027-03-06' },
+    { id: 'c', name: 'INI-CET sprint', what: 'Fourth revision, INI-CET papers, wrong questions again', start: '2027-04-22' }
   ];
   const ORDER = ['ren', 'gi', 'cvs', 'end', 'psy', 'res', 'hem', 'neu', 'rhe', 'der', 'sur', 'pat', 'imm', 'obg', 'ane', 'ped', 'pha', 'psm', 'rad', 'mic', 'oph', 'ent', 'ort', 'fmt', 'phy', 'bio', 'ana'];
   // [name, questions, minutes]
@@ -24,6 +24,8 @@
     '2027-04-25': G('CoreBTR Grand Test 11, INI-CET pattern', 200, 180), '2027-05-02': G('CoreBTR INI-CET Mock', 200, 180),
     '2027-05-09': G('Marrow INI-CET pattern test', 200, 180), '2027-05-16': G('INI-CET May 2026 paper', 200, 180)
   };
+  // Which plan subject carries each Marrow paper
+  const S2B = { Anatomy: 'ana', Physiology: 'phy', Biochemistry: 'bio', Pharmacology: 'pha', Microbiology: 'mic', Pathology: 'pat', PSM: 'psm', FMT: 'fmt', Ophthalmology: 'oph', ENT: 'ent', Anaesthesia: 'ane', Dermatology: 'der', Psychiatry: 'psy', Radiology: 'rad', Medicine: 'cvs', Surgery: 'sur', Orthopaedics: 'ort', Paediatrics: 'ped', OBG: 'obg' };
   const INI = '2027-05-22';
   const EXTRA = { der: [['Textbook review: Neena Khanna', 126]], ane: [['Textbook review: Ajay Yadav', 157]], psm: [['PSM updates', 27], ['Textbook review: Park', 151]], neu: [['Video-based MCQs', 29], ['Stroke 2026 update', 11]], sur: [['Surviving Sepsis 2026 update', 15]], cvs: [['Dyslipidaemia 2026 update', 10]], res: [['Pulmonary embolism 2026 update', 6]], obg: [['PPH WHO 2025 update', 7]], bio: [['Cell trafficking', 11]], pha: [['New drugs and updates', 21]] };
 
@@ -42,11 +44,11 @@
     const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3]);
     const modsOf = (blk, tier) => D.mods.filter(m => m[4] === blk && m[5] === tier).map(modStep);
     // Cuts one subject's long list of steps into sittings of about two and a half hours.
-    const sittings = (ph, k, steps, title) => {
+    const sittings = (ph, k, steps, title, pre) => {
       const cards = []; let cur = [], t = 0;
-      steps.forEach(x => { if (cur.length && t + x.min > 165) { cards.push(cur); cur = []; t = 0 } cur.push(x); t += x.min });
+      steps.forEach(x => { if (cur.length && t + x.min > 200) { cards.push(cur); cur = []; t = 0 } cur.push(x); t += x.min });
       if (cur.length) cards.push(cur);
-      cards.forEach((c, i) => card(ph, ph + ':' + k + ':' + i, k, title + (cards.length > 1 ? ', sitting ' + (i + 1) + ' of ' + cards.length : ''), c));
+      cards.forEach((c, i) => card(ph, (pre || ph) + ':' + k + ':' + i, k, title + (cards.length > 1 ? ', sitting ' + (i + 1) + ' of ' + cards.length : ''), c));
     };
     order.forEach(k => {
       const b = B[k];
@@ -68,16 +70,12 @@
       sittings('b', k, second, 'Second revision'); sittings('f', k, third, 'Third revision');
       (EXTRA[k] || []).forEach((x, i) => card('b', 'x:' + k + ':' + i, k, x[0], [st('watch', 'Watch this short extra on CoreBTR', x[1] / sp)]));
       const tot = b[6].reduce((s, p) => s + (p[1] || 60), 0);
-const seen = b[3] + D.mods.filter(m => m[4] === k && m[5] < 3).reduce((x, m) => x + m[3], 0), again = Math.round(.33 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
-      sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150))].concat(Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q * 1.1, q))), 'Fourth revision');
+const papers = Object.entries(D.pyq).filter(([n]) => S2B[n] === k).flatMap(([n, y]) => [st('mcq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0]), st('mcq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1])]);
+      const seen = b[3] + D.mods.filter(m => m[4] === k).reduce((x, m) => x + m[3], 0), again = Math.round(.25 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
+      sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150))].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q, q))), 'Fourth revision');
     });
-    // Marrow modules marked 3 (least asked) are not scheduled: they wait in Subjects for after INI-CET
-    // papers: one card per Marrow subject, slotted between the revisions
-    const S2B = { Anatomy: 'ana', Physiology: 'phy', Biochemistry: 'bio', Pharmacology: 'pha', Microbiology: 'mic', Pathology: 'pat', PSM: 'psm', FMT: 'fmt', Ophthalmology: 'oph', ENT: 'ent', Anaesthesia: 'ane', Dermatology: 'der', Psychiatry: 'psy', Radiology: 'rad', Medicine: 'cvs', Surgery: 'sur', Orthopaedics: 'ort', Paediatrics: 'ped', OBG: 'obg' };
-    Object.entries(D.pyq).forEach(([s, y]) => {
-      const put = (ph, id, name, steps) => { const at = out[ph].map(c => c.blk).lastIndexOf(S2B[s]); out[ph].splice(at + 1, 0, { id, ph, blk: S2B[s], title: s + ', ' + name, steps }) };
-      put('c', 'ci:' + s, 'INI-CET papers', [st('mcq', 'INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0]), st('mcq', 'INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1])]);
-    });
+    // The remaining Marrow modules close the third round, so that a late week costs the least-asked ones first
+    order.forEach(k => { const m = modsOf(k, 3); if (m.length) sittings('f', k, m, 'Rest of Marrow', 'r') });
     return out;
   }
 
@@ -93,10 +91,10 @@ const seen = b[3] + D.mods.filter(m => m[4] === k && m[5] < 3).reduce((x, m) => 
     return null;
   }
   function capacity(set, date) {
-    // Own hours if typed in Settings. Otherwise it climbs slowly: 3, 5, 6, 7, 8.
+    // Own hours if typed in Settings. Otherwise it climbs slowly: 3, 5, 7, 9, 10.
     if (date >= '2027-05-20' && date < INI) return 4 * 60;   // two easy days before the exam
     if (set.hours) return set.hours * 60;
-    return 60 * (date <= '2026-12-24' ? 3 : date <= '2026-12-31' ? 5 : date <= '2027-01-31' ? 6 : date <= '2027-02-28' ? 7 : 8);
+    return 60 * (date <= '2026-12-24' ? 3 : date <= '2026-12-31' ? 5 : date <= '2027-01-31' ? 7 : date <= '2027-02-28' ? 9 : 10);
   }
   /* The cards suggested for a date */
   function propose(cards, done, set, date) {

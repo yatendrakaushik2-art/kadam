@@ -136,8 +136,8 @@
       + '<p>The three stones are video, recall and questions. Tap one to mark or unmark it.</p><div class="' + COL[k] + '">'
       + L.map(c => '<div class="row"><span class="grow">' + esc(c.title) + '</span><span class="marks">' + c.steps.map((s, i) => mk(c.id, i, c.title + ', ' + s.kind)).join('') + '</span></div>').join('') + '</div>'
       + rounds.map(([p, n]) => { const [d, a] = prog(k, p); return '<div class="set"><span>' + n + '</span><b>' + d + ' of ' + a + ' steps</b></div>' }).join('')
-      + '<h2>Marrow modules</h2><p>Most asked first. The last group waits until after INI-CET.</p>'
-      + [[1, 'In the second round'], [2, 'In the third round'], [3, 'After INI-CET, or if this subject is weak']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + g.map(m => '<div class="topicrow"><span>' + esc(m[2]) + '</span><b>' + (m[3] || '?') + '</b></div>').join('') + '<br>' : '' }).join('') + '</div>';
+      + '<h2>Marrow, all ' + M.length + ' modules</h2><p>Every one is planned before INI-CET. The groups only show the order.</p>'
+      + [[1, 'In the second round'], [2, 'In the third round'], [3, 'At the end of the third round']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + g.map(m => '<div class="topicrow"><span>' + esc(m[2]) + '</span><b>' + (m[3] || '?') + '</b></div>').join('') + '<br>' : '' }).join('') + '</div>';
     $('#bk').onclick = () => { sub = null; draw(true) };
     app.querySelectorAll('[data-d]').forEach(x => x.onclick = () => { const q = x.dataset.d; if (S.done[q]) delete S.done[q]; else S.done[q] = today(); save(); x.classList.toggle('on'); x.setAttribute('aria-pressed', !!S.done[q]) });
   }
@@ -178,7 +178,7 @@
   }
   function vHow() {
     app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you closed everything and wrote what you remember.</li><li>You did its ZV Recommended questions.</li><li>You wrote one line for each wrong one.</li></ol>'
-      + '<h2>The four rounds</h2><ol class="rules"><li>By 31 January: the whole course once, with 3,300 questions.</li><li>By mid March: second revision, every CoreBTR PYQ, the most asked Marrow modules.</li><li>By mid April: third revision, the rest of CoreBTR, more Marrow.</li><li>Before 22 May: fourth revision, INI-CET papers, and your wrong questions again.</li></ol>'
+      + '<h2>The four rounds</h2><ol class="rules"><li>By 31 January: the whole course once, with 3,300 questions.</li><li>By early March: second revision, every CoreBTR PYQ, the most asked Marrow modules.</li><li>By 21 April: third revision, the rest of CoreBTR and all of Marrow.</li><li>Before 22 May: fourth revision, INI-CET papers, and your wrong questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
       + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p></div>';
     wireBack();
@@ -186,7 +186,7 @@
   function vSet() {
     const o = order();
     app.innerHTML = '<div class="page">' + back + '<h1>Settings</h1>'
-      + '<label class="set"><span>Study hours a day<br><small>Empty means 3 now, 6 in January, 8 from March</small></span><input id="hrs" type="number" inputmode="decimal" min="1" max="16" step="any" value="' + (S.set.hours || '') + '"></label>'
+      + '<label class="set"><span>Study hours a day<br><small>Empty means 3 now, 7 in January, 9 in February, 10 from March</small></span><input id="hrs" type="number" inputmode="decimal" min="1" max="16" step="any" value="' + (S.set.hours || '') + '"></label>'
       + '<label class="set"><span>Video speed</span><input id="spd" type="number" inputmode="decimal" min="1" max="3" step="any" value="' + S.set.speed + '"></label>'
       + '<label class="set"><span>Add a day off</span><input id="off" type="date"></label>'
       + Object.keys(S.set.off).sort().filter(d => d >= today()).map(d => '<div class="set"><span>' + dt(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '</span><button class="link" data-off="' + d + '">Remove</button></div>').join('')

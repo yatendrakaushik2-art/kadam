@@ -15,12 +15,12 @@ Static site, no build step, no server, no tracking. Progress stays in the phone'
 
 | Round | Ends about | Work |
 |---|---|---|
-| First | 30 Jan 2027 | each video once, same-day recall, ZV Recommended questions |
-| Second | 15 Mar | revision 2, remaining CoreBTR PYQs, Marrow tier 1 |
-| Third | 16 Apr | revision 3, rest of CoreBTR questions, Marrow tier 2 |
-| INI-CET sprint | 14 May | revision 4, INI-CET 2023 to 2026 papers, wrong questions again |
+| First | 29 Jan 2027 | each video once, same-day recall, ZV Recommended questions |
+| Second | 5 Mar | revision 2, remaining CoreBTR PYQs, Marrow group 1 |
+| Third | 21 Apr | revision 3, rest of CoreBTR questions, Marrow groups 2 and 3 |
+| INI-CET sprint | 13 May | revision 4, INI-CET 2023 to 2026 papers, wrong questions again |
 
-Marrow tier 3 (6,648 least asked questions) is listed but not scheduled.
+All 835 Marrow modules (16,165 questions) and all 9,707 CoreBTR questions are scheduled before the exam. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
 
 ## Code map
 
