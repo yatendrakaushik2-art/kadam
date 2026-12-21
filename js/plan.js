@@ -44,7 +44,7 @@
     const order = (set.order && set.order.length === D.blocks.length) ? set.order : ORDER, sp = set.speed || 1.25;
     const B = Object.fromEntries(D.blocks.map(b => [b[0], b])), out = { a: [], b: [], f: [], c: [] };
     const card = (ph, id, blk, title, steps) => out[ph].push(name({ id, ph, blk, title, steps }));
-    const modStep = m => st('marrow', m[2] + ' (Marrow ' + m[0] + ' ' + m[1] + ')', m[3] * Q_MIN, m[3], m[0] + '|' + m[1], 'M:' + m[0] + '|' + m[1]);
+    const modStep = m => st('marrow', 'Marrow QBank, ' + m[0] + ', module ' + m[1] + ': ' + m[2], m[3] * Q_MIN, m[3], m[0] + '|' + m[1], 'M:' + m[0] + '|' + m[1]);
     const modsOf = (blk, tier) => D.mods.filter(m => m[4] === blk && m[5] === tier).map(modStep);
     // Cuts one subject's long list of steps into sittings of about two and a half hours.
     const sittings = (ph, k, steps, title, pre) => {
@@ -59,30 +59,30 @@
       b[6].forEach((p, i) => {
         const [t, m, , zv, py] = p;
         card('a', 'a:' + k + ':' + i, k, t, [
-          m ? st('watch', 'Watch the video once, book open', m / sp) : st('watch', 'No video for this one. Read it in your BTR book', 45),
-          st('recall', 'Close everything. Write what you remember', clamp((m || 60) * .25, 10, 30)),
-          st('mcq', 'Do its ZV Recommended questions', zv * Q_MIN, zv)]);
+          m ? st('watch', 'CoreBTR app: watch this video once, BTR book open', m / sp) : st('watch', 'BTR book: read this topic. It has no video', 45),
+          st('recall', 'Paper and pen: close everything and write what you remember', clamp((m || 60) * .25, 10, 30)),
+          st('mcq', 'CoreBTR QBank: this topic\'s ZV Recommended questions', zv * Q_MIN, zv)]);
       });
       const n = b[6].length, share = (list, i) => list.filter((x, j) => Math.min(n - 1, Math.floor(j * n / list.length)) === i);
       const m1 = modsOf(k, 1), m2 = modsOf(k, 2);
       const second = [], third = [];
       b[6].forEach((p, i) => {
-        second.push(st('revise', 'Revise from your BTR book: ' + p[0], clamp((p[1] || 60) * .3, 10, 35), 0, null, 'b:' + k + ':rev:' + i), st('mcq', 'CoreBTR PYQs not done yet: ' + p[0], p[4] * Q_MIN, p[4], null, 'b:' + k + ':pyq:' + i), ...share(m1, i));
+        second.push(st('revise', 'BTR book: revise ' + p[0], clamp((p[1] || 60) * .3, 10, 35), 0, null, 'b:' + k + ':rev:' + i), st('mcq', 'CoreBTR QBank: PYQs you have not done yet, ' + p[0], p[4] * Q_MIN, p[4], null, 'b:' + k + ':pyq:' + i), ...share(m1, i));
         const rest = Math.max(0, p[2] - p[3] - p[4]);
-        third.push(st('revise', 'Revise from book and pearls: ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'Rest of CoreBTR questions: ' + p[0], rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
+        third.push(st('revise', 'BTR book and pearls: revise ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'CoreBTR QBank: all remaining questions, ' + p[0], rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
       });
       // Marrow previous year papers. Second round: NEET PG 2022 to 2026. Third round: everything older.
       const PY = Object.entries(D.pyq).filter(([n]) => S2B[n] === k), R = 1;   // a minute each: these are questions he has already met in the CoreBTR PYQs
-      const py = (n, y, j, what) => y[j] ? [st('pyq', n + ': ' + what + ' (Marrow PYQ)', y[j] * R, y[j], null, 'p:' + n + ':' + j)] : [];
+      const py = (n, y, j, what) => y[j] ? [st('pyq', 'Marrow PYQ, ' + n + ': ' + what, y[j] * R, y[j], null, 'p:' + n + ':' + j)] : [];
       PY.forEach(([n, y]) => { second.push(...py(n, y, 2, 'NEET PG 2022 to 2024'), ...py(n, y, 3, 'NEET PG 2025 and 2026')); third.push(...py(n, y, 7, 'INI-CET 2021 and 2022')) });
       oldest[k] = PY.flatMap(([n, y]) => [...py(n, y, 6, 'NEET PG 2018 to 2021'), ...py(n, y, 5, 'AIIMS 2017 to 2020')]);
       sittings('b', k, second, 'Second revision'); sittings('f', k, third, 'Third revision');
-      (EXTRA[k] || []).forEach((x, i) => card('b', 'x:' + k + ':' + i, k, x[0], [st('watch', 'Watch this short extra on CoreBTR', x[1] / sp)]));
+      (EXTRA[k] || []).forEach((x, i) => card('b', 'x:' + k + ':' + i, k, x[0], [st('watch', 'CoreBTR app: watch this short extra video', x[1] / sp)]));
       const tot = b[6].reduce((s, p) => s + (p[1] || 60), 0);
-const papers = PY.flatMap(([n, y]) => [st('pyq', n + ': INI-CET 2023 and 2024 (Marrow PYQ)', y[0] * Q_MIN, y[0], null, 'c:' + k + ':ini:' + n + ':0'), st('pyq', n + ': INI-CET 2025 and 2026 (Marrow PYQ)', y[1] * Q_MIN, y[1], null, 'c:' + k + ':ini:' + n + ':1')]);
+const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET 2023 and 2024', y[0] * Q_MIN, y[0], null, 'c:' + k + ':ini:' + n + ':0'), st('pyq', 'Marrow PYQ, ' + n + ': INI-CET 2025 and 2026', y[1] * Q_MIN, y[1], null, 'c:' + k + ':ini:' + n + ':1')]);
       // CoreBTR PYQs get their second meeting through the Marrow papers, so only Marrow modules are repeated here
       const seen = D.mods.filter(m => m[4] === k).reduce((x, m) => x + m[3], 0), again = Math.round(.25 * seen), bits = Math.ceil(again / 50), q = Math.round(again / bits);
-      sittings('c', k, [st('revise', 'Fast read of the BTR book and pearls', clamp(tot * .25, 20, 150), 0, null, 'c:' + k + ':rev')].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Wrong and guessed ones again, set ' + (i + 1) + ' of ' + bits, q, q, null, 'c:' + k + ':again:' + i))), 'Fourth revision');
+      sittings('c', k, [st('revise', 'BTR book and pearls: one fast read of the subject', clamp(tot * .25, 20, 150), 0, null, 'c:' + k + ':rev')].concat(papers, Array.from({ length: bits }, (_, i) => st('mcq', 'Marrow QBank: your wrong and guessed questions again, set ' + (i + 1) + ' of ' + bits, q, q, null, 'c:' + k + ':again:' + i))), 'Fourth revision');
     });
     // The remaining Marrow modules close the third round, so that a late week costs the least-asked ones first
     order.forEach(k => { const m = modsOf(k, 3); if (m.length) sittings('f', k, m, 'Rest of Marrow', 'r') });

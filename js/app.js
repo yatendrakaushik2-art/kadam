@@ -109,8 +109,8 @@
     if (!draft || draft.day !== day) { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: [], cut: p.cut || {}, off: p.off } }
     const keep = () => { S.draft = draft; save(); draw() };
     const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
-    app.innerHTML = clockHtml() + '<div class="page"><h1>Today\'s page</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : 'These fit today. Tap one to leave it for another day, or add your own.') + '</p>'
-      + T.map((c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small></span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>').join('')
+    app.innerHTML = clockHtml() + '<div class="page"><h1>Today\'s page</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : 'These fit today. Each card lists what to do and where. Tap a card to leave it for another day, or add your own.') + '</p>'
+      + T.map((c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>').join('')
       + draft.own.map((o, i) => '<div class="pick mine lime" aria-pressed="' + o.on + '"><button class="grow" data-o="' + i + '" aria-pressed="' + o.on + '"><b>' + esc(o.t) + '</b><small>Added by you</small></button><button class="m" data-e="' + i + '" aria-label="Change ' + esc(o.t) + ', ' + mins(o.m) + '">' + mins(o.m) + '</button></div>').join('')
       + '<div class="add"><input class="field-in" id="own" placeholder="Write one more thing" aria-label="Write one more thing" enterkeyhint="done"><button class="btn plain" id="add">Add</button></div>'
       + '<div class="acts"><button class="btn" id="go">' + (m ? 'This is my day, ' + mins(m) : 'This is my day') + '</button></div></div>';
@@ -136,6 +136,12 @@
         const n = { t, m, on: true }; if (at < 0) draft.own.push(n); else draft.own[at] = n; closeSheet(); keep();
       };
     });
+  }
+  // What exactly is left in a card: each step with its place (CoreBTR app, BTR book, Marrow) and time
+  function todo(c, n) {
+    const all = c.steps.slice(0, n || c.steps.length), L = all.filter(x => !S.done[x.k]), was = all.length - L.length;
+    const note = c.ph === 'a' && S.done[c.steps[0].k] && L.length ? 'Video already watched. Left to do:' : was && L.length ? was + (was > 1 ? ' steps' : ' step') + ' already done. Left to do:' : '';
+    return (note ? '<span class="st note2">' + note + '</span>' : '') + L.slice(0, 6).map(x => '<span class="st">' + esc(x.label) + '<i>' + (x.q ? x.q + ' questions, ' : '') + mins(x.min) + '</i></span>').join('') + (L.length > 6 ? '<span class="st note2">and ' + (L.length - 6) + ' more steps</span>' : '');
   }
   const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x, i) => s + (S.done[x.k] ? 0 : x.min), 0);
 
