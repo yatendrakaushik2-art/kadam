@@ -20,7 +20,7 @@ Static site, no build step, no server, no tracking. Progress stays in the phone'
 | Third | 21 Apr | revision 3, rest of CoreBTR questions, Marrow groups 2 and 3 |
 | INI-CET sprint | 13 May | revision 4, INI-CET 2023 to 2026 papers, wrong questions again |
 
-All 835 Marrow modules (16,165 questions) and all 9,707 CoreBTR questions are scheduled before the exam. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
+All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions are scheduled before the exam. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
 
 ## Code map
 

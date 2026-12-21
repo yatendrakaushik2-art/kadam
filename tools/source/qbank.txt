@@ -352,7 +352,7 @@ Bacterial Infections|20
 Viral Infections|22
 Fungal and Protozoal Infections|29
 Arthropod and Parasitic Infections|17
-[Module 18 - title not visible, STI section]|16
+Syphilis|16
 Non Syphilitic Sexually Transmitted Diseases|20
 Genodermatoses & Nutritional Disorders|22
 Connective Tissue Disorders|21
@@ -505,7 +505,7 @@ Demography II: Demographic indicators|23
 Family Planning|21
 Preventive Obstetrics, Paediatrics and Geriatrics|27
 Energy Metabolism and Macronutrients|16
-[Module 31 - Micronutrients and Water..., count not visible]|0
+Micronutrients and Water|16
 Food Quality and Processing|9
 Concepts of Sociology and Psychology|20
 Social Organization and Economics|24

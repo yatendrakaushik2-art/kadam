@@ -78,6 +78,9 @@ def pick(pool,target,floor):
     return out
 t1=pick(mods,5000,.2);r=[m for m in mods if m not in t1];t2=pick(r,4500,.15)
 for m in mods:m['tier']=1 if m in t1 else 2 if m in t2 else 3
+# Groups are frozen in groups.txt: a regrouped module would move cards that already have ticks on the phone.
+frozen={tuple(l.split('|')[:2]):int(l.split('|')[2]) for l in rd('groups.txt')}
+for m in mods:m['tier']=frozen.get((m['s'],str(m['n'])),m['tier'])
 pyq={}
 for l in rd('pyq.txt'):
     n_,v=l.split('|');v=list(map(int,v.split(',')));cols="A17 A18 A19 A20 N18 N19 N20 I21 N21 I22 N22 N23 I23 I24 N24 I25 N25 I26 N26".split();d=dict(zip(cols,v))
