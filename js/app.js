@@ -110,13 +110,16 @@
     const keep = () => { S.draft = draft; save(); draw() };
     const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
     app.innerHTML = clockHtml() + '<div class="page"><h1>Today\'s page</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : 'These fit today. Each card lists what to do and where. Tap a card to leave it for another day, or add your own.') + '</p>'
+      + (stale(day) ? '<div class="note"><b>No step was ticked yesterday, so the same topics are here again.</b> Kadam moves on only when a step is marked done.</div>' : '')
+      + (T.some(c => c.ph) ? '<button class="btn plain wide" id="did">I already did some of this</button>' : '')
       + T.map((c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>').join('')
       + draft.own.map((o, i) => '<div class="pick mine lime" aria-pressed="' + o.on + '"><button class="grow" data-o="' + i + '" aria-pressed="' + o.on + '"><b>' + esc(o.t) + '</b><small>Added by you</small></button><button class="m" data-e="' + i + '" aria-label="Change ' + esc(o.t) + ', ' + mins(o.m) + '">' + mins(o.m) + '</button></div>').join('')
       + '<div class="add"><input class="field-in" id="own" placeholder="Write one more thing" aria-label="Write one more thing" enterkeyhint="done"><button class="btn plain" id="add">Add</button></div>'
-      + '<div class="acts"><button class="btn" id="go">' + (m ? 'This is my day, ' + mins(m) : 'This is my day') + '</button></div></div>';
+      + '<div class="acts stick"><button class="btn" id="go">' + (m ? 'This is my day, ' + mins(m) : 'This is my day') + '</button></div></div>';
     app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { draft.on[b.dataset.i] = !draft.on[b.dataset.i]; keep() });
     app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = draft.own[b.dataset.o]; o.on = !o.on; keep() });
     app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => askTime(draft.own[b.dataset.e], +b.dataset.e, keep));
+    if ($('#did')) $('#did').onclick = () => askDid(T.filter(c => c.ph));
     const add = () => { const t = $('#own').value.trim(); if (t) askTime({ t, m: 30, on: true }, -1, keep); else $('#own').focus() };
     $('#add').onclick = add; $('#own').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add() } };
     $('#go').onclick = () => {
@@ -124,6 +127,21 @@
       const own = draft.own.filter(o => o.on);
       S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i]).concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut }; draft = null; delete S.draft; save(); draw();
     };
+  }
+  // True when yesterday was a study day and nothing was marked done on it
+  const stale = day => { const y = P.addDays(day, -1); return y >= '2026-12-21' && !P.isSun(y) && !S.set.off[y] && !Object.values(S.done).includes(y) };
+  /* Work done without the app: tick it here and the page moves on to the next topics */
+  function askDid(L) {
+    const on = {};
+    sheet('<h2>What have you already done?</h2><p>Tick it and new topics take its place.</p>' + L.map(c => '<h3>' + esc(c.title) + '</h3>' + c.steps.filter(x => !S.done[x.k]).map(x => '<button class="row ' + col(c) + '" data-s="' + esc(x.k) + '" aria-pressed="false"><span class="grow">' + esc(x.label) + '</span><span class="mk"><i></i></span></button>').join('')).join('') + '<div class="acts"><button class="btn plain" id="dx">Cancel</button><button class="btn" id="ds">Save</button></div>', s => {
+      s.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; on[k] = !on[k]; b.setAttribute('aria-pressed', on[k]); $('.mk', b).classList.toggle('on', on[k]) });
+      $('#dx').onclick = closeSheet;
+      $('#ds').onclick = () => {
+        const K = Object.keys(on).filter(k => on[k]); closeSheet(); if (!K.length) return;
+        K.forEach(k => S.done[k] = P.addDays(today(), -1)); dropDraft(); save(); draw(true);
+        toast(K.length + (K.length > 1 ? ' steps marked done' : ' step marked done'), () => { K.forEach(k => delete S.done[k]); dropDraft(); save(); draw() });
+      };
+    });
   }
   /* Name and exact time of an item he adds himself. at = its place in the list, -1 for a new one */
   function askTime(o, at, keep) {
@@ -215,8 +233,8 @@
     $('#q').oninput = () => { n = 40; show() }; show();
   }
   function vHow() {
-    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you closed everything and wrote what you remember.</li><li>You did its ZV Recommended questions.</li><li>You wrote one line for each wrong one.</li></ol>'
-      + '<h2>The four rounds</h2><ol class="rules"><li>By 31 January: the whole course once, with 3,300 questions.</li><li>By 8 March: second revision, every CoreBTR PYQ, Marrow NEET PG 2022 to 2026 papers, the most asked Marrow modules.</li><li>By 24 April: third revision, the rest of CoreBTR and all of Marrow. Then the oldest papers, in the days that remain.</li><li>By 18 May: fourth revision, INI-CET 2023 to 2026 papers, and your wrong Marrow questions again.</li></ol>'
+    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its ZV Recommended questions.</li><li>You wrote one line for each wrong one.</li></ol>'
+      + '<h2>The four rounds</h2><ol class="rules"><li>By about 1 February: the whole course once, with 3,300 questions.</li><li>By 8 March: second revision, every CoreBTR PYQ, Marrow NEET PG 2022 to 2026 papers, the most asked Marrow modules.</li><li>By 30 April: third revision, the rest of CoreBTR and all of Marrow. Then the oldest papers, in the days that remain.</li><li>By 17 May: fourth revision, INI-CET 2023 to 2026 papers, and your wrong Marrow questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
       + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p><h2>Previous year papers</h2><p>All 6,118 Marrow PYQ questions are planned, at one minute each because you meet them first in CoreBTR. The oldest papers (NEET PG 2018 to 2021, AIIMS 2017 to 2020) are the very last cards of the third round. The plan has no spare days now. If days are lost, those oldest papers are what gets left, and the Plan page will say so.</p></div>';
     wireBack();
@@ -224,7 +242,7 @@
   function vSet() {
     const o = order();
     app.innerHTML = '<div class="page">' + back + '<h1>Settings</h1>'
-      + '<label class="set"><span>Study hours a day<br><small>Empty means 3 now, 7 in January, 9 in February, 10 from March</small></span><input id="hrs" type="number" inputmode="decimal" min="1" max="16" step="any" value="' + (S.set.hours || '') + '"></label>'
+      + '<label class="set"><span>Study hours a day<br><small>Empty means 9 in December, 10 in January, 11 from February. With less, the full course does not fit before INI-CET</small></span><input id="hrs" type="number" inputmode="decimal" min="1" max="16" step="any" value="' + (S.set.hours || '') + '"></label>'
       + '<label class="set"><span>Video speed</span><input id="spd" type="number" inputmode="decimal" min="1" max="3" step="any" value="' + S.set.speed + '"></label>'
       + '<label class="set"><span>Add a day off</span><input id="off" type="date"></label>'
       + Object.keys(S.set.off).sort().filter(d => d >= today()).map(d => '<div class="set"><span>' + dt(d, { weekday: 'long', day: 'numeric', month: 'long' }) + '</span><button class="link" data-off="' + d + '">Remove</button></div>').join('')
@@ -262,6 +280,7 @@
     if (top) scrollTo(0, 0);
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; sub = null; draw(true) });
+  if (S.planV !== 160) { S.planV = 160; dropDraft(); save() }   // times changed in 1.6.0: refit a page that was only drafted
   draw();
   /* A new version arrives in the background. Reload once to use it, unless he is in the middle of typing. */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

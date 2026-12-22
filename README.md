@@ -15,12 +15,12 @@ Static site, no build step, no server, no tracking. Progress stays in the phone'
 
 | Round | Ends about | Work |
 |---|---|---|
-| First | 29 Jan 2027 | each video once, same-day recall, ZV Recommended questions |
+| First | 1 Feb 2027 | each video once, same-day recall, ZV Recommended questions |
 | Second | 8 Mar | revision 2, remaining CoreBTR PYQs, Marrow NEET PG 2022 to 2026 papers, Marrow group 1 |
-| Third | 24 Apr, oldest papers to 19 May | revision 3, rest of CoreBTR questions, INI-CET 2021-22 papers, Marrow groups 2 and 3, then NEET PG 2018-21 and AIIMS 2017-20 papers |
-| INI-CET sprint | 18 May | revision 4, INI-CET 2023 to 2026 papers, a quarter of Marrow questions again |
+| Third | 30 Apr | revision 3, rest of CoreBTR questions, INI-CET 2021-22 papers, Marrow groups 2 and 3, then NEET PG 2018-21 and AIIMS 2017-20 papers |
+| INI-CET sprint | 17 May | revision 4, INI-CET 2023 to 2026 papers, a quarter of Marrow questions again |
 
-All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions and all 6,118 Marrow PYQ questions are scheduled before the exam, with no spare days. This needs 7 hours a day in January, 9 in February and 10 from March, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
+All 835 Marrow modules (16,181 questions) and all 9,707 CoreBTR questions and all 6,118 Marrow PYQ questions are scheduled before the exam, with no spare days. This needs 9 hours a day in December, 10 in January and 11 from February, Sundays for tests. Group 3 closes the third round so that a late week costs the least-asked modules first.
 
 ## Code map
 
@@ -46,4 +46,5 @@ node tests/plan.test.js       # before every push
 - Marrow groups are frozen in `tools/source/groups.txt`. A new module needs a line there, or it gets a group from the name matching.
 - All 6,118 Marrow PYQ questions are planned at 1 minute each (repeats of CoreBTR PYQs). The oldest papers are the last cards of the third round, so lost days cost those first. The sprint repeats 25% of Marrow QBank questions only.
 - Question counts per topic are shared out from subject totals, so they are estimates. Module tiers come from matching names to the important-topics list, also an estimate.
-- Time assumptions: 1.5 minutes per question with its explanation, videos at 1.25x.
+- Time assumptions: first round 2 minutes per question, later rounds 1.5, videos at 1.25x. The first revision gets 1.5 minutes per minute of video (`REV_FIRST`), about 5 minutes a BTR page with writing. Later revisions are deliberately shorter.
+- The morning page says so when nothing was ticked the day before, and "I already did some of this" marks work done without the app.

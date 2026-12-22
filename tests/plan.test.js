@@ -17,7 +17,7 @@ w.days.slice(0, 14).forEach(d => console.log(d.date, (d.min / 60 || 0).toFixed(1
 // missed days only slide the queue
 const late = P.walk(cards, done, set, '2026-12-25', 260); assert(late.ends.a >= w.ends.a); console.log('start 3 days late ->', late.ends.a);
 const mq = all.flatMap(c => c.steps).filter(x => x.kind === 'marrow').reduce((s, x) => s + x.q, 0); assert.equal(mq, 16181, 'every Marrow module is planned'); console.log('Marrow before INI-CET', mq);
-assert(w.ends.a <= '2027-01-31' && w.ends.c < P.INI, 'everything ends before INI-CET');
+assert(w.ends.a <= '2027-02-01' && w.ends.f < P.INI && w.ends.c < P.INI, 'everything ends before INI-CET');
 const pq = all.flatMap(c => c.steps).filter(x => x.kind === 'pyq').reduce((s, x) => s + x.q, 0); assert.equal(pq, 6118, 'every Marrow PYQ question is planned');
 const cq = all.filter(c => /^[abf]$/.test(c.ph)).flatMap(c => c.steps).filter(x => x.kind === 'mcq').reduce((s, x) => s + x.q, 0); assert(Math.abs(cq - 9707) < 30, 'the whole CoreBTR QBank is planned: ' + cq);
 assert.equal(new Set(all.flatMap(c => c.steps).map(s => s.mod).filter(Boolean)).size, 835, 'each Marrow module has exactly one step');
@@ -30,4 +30,6 @@ const old = {}; all.forEach(c => c.steps.forEach((x, i) => old[c.id + '#' + i] =
 // a finished plan has done every question exactly once
 const fin = {}; w.days.forEach(d => d.ids.forEach(i => { const c = B[i]; if (c) c.steps.slice(0, (d.cut || {})[i]).forEach(x => { fin[x.k] = (fin[x.k] || 0) + 1 }) }));
 assert(names.every(k => fin[k] >= 1), 'no step is left out of the walk');
+// the first revision gets real time: about 5 minutes a page, never the old 10 to 30 minutes
+cards.a.forEach(c => { const v = c.steps[0]; if (v.min > 60) assert(c.steps[1].min >= 100, c.id + ' first revision is too short') });
 console.log('ok');

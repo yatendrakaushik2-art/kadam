@@ -3,6 +3,8 @@
    hours are full. Nothing is ever "overdue": an unfinished card is simply next. */
 (function (root) {
   const Q_MIN = 1.5;                       // minutes per question, explanation included
+  const Q_FIRST = 2;                       // first round: every question is new, so reading and explanation take longer
+  const REV_FIRST = 1.5;                   // first revision, minutes per minute of video: about 5 minutes a BTR page, writing included
   const PHASES = [
     { id: 'a', name: 'First round', what: 'Watch once, recall, then that topic\'s questions', start: '2026-12-22' },
     { id: 'b', name: 'Second round', what: 'Second revision, all PYQs, NEET PG papers, the most-asked Marrow modules', start: '2027-02-01' },
@@ -60,8 +62,8 @@
         const [t, m, , zv, py] = p;
         card('a', 'a:' + k + ':' + i, k, t, [
           m ? st('watch', 'CoreBTR app: watch this video once, BTR book open', m / sp) : st('watch', 'BTR book: read this topic. It has no video', 45),
-          st('recall', 'Paper and pen: close everything and write what you remember', clamp((m || 60) * .25, 10, 30)),
-          st('mcq', 'CoreBTR QBank: this topic\'s ZV Recommended questions', zv * Q_MIN, zv)]);
+          st('recall', 'First revision: go through every BTR page of this topic, then close the book and write it on paper', Math.max(30, Math.ceil((m || 60) * REV_FIRST / 5) * 5)),
+          st('mcq', 'CoreBTR QBank: this topic\'s ZV Recommended questions', zv * Q_FIRST, zv)]);
       });
       const n = b[6].length, share = (list, i) => list.filter((x, j) => Math.min(n - 1, Math.floor(j * n / list.length)) === i);
       const m1 = modsOf(k, 1), m2 = modsOf(k, 2);
@@ -103,10 +105,10 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
     return null;
   }
   function capacity(set, date) {
-    // Own hours if typed in Settings. Otherwise it climbs slowly: 3, 5, 7, 9, 10.
+    // Own hours if typed in Settings. Otherwise it climbs: 6.5, 9, 10, 11. Less than this and the whole course no longer fits before INI-CET.
     if (date >= '2027-05-20' && date < INI) return 4 * 60;   // two easy days before the exam
     if (set.hours) return set.hours * 60;
-    return 60 * (date <= '2026-12-24' ? 3 : date <= '2026-12-31' ? 5 : date <= '2027-01-31' ? 7 : date <= '2027-02-28' ? 9 : 10);
+    return 60 * (date <= '2026-12-22' ? 6.5 : date <= '2026-12-31' ? 9 : date <= '2027-01-31' ? 10 : 11);
   }
   /* The cards suggested for a date */
   function propose(cards, done, set, date) {
