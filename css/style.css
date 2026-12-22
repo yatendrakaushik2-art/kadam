@@ -68,6 +68,7 @@ textarea.field-in{min-height:120px;resize:vertical}
 .row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
 .row small{color:var(--soft);opacity:1}
 .tile{width:44px;height:38px;flex:none;border-radius:58% 42% 55% 45%/56% 60% 40% 44%;background:var(--c);display:grid;place-items:center;font:700 14px Baloo;padding-top:2px}
+.cols{display:flex;justify-content:flex-end;gap:4px;font-size:12px;color:var(--soft)}.cols span{width:44px;text-align:center;white-space:nowrap}
 .marks{display:flex;gap:4px}
 .mk{width:44px;height:44px;display:grid;place-items:center}
 .mk i{width:26px;height:22px;border-radius:58% 42% 55% 45%/56% 60% 40% 44%;background:#e9edf7;display:grid;place-items:center}

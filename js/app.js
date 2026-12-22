@@ -179,20 +179,53 @@
     if (sub) return vSubject(sub);
     app.innerHTML = '<div class="page"><h1>Subjects</h1><p>First round, topics finished.</p>' + order().map(k => {
       const L = cards.a.filter(c => c.blk === k), d = L.filter(c => P.isDone(c, S.done)).length;
-      return '<button class="row ' + COL[k] + '" data-k="' + k + '"><span class="tile">' + d + '/' + L.length + '</span><span class="grow"><b>' + esc(BLK[k][1]) + '</b></span></button>'
+      return '<button class="row ' + COL[k] + '" data-k="' + k + '"><span class="tile">' + d + '/' + L.length + '</span><span class="grow"><b>' + esc(BLK[k][1]) + '</b><small>' + BLK[k][8] + ' videos, ' + BLK[k][9].length + ' topic QBanks</small></span></button>'
     }).join('') + '</div>';
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sub = b.dataset.k; draw(true) });
   }
+  /* CoreBTR question banks. A bank has its own tick (Q:subject:n for a topic QBank, S:subject:zv|pyq|ex for a smart module).
+     It also counts as done when the plan's steps have covered it, and ticking it marks those steps, so nothing is planned twice.
+     S.via remembers which steps a bank tick marked, so that unticking takes back only those. */
+  const stepsOf = (k, kind, i) => (kind === 'zv' ? ['a:' + k + ':' + i + '#2'] : kind === 'pyq' ? ['b:' + k + ':pyq:' + i] : ['f:' + k + ':rest:' + i]);
+  const every = (k, kind) => BLK[k][6].flatMap((p, i) => stepsOf(k, kind, i));
+  const partSteps = (k, i) => ['zv', 'pyq', 'ex'].flatMap(x => stepsOf(k, x, i));
+  const has = L => L.every(x => S.done[x]);
+  function bankOn(id) {
+    if (S.done[id]) return true;
+    const [t, k, n] = id.split(':');
+    if (t === 'Q') return has(partSteps(k, BLK[k][9][n][2]));
+    return has(every(k, 'zv')) && (n === 'zv' || has(every(k, n)));
+  }
+  function setBank(id, on) {
+    const [t, k, n] = id.split(':'), via = S.via = S.via || {}, T = BLK[k][9], part = t === 'Q' ? T[n][2] : -1;
+    const mates = T.map((x, i) => 'Q:' + k + ':' + i).filter((x, i) => T[i][2] === part);
+    if (on) {
+      S.done[id] = today();
+      const L = t === 'Q' ? (has(mates) ? partSteps(k, part) : []) : every(k, n).concat(n !== 'zv' && bankOn('S:' + k + ':pyq') && bankOn('S:' + k + ':ex') ? every(k, 'zv') : []);
+      L.forEach(x => { if (!S.done[x]) { S.done[x] = today(); via[x] = id } });
+      return;
+    }
+    if (t === 'Q' && has(partSteps(k, part))) mates.forEach(m => { if (!S.done[m]) S.done[m] = today() });   // the other topics of this video stay done
+    delete S.done[id];
+    const mine = t === 'Q' ? mates : [id];
+    Object.keys(via).forEach(x => { if (mine.includes(via[x])) { delete S.done[x]; delete via[x] } });
+    if (bankOn(id)) (t === 'Q' ? stepsOf(k, 'ex', part) : every(k, n)).forEach(x => { delete S.done[x]; delete via[x] });
+  }
+  const qrow = (id, name, note) => { const on = bankOn(id); return '<div class="row"><span class="grow">' + esc(name) + '<br><small>' + esc(note) + '</small></span><button class="mk' + (on ? ' on' : '') + '" data-q="' + id + '" aria-pressed="' + on + '" aria-label="' + esc(name) + ' done"><i></i></button></div>' };
   function vSubject(k) {
     const b = BLK[k], L = cards.a.filter(c => c.blk === k), M = D.mods.filter(m => m[4] === k), rounds = [['b', 'Second round'], ['f', 'Third round'], ['c', 'INI-CET sprint']];
     const mk = (id, i, lab) => '<button class="mk' + (S.done[id + '#' + i] ? ' on' : '') + '" data-d="' + id + '#' + i + '" aria-pressed="' + !!S.done[id + '#' + i] + '" aria-label="' + esc(lab) + '"><i></i></button>';
     app.innerHTML = '<div class="page"><button class="back" id="bk">Back to subjects</button><div class="head ' + COL[k] + '"><h1>' + esc(b[1]) + '</h1><p>' + b[3] + ' CoreBTR questions, ' + M.reduce((s, m) => s + m[3], 0) + ' on Marrow</p></div>'
-      + '<p>The three stones are video, recall and questions. Tap one to mark or unmark it.</p><div class="' + COL[k] + '">'
-      + L.map(c => '<div class="row"><span class="grow">' + esc(c.title) + '</span><span class="marks">' + c.steps.map((s, i) => mk(c.id, i, c.title + ', ' + s.kind)).join('') + '</span></div>').join('') + '</div>'
+      + '<h2>CoreBTR videos, ' + b[8] + '</h2><div class="cols"><span>Watched</span><span>Revised</span></div><div class="' + COL[k] + '">'
+      + L.map((c, i) => '<div class="row"><span class="grow">' + esc(c.title) + (b[6][i][1] ? '' : '<br><small>No video, read it from the BTR book</small>') + '</span><span class="marks">' + mk(c.id, 0, c.title + ', watched') + mk(c.id, 1, c.title + ', revised') + '</span></div>').join('') + '</div>'
+      + '<h2>CoreBTR topic QBanks, ' + b[9].length + '</h2><div class="' + COL[k] + '">' + b[9].map((t, i) => qrow('Q:' + k + ':' + i, t[0], t[1] + ' questions')).join('') + '</div>'
+      + '<h2>CoreBTR smart modules, 3</h2><p>These hold the same questions as the topic QBanks, sorted another way.</p><div class="' + COL[k] + '">'
+      + qrow('S:' + k + ':zv', '#ZVRecommended Qs', b[4] + ' questions, first round') + qrow('S:' + k + ':pyq', 'PYQs', b[5] + ' questions, second round') + qrow('S:' + k + ':ex', 'All QBank Qs (Excluding PYQs)', b[7] + ' questions, finished in the third round') + '</div><h2>Rounds</h2>'
       + rounds.map(([p, n]) => { const [d, a] = prog(k, p); return '<div class="set"><span>' + n + '</span><b>' + d + ' of ' + a + ' steps</b></div>' }).join('')
       + '<h2>Marrow, all ' + M.length + ' modules</h2><p>Every one is planned before INI-CET. The groups only show the order.</p>'
       + [[1, 'In the second round'], [2, 'In the third round'], [3, 'At the end of the third round']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + '<div class="' + COL[k] + '">' + g.map(m => { const q = modKey[m[0] + '|' + m[1]]; return '<div class="row"><span class="grow">' + esc(m[2]) + '<br><small>' + (m[3] ? m[3] + ' questions' : 'question count not read') + '</small></span><button class="mk' + (S.done[q] ? ' on' : '') + '" data-d="' + q + '" aria-pressed="' + !!S.done[q] + '" aria-label="' + esc(m[2]) + ' done"><i></i></button></div>' }).join('') + '</div><br>' : '' }).join('') + '</div>';
     $('#bk').onclick = () => { sub = null; draw(true) };
+    app.querySelectorAll('[data-q]').forEach(x => x.onclick = () => { setBank(x.dataset.q, !bankOn(x.dataset.q)); dropDraft(); save(); draw() });
     app.querySelectorAll('[data-d]').forEach(x => x.onclick = () => { const q = x.dataset.d; if (S.done[q]) delete S.done[q]; else S.done[q] = today(); save(); x.classList.toggle('on'); x.setAttribute('aria-pressed', !!S.done[q]) });
   }
 
@@ -207,7 +240,7 @@
     const nice = d => dt(d, { day: 'numeric', month: 'short' });
     app.innerHTML = '<div class="page"><h1>Plan</h1><p>Miss a day and nothing turns red. The next day simply carries on, and these dates move.</p><ol class="path">'
       + P.PHASES.map((p, i) => { const e = w.ends[p.id], late = e && p.id === 'a' && e > '2027-01-31'; return '<li class="' + (p.id === cur ? 'cur' : '') + '"><span class="tile ' + ['aqua', 'mango', 'guava', 'jamun'][i] + '">' + (i + 1) + '</span><div><b>' + p.name + '</b><span>' + p.what + '</span><span>' + (cards[p.id].every(c => P.isDone(c, S.done)) ? 'Finished' : e ? 'Ends about ' + nice(e) + (late ? ', a little after January' : '') : 'Will not fit before INI-CET at this pace. Do the first cards of each day; the most asked work comes first.') + '</span></div></li>' }).join('') + '</ol>'
-      + '<h2>Finished so far</h2>' + (() => { const main = Object.values(cards).flat().flatMap(c => c.steps), qa = k => main.reduce((s, x) => s + (x.kind === k && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'), qd = k => main.reduce((s, x) => s + (x.kind === k && S.done[x.k] && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'); const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['CoreBTR questions', qd('mcq'), qa('mcq')], ['Marrow modules', md, D.mods.length], ['Marrow questions', qd('marrow'), qa('marrow')], ['Marrow PYQ questions', qd('pyq'), qa('pyq')], ['Sunday tests', Object.keys(P.TESTS).filter(d => S.done['t:' + d + '#0']).length, Object.keys(P.TESTS).length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
+      + '<h2>Finished so far</h2>' + (() => { const main = Object.values(cards).flat().flatMap(c => c.steps), qa = k => main.reduce((s, x) => s + (x.kind === k && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'), qd = k => main.reduce((s, x) => s + (x.kind === k && S.done[x.k] && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'); const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['CoreBTR topic QBanks', D.blocks.reduce((s, b) => s + b[9].filter((t, i) => bankOn('Q:' + b[0] + ':' + i)).length, 0), D.blocks.reduce((s, b) => s + b[9].length, 0)], ['CoreBTR questions', qd('mcq'), qa('mcq')], ['Marrow modules', md, D.mods.length], ['Marrow questions', qd('marrow'), qa('marrow')], ['Marrow PYQ questions', qd('pyq'), qa('pyq')], ['Sunday tests', Object.keys(P.TESTS).filter(d => S.done['t:' + d + '#0']).length, Object.keys(P.TESTS).length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
       + '<h2>Next 7 days</h2>' + w.days.slice(0, 7).map(d => '<div class="wk"><time>' + dt(d.date, { weekday: 'short', day: 'numeric' }) + '</time><div>' + (d.off ? 'Day off' : [...new Set(d.ids.map(id => headOf(cardOf(id, d.date))))].map(esc).join(', ') || 'Free') + '</div></div>').join('')
       + '<h2>Exams</h2>' + EXAMS.map(([k, n, df, note]) => { const v = S.set.exams[k] || df, g = v && daysTo(v); return '<div class="exam"><span>' + n + '</span><b>' + (v ? (g > 0 ? g + ' days' : g === 0 ? 'Today' : 'Done') + (note && !S.set.exams[k] ? ', ' + note : '') : note) + '</b></div>' }).join('') + '</div>';
   }
@@ -233,7 +266,7 @@
     $('#q').oninput = () => { n = 40; show() }; show();
   }
   function vHow() {
-    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its ZV Recommended questions.</li><li>You wrote one line for each wrong one.</li></ol>'
+    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its share of the subject\'s #ZVRecommended Qs.</li><li>You wrote one line for each wrong one.</li></ol>'
       + '<h2>The four rounds</h2><ol class="rules"><li>By about 1 February: the whole course once, with 3,300 questions.</li><li>By 8 March: second revision, every CoreBTR PYQ, Marrow NEET PG 2022 to 2026 papers, the most asked Marrow modules.</li><li>By 30 April: third revision, the rest of CoreBTR and all of Marrow. Then the oldest papers, in the days that remain.</li><li>By 17 May: fourth revision, INI-CET 2023 to 2026 papers, and your wrong Marrow questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
       + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p><h2>Previous year papers</h2><p>All 6,118 Marrow PYQ questions are planned, at one minute each because you meet them first in CoreBTR. The oldest papers (NEET PG 2018 to 2021, AIIMS 2017 to 2020) are the very last cards of the third round. The plan has no spare days now. If days are lost, those oldest papers are what gets left, and the Plan page will say so.</p></div>';

@@ -1,0 +1,233 @@
+#der|4|191|136|170
+Basics of Skin|29|0
+Papulosquamous Disorders|28|0
+Infections incl. Leprosy|89|1
+Alopecia|23|2
+STI|47|1
+Vesiculobullous Disorders|23|2
+Dermatitis & Acne|46|2
+Pigmentation Disorders|15|3
+Skin Malignancies|22|3
+Miscellaneous|39|3
+#rad|4|135|101|143
+General Radiology|47|0
+GI & HBP Radiology|51|1
+GU Radiology|29|1
+Thoracic Radiology|55|2
+Neuroradiology|60|2
+Radiotherapy & Nuclear Medicine|35|3
+"Radiology" (misc card)|1|0
+#psy|5|140|97|166
+Basics of Psychiatry|58|0
+Psychotic Disorders & Antipsychotics|51|1
+Mood Disorders & Antidepressants|69|2
+Anxiety & Related Disorders|38|3
+Childhood Psychiatry|38|3
+Sleep & Related Disorders|13|4
+Miscellaneous|39|4
+#ort|5|155|118|168
+Clinical Tests|32|0
+Nerve Injuries|38|0
+Fractures|88|1
+Bone Infections|15|2
+Spine Pathologies & Scoliosis|29|2
+Bone Tumours|33|2
+Metabolic Bone Diseases|32|3
+Paediatric Orthopaedics|24|3
+Miscellaneous|32|4
+#ane|4|107|77|145
+Airway & Other Instruments|63|0
+Pharmacology in Anaesthesia|84|1
+Regional Anaesthesia & Capnography|30|2
+Pre-op Assessment|32|2
+Mechanical Ventilation|17|2
+BLS, ACLS & NRP|26|3
+#ent|7|210|144|176
+Ear Anatomy|29|0
+Pathologies of the Ear|129|1
+Facial Nerve|19|2
+Paranasal Sinuses & Nose|78|3
+ENT Trauma|12|4
+Infections & Tonsils|16|4
+Head & Neck Spaces|16|5
+Larynx & Vocal Cord Palsy|55|5
+Oral Cavity & Salivary Glands|32|6
+#oph|6|173|133|186
+Cornea & Sclera|54|0
+Lens & Cataract|29|0
+Uveitis|14|1
+Glaucoma|33|1
+Neuro-ophthalmology|51|2
+Retina|71|3
+Conjunctiva & Orbit|52|4
+Squint|17|4
+Refractive Errors|38|5
+#fmt|4|221|156|178
+Injuries|48|0
+Ballistics|16|0
+Asphyxia|21|1
+Thanatology & Autopsy|41|1
+Medical Law|56|2
+Sexual Offences|27|2
+Human Identification|40|3
+Toxicology|150|3
+#bio|5|267|188|266
+Basics of Metabolism|52|0
+Carbohydrate Metabolism & Disorders|67|1
+Lipid Metabolism & Disorders|53|1
+Protein Metabolism & Disorders|63|2
+Minerals|30|2
+Enzyme Kinetics|38|3
+Vitamins|80|3
+Molecular Biology|150|4
+#mic|6|466|229|267
+Bacteriology|199|0
+Antimicrobials|32|1
+Tuberculosis & ATT|40|1
+Vector-borne Diseases|85|2
+Mycology|78|2
+Virology|96|3
+HIV & ART|42|4
+Parasitology|105|4
+General Microbiology & Sterilisation|56|5
+#ana|8|241|164|224
+Neuroanatomy|101|0
+Head & Neck|56|1
+Embryology|72|2
+Thorax|35|3
+Upper Limb|37|4
+Abdomen & Pelvis|52|5
+Lower Limb|47|6
+Histology & Osteology|56|6
+Cadaveric Sections|9|7
+#ped|5|251|155|205
+Neonatology|121|0
+Growth & Nutrition|66|1
+Genetics|56|2
+Congenital Heart Diseases|33|2
+Cystic Fibrosis & Pneumonia|28|3
+Paediatric GI Disorders|49|3
+Miscellaneous|66|4
+Developmental Milestones|37|4
+#psm|8|399|139|330
+Epidemiology|179|0
+Biostatistics|130|1
+Vaccines|98|2
+Demography|50|3
+Nutrition|46|4
+Health Programmes|102|5
+Environment|67|6
+Miscellaneous|57|7
+#obg|10|578|335|402
+Anatomy & Prolapse|47|0
+Menstrual Physiology|27|0
+Mullerian Anomalies & Infertility|47|1
+Amenorrhoea & DSD|58|1
+AUB|45|2
+Endometriosis & PCOS|34|2
+Urogynaecology|19|3
+Gynaecological Oncology|103|3
+Contraception|78|4
+Basics of Obstetrics|102|5
+Early Pregnancy Complications|74|6
+Medical Diseases in Pregnancy|91|7
+Twin Pregnancy|23|8
+Rh Isoimmunisation|15|8
+IUGR|14|8
+Placenta & Antepartum Haemorrhage|28|9
+Foetal Monitoring|25|9
+Pelvis & Skull|16|9
+Labour & Its Complications|134|10
+#sur|11|575|263|400
+General Surgery|116|0
+Trauma & Burns|162|1
+Thyroid & Parathyroid|71|2
+Breast|79|3
+Vascular Surgery|60|4
+Wounds & Grafts|37|4
+Urology|94|5
+GI Surgery|185|6
+Hepatobiliary Surgery|90|7
+Pancreas|31|8
+Hernia|39|8
+Transplant Surgery|11|9
+#cvs|6|187|110|132
+Arrhythmias & ECG|83|0
+Acute Coronary Syndrome & MI|32|1
+JVP & Pulse|18|2
+Heart Sounds & Murmurs|37|2
+CVS Graphs & Physiology|42|3
+CHF|34|4
+Cardiomyopathy & ARF|30|3
+Dyslipidaemia|14|4
+Hypertension|29|5
+#res|3|123|92|74
+Respiratory Physiology & Spirometry|48|0
+ARDS|11|1
+Pleural Effusion, PE & PAH|30|1
+Chest Infections|20|1
+Asthma & COPD|51|1
+ILD|21|2
+Carcinoma Lung|16|2
+#gi|2|108|49|57
+GI Physiology|15|0
+GI Pharmacology|26|0
+Ascites & Chronic Diarrhoea|28|0
+Polyps & Syndromes|12|1
+IBD|19|1
+Liver Diseases|36|1
+Viral Hepatitis|28|1
+Integrated GI HPB|1|1
+#rhe|2|74|55|60
+Connective Tissue Diseases|36|0
+Arthritis|59|0
+Vasculitis|28|1
+Myopathy|6|1
+Miscellaneous|5|1
+#hem|3|173|107|92
+RBC Disorders|97|0
+WBC Disorders|81|1
+Platelet & Coagulation Disorders|57|2
+Transfusion Medicine|30|2
+#neu|5|174|112|91
+Sensory Receptors & Nerve Fibres|16|0
+Hypothalamus, Thalamus & Memory|18|0
+Basal Ganglia & Movement Disorders|25|1
+Dementia & Headache|45|1
+Meningitis & Demyelinating Disorders|40|2
+Spinal Cord Lesions|32|2
+Stroke|45|3
+Seizures|35|3
+Brain Death|8|4
+Integrative Neurology|1|4
+#ren|2|133|78|75
+Renal Physiology & Graphs|27|0
+Renal Tubules, Diuretics & Tubular Disorders|52|0
+Glomerular Diseases|43|1
+AKI & CKD|31|1
+Acid-Base & Electrolyte Disturbances|55|1
+#end|3|142|109|62
+Diabetes|58|0
+Pituitary Disorders|47|1
+Adrenal Disorders & Carcinoid|47|1
+Thyroid Disorders|33|2
+Parathyroid Disorders|19|2
+#pat|2|66|52|58
+Cell Injury|33|0
+Miscellaneous Pathology|51|0
+Neoplasia|40|1
+#imm|2|38|41|41
+Basics of Immunology|44|0
+Immunodeficiency Disorders|24|1
+Transplant Immunology|11|1
+#pha|2|73|51|49
+General Pharmacology|66|0
+ANS|34|1
+Anticancer Drugs|20|1
+"Pharmacology" (misc card)|2|0
+#phy|2|41|38|51
+Body Fluid Compartments|7|0
+Nerve & Muscle Physiology|38|0
+Basics of Cell & Cytoskeleton|21|1
+Exercise Physiology|5|1
+Miscellaneous|21|1

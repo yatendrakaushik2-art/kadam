@@ -55,7 +55,7 @@ Hepatobiliary surgery|44|90
 Pancreas and hernia|28|70
 Transplant surgery|9|11
 #pat|General pathology|66|52|1
-Cell injury and miscellaneous|45|82
+Cell injury and miscellaneous|45|84
 Neoplasia|32|40
 #imm|Immunology|38|41|1
 Basics of immunology|51|44

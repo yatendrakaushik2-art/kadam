@@ -63,15 +63,15 @@
         card('a', 'a:' + k + ':' + i, k, t, [
           m ? st('watch', 'CoreBTR app: watch this video once, BTR book open', m / sp) : st('watch', 'BTR book: read this topic. It has no video', 45),
           st('recall', 'First revision: go through every BTR page of this topic, then close the book and write it on paper', Math.max(30, Math.ceil((m || 60) * REV_FIRST / 5) * 5)),
-          st('mcq', 'CoreBTR QBank: this topic\'s ZV Recommended questions', zv * Q_FIRST, zv)]);
+          st('mcq', 'CoreBTR, #ZVRecommended Qs: the next ' + zv + ' of its ' + b[4] + ' questions, this topic first', zv * Q_FIRST, zv)]);
       });
       const n = b[6].length, share = (list, i) => list.filter((x, j) => Math.min(n - 1, Math.floor(j * n / list.length)) === i);
       const m1 = modsOf(k, 1), m2 = modsOf(k, 2);
       const second = [], third = [];
       b[6].forEach((p, i) => {
-        second.push(st('revise', 'BTR book: revise ' + p[0], clamp((p[1] || 60) * .3, 10, 35), 0, null, 'b:' + k + ':rev:' + i), st('mcq', 'CoreBTR QBank: PYQs you have not done yet, ' + p[0], p[4] * Q_MIN, p[4], null, 'b:' + k + ':pyq:' + i), ...share(m1, i));
+        second.push(st('revise', 'BTR book: revise ' + p[0], clamp((p[1] || 60) * .3, 10, 35), 0, null, 'b:' + k + ':rev:' + i), st('mcq', 'CoreBTR, PYQs (' + b[5] + ' in the subject): the ones not done yet from ' + p[0], p[4] * Q_MIN, p[4], null, 'b:' + k + ':pyq:' + i), ...share(m1, i));
         const rest = Math.max(0, p[2] - p[3] - p[4]);
-        third.push(st('revise', 'BTR book and pearls: revise ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'CoreBTR QBank: all remaining questions, ' + p[0], rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
+        third.push(st('revise', 'BTR book and pearls: revise ' + p[0], clamp((p[1] || 60) * .25, 10, 30), 0, null, 'f:' + k + ':rev:' + i), st('mcq', 'CoreBTR topic QBank, ' + b[9].filter(t => t[2] === i).map(t => t[0]).join(' + ') + ': every question still not done', rest * Q_MIN, rest, null, 'f:' + k + ':rest:' + i), ...share(m2, i));
       });
       // Marrow previous year papers. Second round: NEET PG 2022 to 2026. Third round: everything older.
       const PY = Object.entries(D.pyq).filter(([n]) => S2B[n] === k), R = 1;   // a minute each: these are questions he has already met in the CoreBTR PYQs

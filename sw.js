@@ -2,7 +2,7 @@
    Every release has its own complete copy (all files or none), so two versions never mix.
    On opening, the browser checks this file; a new VERSION downloads in the background and the
    page then reloads itself once. Raise VERSION on every release. */
-const VERSION = 'kadam-v1.6.0';
+const VERSION = 'kadam-v1.7.0';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/plan.js', 'js/app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'fonts/baloo-2-latin-wght-normal.woff2', 'fonts/baloo-2-devanagari-wght-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
