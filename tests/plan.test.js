@@ -8,7 +8,7 @@ assert.equal(new Set(ids).size, ids.length, 'ids are unique');
 assert.equal(cards.a.length, 126, 'videos (orientation joined to part 1) + labour from the book');
 assert.equal(D.blocks.reduce((s, b) => s + b[3], 0), 9709); assert.equal(D.mods.reduce((s, m) => s + m[3], 0), 16181);
 const w = P.walk(cards, done, set, '2026-12-22', 260), seen = {};
-w.days.forEach(d => { assert(d.ids.length <= 4); d.ids.forEach(i => { if (i[0] !== 't') { assert(!seen[i], i + ' twice'); if (!(d.cut || {})[i]) seen[i] = 1 } }) });
+w.days.forEach(d => { assert(d.ids.length <= (d.ph === "a" ? 5 : 4)); d.ids.forEach(i => { if (i[0] !== 't') { assert(!seen[i], i + ' twice'); if (!(d.cut || {})[i]) seen[i] = 1 } }) });
 const T = {}; all.forEach(c => c.steps.forEach(s => T[c.ph] = (T[c.ph] || 0) + s.q));
 console.log('ends', w.ends, 'questions per phase', T);
 const load = w.days.filter(d => d.min).map(d => d.min); console.log('max day h', Math.max(...load) / 60, 'avg h', load.reduce((a, b) => a + b, 0) / load.length / 60);
@@ -47,3 +47,12 @@ const day1 = P.propose(cards, done, { focus: 'neu' }, '2026-12-26', ['a:cvs:0'])
 assert.equal(c1[0].blk, 'neu'); assert(!done[c1[0].steps[0].k], 'a new video is on top');
 const kinds = c1.map(c => done[c.steps[0].k] ? 1 : 0); assert(kinds.every((x, i) => !i || x >= kinds[i - 1]), 'old work is below new'); assert(day1.ids.includes('a:cvs:0'), 'unticked work comes back');
 console.log('ok');
+
+/* New topics keep the subject's order: nothing is jumped, on any day and from any point in any subject */
+D.blocks.forEach(b => { const L = cards.a.filter(c => c.blk === b[0]); L.forEach((x, n) => {
+  const dn = {}; L.slice(0, n).forEach(c => dn[c.steps[0].k] = 1);
+  const p = P.propose(cards, dn, { focus: b[0] }, '2026-12-26', []), got = p.ids.map(i => L.findIndex(c => c.id === i)).filter(i => i >= n).sort((x, y) => x - y);
+  assert.equal(got[0], n, b[0] + ' starts at its next topic'); got.forEach((g, i) => assert.equal(g, n + i, b[0] + ' jumps a topic'));
+  Object.keys(p.cut).forEach(k => assert(p.cut[k] >= 1));
+}) });
+console.log('topic order ok');

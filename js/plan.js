@@ -127,8 +127,19 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
     if (ph === 'a') {
       const old = back || [], rank = c => c.blk === set.focus ? 0 : old.includes(c.id) ? 1 : 2, sorted = L => L.slice().sort((x, y) => rank(x) - rank(y));
       const fresh = sorted(todo.filter(c => !done[c.steps[0].k])), rest = sorted(todo.filter(c => done[c.steps[0].k]));
-      const take = (L, lim) => { for (let i = 0, looked = 0; i < L.length && pick.length < 4 && looked < 12; i++) { if (pick.includes(L[i])) continue; looked++; const m = left(L[i], done); if (!pick.length || t + m <= lim) { pick.push(L[i]); t += m } } };
-      take(fresh, cap * (rest.length ? .7 : 1.08)); take(rest, cap * 1.08); take(fresh, cap * 1.08);
+      const take = (L, lim) => { for (let i = 0, looked = 0; i < L.length && pick.length < 5 && looked < 12; i++) { if (pick.includes(L[i])) continue; looked++; const m = left(L[i], done); if (!pick.length || t + m <= lim) { pick.push(L[i]); t += m } } };
+      // New topics keep the subject's order. One too long for the day is begun, never jumped: its first steps go on the page, the rest follows next study day.
+      const takeNew = lim => {
+        for (const c of fresh) {
+          const at = pick.includes(c); if (at && !cut[c.id]) continue; if (!at && pick.length >= 5) break;
+          const upto = n => c.steps.slice(0, n).reduce((s, x) => s + (done[x.k] ? 0 : x.min), 0), had = at ? upto(cut[c.id]) : 0;
+          let n = c.steps.length; if (pick.length > (at ? 1 : 0)) while (n && t - had + upto(n) > lim) n--;
+          if (!n) break;
+          if (!at) pick.push(c); t += upto(n) - had;
+          if (n < c.steps.length) { cut[c.id] = n; break } delete cut[c.id];
+        }
+      };
+      takeNew(cap * (rest.length ? .7 : 1.08)); take(rest, cap * 1.08); takeNew(cap * 1.08);
       pick.sort((x, y) => !!done[x.steps[0].k] - !!done[y.steps[0].k]);      // new videos on top of the page
       return { ph, ids: pick.map(c => c.id), cut, min: t };
     }

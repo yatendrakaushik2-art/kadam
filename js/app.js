@@ -138,12 +138,13 @@
     const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
     const unseen = cards.a.filter(isNew), subs = order().filter(k => unseen.some(c => c.blk === k)), first = unseen.length > 0;
     const f = S.set.focus; if (subs.includes(f)) subs.unshift(subs.splice(subs.indexOf(f), 1)[0]);
-    const vid = (c, i) => { const L = cards.a.filter(x => x.blk === c.blk), fresh = isNew(c); return '<section class="vid ' + col(c) + '"><div class="top"><span>' + esc(BLK[c.blk][1]) + ', topic ' + (L.indexOf(c) + 1) + ' of ' + L.length + '</span><button class="x" data-rm="' + i + '" aria-label="Take ' + esc(c.title) + ' off today">×</button></div><h3>' + esc(c.title) + '</h3><div class="tasks">'
-      + c.steps.filter(x => !S.done[x.k] || S.done[x.k] === day).map(x => { const ok = !!S.done[x.k], no = !ok && !!draft.skip[x.k], nm = esc(taskName(c, x));
+    const vid = (c, i) => { const L = cards.a.filter(x => x.blk === c.blk), fresh = isNew(c), n = draft.cut[c.id] || c.steps.length, today1 = c.steps.slice(0, n), later = c.steps.slice(n).filter(x => !S.done[x.k]); return '<section class="vid ' + col(c) + '"><div class="top"><span>' + esc(BLK[c.blk][1]) + ', topic ' + (L.indexOf(c) + 1) + ' of ' + L.length + '</span><button class="x" data-rm="' + i + '" aria-label="Take ' + esc(c.title) + ' off today">×</button></div><h3>' + esc(c.title) + '</h3><div class="tasks">'
+      + today1.filter(x => !S.done[x.k] || S.done[x.k] === day).map(x => { const ok = !!S.done[x.k], no = !ok && !!draft.skip[x.k], nm = esc(taskName(c, x));
         return '<div class="task' + (ok ? ' ok' : no ? ' no' : '') + '"><button class="tk" data-k="' + esc(x.k) + '" aria-pressed="' + ok + '"><i></i><span>' + nm + '</span><b>' + mins(x.min) + '</b></button>' + (ok ? '' : '<button class="nt" data-n="' + esc(x.k) + '" aria-label="' + (no ? 'Bring back: ' : 'Not today: ') + nm + '">' + (no ? 'Bring back' : 'Not today') + '</button>') + '</div>' }).join('')
-      + '</div>' + (P.isDone(c, S.done) ? '' : '<button class="link" data-was="' + i + '">' + (fresh ? 'I have watched this already' : 'I have done all of this') + '</button>') + '</section>' };
+      + '</div>' + (later.length ? '<div class="later"><span>Next study day: ' + esc(later.map(x => taskName(c, x)).join(', then ')) + '</span><button class="link" data-all="' + c.id + '">Add it today</button></div>' : '') + (today1.every(x => S.done[x.k]) ? '' : '<button class="link" data-was="' + i + '">' + (fresh ? 'I have watched this already' : later.length ? 'I have done these' : 'I have done all of this') + '</button>') + '</section>' };
+    const line = c => T.findIndex(x => x.blk === c.blk) * 1000 + cards.a.indexOf(c), group = f => T.map((c, i) => [c, i]).filter(x => x[0].ph === 'a' && f(x[0])).sort((x, y) => line(x[0]) - line(y[0])).map(x => vid(x[0], x[1])).join('');      // topics of a subject always read 3, 4, 5
     const pick = (c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>';
-    const N = T.map((c, i) => inNew(c, day) ? vid(c, i) : '').join(''), O = T.map((c, i) => c.ph === 'a' && !inNew(c, day) ? vid(c, i) : '').join(''), R = T.map((c, i) => c.ph === 'a' ? '' : pick(c, i)).join('');
+    const N = group(c => inNew(c, day)), O = group(c => !inNew(c, day)), R = T.map((c, i) => c.ph === 'a' ? '' : pick(c, i)).join('');
     const w = watched();
     app.innerHTML = clockHtml() + '<div class="page"><h1>' + (first ? 'What will you study today?' : 'Today\'s page') + '</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : first ? w + ' of ' + cards.a.length + ' topics watched. Tap the subject you want today. Tap a step when you finish it.' : 'Tap a card to leave it for another day, or add your own.') + '</p>'
       + (first ? '<div class="chips">' + subs.map(k => '<button class="chip ' + COL[k] + '" data-f="' + k + '" aria-pressed="' + (k === f) + '">' + esc(BLK[k][1]) + '</button>').join('') + '</div>' : '')
@@ -162,10 +163,11 @@
     all('f', k => { S.set.focus = k; draft = newDraft(day, draft.own); keep() });
     all('k', k => { const on = toggleStep(k, day); keep(); toast(!on ? 'Tick removed' : /^a:.*#0$/.test(k) ? 'Watched. ' + watched() + ' of ' + cards.a.length + ' topics' : 'Step done', on ? () => { toggleStep(k, day); keep() } : null) });
     all('n', k => { if (draft.skip[k]) delete draft.skip[k]; else draft.skip[k] = 1; keep() });
+    all('all', id => { delete draft.cut[id]; keep() });
     const undoTo = () => { const old = JSON.stringify(draft); return () => { draft = JSON.parse(old); keep() } };
     all('rm', i => { const u = undoTo(); draft.ids.splice(i, 1); draft.on.splice(i, 1); keep(); toast('Taken off today. It stays in the plan', u) });
     all('was', i => {
-      const u = undoTo(), c = T[i], K = (isNew(c) ? [c.steps[0]] : c.steps).map(x => x.k).filter(k => !S.done[k]), fresh = isNew(c);
+      const u = undoTo(), c = T[i], K = (isNew(c) ? [c.steps[0]] : c.steps.slice(0, draft.cut[c.id] || c.steps.length)).map(x => x.k).filter(k => !S.done[k]), fresh = isNew(c);
       K.forEach(k => S.done[k] = P.addDays(day, -1));
       const nx = fresh && cards.a.filter(x => isNew(x) && !draft.ids.includes(x.id)).sort((x, y) => (y.blk === c.blk) - (x.blk === c.blk))[0];
       draft.ids.splice(i, 1, ...(nx ? [nx.id] : [])); draft.on.splice(i, 1, ...(nx ? [true] : [])); keep();
@@ -323,7 +325,7 @@
     $('#q').oninput = () => { n = 40; show() }; show();
   }
   function vHow() {
-    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its share of the subject\'s #ZVRecommended Qs.</li><li>You wrote one line for each wrong one.</li></ol><h2>Each morning</h2><ol class="rules"><li>Tap the subject you want today. Its next videos come on top.</li><li>Work left unticked comes back below them, never above.</li><li>Kadam knows only what you tick. Use "Tick what I have already finished" for work done without the app.</li></ol>'
+    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its share of the subject\'s #ZVRecommended Qs.</li><li>You wrote one line for each wrong one.</li></ol><h2>Each morning</h2><ol class="rules"><li>Tap the subject you want today. Its next videos come on top.</li><li>Topics keep the subject\'s order. If the next one is too long for the day, it is started and the rest comes the next study day.</li><li>Work left unticked comes back below them, never above.</li><li>Kadam knows only what you tick. Use "Tick what I have already finished" for work done without the app.</li></ol>'
       + '<h2>The four rounds</h2><ol class="rules"><li>By about 1 February: the whole course once, with 3,300 questions.</li><li>By 8 March: second revision, every CoreBTR PYQ, Marrow NEET PG 2022 to 2026 papers, the most asked Marrow modules.</li><li>By 30 April: third revision, the rest of CoreBTR and all of Marrow. Then the oldest papers, in the days that remain.</li><li>By 17 May: fourth revision, INI-CET 2023 to 2026 papers, and your wrong Marrow questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
       + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p><h2>Previous year papers</h2><p>All 6,118 Marrow PYQ questions are planned, at one minute each because you meet them first in CoreBTR. The oldest papers (NEET PG 2018 to 2021, AIIMS 2017 to 2020) are the very last cards of the third round. The plan has no spare days now. If days are lost, those oldest papers are what gets left, and the Plan page will say so.</p></div>';
@@ -380,6 +382,15 @@
     const d = '2026-12-26';
     [S.draft && S.draft.day === d && S.draft, S.days[d], S.days[d] && S.days[d].was].forEach(r => { if (r && r.skip) cards.a.forEach(c => { const k = c.steps[0].k; if (r.skip[k]) { S.done[k] = S.done[k] || d; delete r.skip[k] } }) });
     S.v190 = 1; save();
+  }
+  if (!S.v191) {              // 1.9.1: today's page may have been made by the old rule, which jumped over a topic too long for the day. Put the missing one back, video only
+    const d = S.draft, y = d && d.day === today() ? d : null;
+    if (y) y.ids.slice().forEach(id => {
+      const c = byId[id]; if (!c || c.ph !== 'a') return;
+      const L = cards.a.filter(x => x.blk === c.blk), miss = L.slice(0, L.indexOf(c)).filter(x => isNew(x) && !y.ids.includes(x.id));
+      miss.slice(0, 1).forEach(x => { const at = y.ids.indexOf(id); y.ids.splice(at, 0, x.id); y.on.splice(at, 0, true); y.cut = y.cut || {}; y.cut[x.id] = 1 });
+    });
+    S.v191 = 1; save();
   }
   draw();
   /* A new version arrives in the background. Reload once to use it, unless he is in the middle of typing. */
