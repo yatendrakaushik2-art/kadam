@@ -56,3 +56,8 @@ D.blocks.forEach(b => { const L = cards.a.filter(c => c.blk === b[0]); L.forEach
   Object.keys(p.cut).forEach(k => assert(p.cut[k] >= 1));
 }) });
 console.log('topic order ok');
+
+/* The card of a started topic promises the rest for the next study day: check it over the whole first round */
+const sd = w.days.filter(d => d.ph === 'a' && !d.sunday); let promised = 0;
+sd.forEach((d, i) => { if (sd[i + 1]) Object.keys(d.cut || {}).forEach(k => { promised++; assert(sd[i + 1].ids.includes(k), k + ' started on ' + d.date + ' is not finished on ' + sd[i + 1].date) }) });
+assert(promised > 0); console.log('started topics finished the next study day:', promised);

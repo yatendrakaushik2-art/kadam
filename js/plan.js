@@ -113,7 +113,8 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
   /* The cards suggested for a date */
   /* back = ids left unticked on the last page. In the first round new videos lead (his chosen subject, set.focus, first),
      and about a third of the day goes to topics already watched whose revision or questions are left. */
-  function propose(cards, done, set, date, back) {
+  /* begun = topics the last page only started: they are finished first among the old work, because their card promised it. */
+  function propose(cards, done, set, date, back, begun) {
     if (date === INI) return { ph: null, ids: [], exam: true };
     if (date > INI) return { ph: null, ids: [], after: true };
     if (set.off && set.off[date]) return { ph: null, ids: [], off: true };
@@ -126,7 +127,7 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
     const pick = [], cut = {}; let t = 0;
     if (ph === 'a') {
       const old = back || [], rank = c => c.blk === set.focus ? 0 : old.includes(c.id) ? 1 : 2, sorted = L => L.slice().sort((x, y) => rank(x) - rank(y));
-      const fresh = sorted(todo.filter(c => !done[c.steps[0].k])), rest = sorted(todo.filter(c => done[c.steps[0].k]));
+      const fresh = sorted(todo.filter(c => !done[c.steps[0].k])), rest = sorted(todo.filter(c => done[c.steps[0].k])).sort((x, y) => (begun || []).includes(y.id) - (begun || []).includes(x.id));
       const take = (L, lim) => { for (let i = 0, looked = 0; i < L.length && pick.length < 5 && looked < 12; i++) { if (pick.includes(L[i])) continue; looked++; const m = left(L[i], done); if (!pick.length || t + m <= lim) { pick.push(L[i]); t += m } } };
       // New topics keep the subject's order. One too long for the day is begun, never jumped: its first steps go on the page, the rest follows next study day.
       const takeNew = lim => {
@@ -165,10 +166,10 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
   }
   /* Walk forward assuming each day is finished. Returns [{date, ids, ph, sunday, off}] and phase end dates. */
   function walk(cards, done0, set, from, days) {
-    const done = Object.assign({}, done0), byId = {}, out = [], ends = {};
+    const done = Object.assign({}, done0), byId = {}, out = [], ends = {}; let begun = [];
     Object.values(cards).flat().forEach(c => byId[c.id] = c);
     for (let i = 0, d = from; i < days; i++, d = addDays(d, 1)) {
-      const p = propose(cards, done, set, d); out.push(Object.assign({ date: d }, p));
+      const p = propose(cards, done, set, d, null, begun); if (p.ids[0] && p.ids[0][0] !== 't') begun = Object.keys(p.cut || {}); out.push(Object.assign({ date: d }, p));
       p.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, (p.cut || {})[id]).forEach((x, j) => done[x.k] = 1) });
       ['a', 'b', 'f', 'c'].forEach(k => { if (!ends[k] && (k === p.ph || i === 0) && cards[k].every(c => isDone(c, done))) ends[k] = d });
     }

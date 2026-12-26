@@ -108,7 +108,9 @@
     });
   }
 
-  const newDraft = (day, own) => { const p = P.propose(cards, S.done, S.set, day, lastOpen(day)); return { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: own || [], cut: p.cut || {}, skip: {}, off: p.off } };
+  // Topics the last study page only started (days with a test or a bad day in between do not count)
+  function begun(day) { const d = Object.keys(S.days).filter(x => x < day && S.days[x].ids[0] !== 'bad' && S.days[x].ids.some(i => byId[i])).sort().pop(); return d ? Object.keys(S.days[d].cut || {}) : [] }
+  const newDraft = (day, own) => { const p = P.propose(cards, S.done, S.set, day, lastOpen(day), begun(day)); return { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: own || [], cut: p.cut || {}, skip: {}, off: p.off } };
   // A changed setting refits the suggestions but keeps what he wrote himself
   function dropDraft() { const d = draft || S.draft, day = today(); draft = null; delete S.draft; if (d && d.day === day && d.own.length && !S.days[day]) S.draft = newDraft(day, d.own) }
   // Something was ticked elsewhere: finished topics leave the page, his other choices stay
