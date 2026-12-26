@@ -111,7 +111,9 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
     return 60 * (date <= '2026-12-22' ? 6.5 : date <= '2026-12-31' ? 9 : date <= '2027-01-31' ? 10 : 11);
   }
   /* The cards suggested for a date */
-  function propose(cards, done, set, date) {
+  /* back = ids left unticked on the last page. In the first round new videos lead (his chosen subject, set.focus, first),
+     and about a third of the day goes to topics already watched whose revision or questions are left. */
+  function propose(cards, done, set, date, back) {
     if (date === INI) return { ph: null, ids: [], exam: true };
     if (date > INI) return { ph: null, ids: [], after: true };
     if (set.off && set.off[date]) return { ph: null, ids: [], off: true };
@@ -122,13 +124,21 @@ const papers = PY.flatMap(([n, y]) => [st('pyq', 'Marrow PYQ, ' + n + ': INI-CET
     const started = c => c.steps.some(x => done[x.k]) && !(c.ph === 'a' && c.steps.length === 3 && done[c.steps[0].k] && !done[c.steps[1].k]);
     todo.sort((x, y) => started(y) - started(x));         // stable: queue order is kept otherwise
     const pick = [], cut = {}; let t = 0;
+    if (ph === 'a') {
+      const old = back || [], rank = c => c.blk === set.focus ? 0 : old.includes(c.id) ? 1 : 2, sorted = L => L.slice().sort((x, y) => rank(x) - rank(y));
+      const fresh = sorted(todo.filter(c => !done[c.steps[0].k])), rest = sorted(todo.filter(c => done[c.steps[0].k]));
+      const take = (L, lim) => { for (let i = 0, looked = 0; i < L.length && pick.length < 4 && looked < 12; i++) { if (pick.includes(L[i])) continue; looked++; const m = left(L[i], done); if (!pick.length || t + m <= lim) { pick.push(L[i]); t += m } } };
+      take(fresh, cap * (rest.length ? .7 : 1.08)); take(rest, cap * 1.08); take(fresh, cap * 1.08);
+      pick.sort((x, y) => !!done[x.steps[0].k] - !!done[y.steps[0].k]);      // new videos on top of the page
+      return { ph, ids: pick.map(c => c.id), cut, min: t };
+    }
     for (let i = 0, looked = 0; i < todo.length && pick.length < 4 && looked < 12; i++, looked++) {
       const m = left(todo[i], done);
-      if (ph !== 'a' && pick.length && t + m > cap * 1.08) break;   // question rounds keep strict order
+      if (pick.length && t + m > cap * 1.08) break;   // question rounds keep strict order
       if (!pick.length || t + m <= cap * 1.08) { pick.push(todo[i]); t += m }
     }
     // Room left over in a question round: begin the next topic and stop after the steps that fit
-    if (ph !== 'a' && pick.length < 4 && cap - t > 30) {
+    if (pick.length < 4 && cap - t > 30) {
       const c = todo.find(x => !pick.includes(x)); let n = 0, m = 0;
       if (c) {
         for (; n < c.steps.length; n++) { if (done[c.steps[n].k]) continue; if (t + m + c.steps[n].min > cap * 1.05) break; m += c.steps[n].min }

@@ -42,4 +42,8 @@ D.blocks.forEach(b => {
 });
 assert.equal(D.blocks.reduce((s, b) => s + b[9].length, 0), 206); assert.equal(D.blocks.reduce((s, b) => s + b[8], 0), 126);
 assert.deepEqual(D.blocks.find(b => b[0] === 'pat')[9].map(t => t.slice(0, 2)), [['Cell Injury', 33], ['Miscellaneous Pathology', 51], ['Neoplasia', 40]]);
+// today's chosen subject leads the page, and unticked work comes back below it, never above
+const day1 = P.propose(cards, done, { focus: 'neu' }, '2026-12-26', ['a:cvs:0']), c1 = day1.ids.map(i => B[i]);
+assert.equal(c1[0].blk, 'neu'); assert(!done[c1[0].steps[0].k], 'a new video is on top');
+const kinds = c1.map(c => done[c.steps[0].k] ? 1 : 0); assert(kinds.every((x, i) => !i || x >= kinds[i - 1]), 'old work is below new'); assert(day1.ids.includes('a:cvs:0'), 'unticked work comes back');
 console.log('ok');

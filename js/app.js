@@ -48,7 +48,11 @@
   }
   const col = c => c.col || COL[c.blk], headOf = c => c.head || BLK[c.blk][1];
   const upto = (c, day) => { const n = S.days[day] && S.days[day].cut && S.days[day].cut[c.id]; return n || c.steps.length };
-  const nextStep = (c, day) => { const n = upto(c, day); for (let i = 0; i < n; i++) if (!S.done[c.steps[i].k]) return i; return -1 };
+  const skipped = (r, x) => !!(r && r.skip && r.skip[x.k]);          // steps he switched off for that day only
+  const nextStep = (c, day) => { const n = upto(c, day), r = S.days[day]; for (let i = 0; i < n; i++) if (!S.done[c.steps[i].k] && !skipped(r, c.steps[i])) return i; return -1 };
+  // Topics from the last page that still have something unticked: they come back, below today's subject
+  function lastOpen(day) { const d = Object.keys(S.days).filter(x => x < day).sort().pop(); if (!d) return []; const r = S.days[d], w = r.ids[0] === 'bad' && r.was ? r.was : r; return w.ids.filter(i => byId[i] && !P.isDone(byId[i], S.done)) }
+  const watched = () => cards.a.filter(c => S.done[c.steps[0].k]).length;
 
   /* ---------- toast and sheet ---------- */
   let tt;
@@ -70,27 +74,32 @@
     if (!rec) return vPick(day);
     const list = rec.ids.map(id => cardOf(id, day)).filter(Boolean), open = list.filter(c => nextStep(c, day) >= 0);
     if (!open.length) return vDone(day, list);
-    const c = open[0], i = nextStep(c, day), x = c.steps[i], n = upto(c, day);
+    const c = open[0], i = nextStep(c, day), x = c.steps[i], show = c.steps.slice(0, upto(c, day)).filter(s => S.done[s.k] || !skipped(rec, s));
     const run = S.timer && S.timer.k === x.k ? S.timer : null;
     app.innerHTML = clockHtml() + '<section class="field ' + col(c) + '"><h1>' + esc(headOf(c)) + '</h1><p class="topic">' + esc(c.title) + '</p>'
-      + '<div class="stones" role="img" aria-label="Step ' + (i + 1) + ' of ' + n + '">' + c.steps.slice(0, n).map((s, j) => '<span class="stone' + (S.done[s.k] ? ' ok' : j === i ? ' now' : '') + '"></span>').join('') + '</div>'
+      + '<div class="stones" role="img" aria-label="Step ' + (show.indexOf(x) + 1) + ' of ' + show.length + '">' + show.map(s => '<span class="stone' + (S.done[s.k] ? ' ok' : s === x ? ' now' : '') + '"></span>').join('') + '</div>'
       + '<p class="do">' + esc(x.label) + '</p>'
       + '<p class="time' + (run ? ' run' : '') + '" id="tm">' + (run ? '' : 'About ' + mins(x.min) + (x.q ? ', ' + x.q + ' questions' : '')) + '</p>'
       + '<div class="acts">' + (run ? '<button class="btn alt" id="stop">Pause</button>' : '<button class="btn alt" id="start">Start</button>') + '<button class="btn" id="done">Done</button></div></section>'
-      + '<div class="then">' + open.slice(1).map(o => '<div class="' + col(o) + '"><span class="dot"></span><span>Then ' + esc(headOf(o)) + '</span></div>').join('') + '</div>'
+      + '<div class="then">' + open.slice(1).map(o => '<div class="' + col(o) + '"><span class="dot"></span><span>Then ' + esc(headOf(o)) + (o.ph ? ': ' + esc(o.title) : '') + '</span></div>').join('') + '</div>'
       + '<div class="links">' + (rec.ids[0] === 'bad' ? '' : '<button class="link" id="bad">I can\'t do much today</button>') + '<button class="link" id="redo">Change today\'s page</button></div>';
     if ($('#start')) $('#start').onclick = () => { const left = S.paused && S.paused.k === x.k ? S.paused.left : x.min * 60e3; S.timer = { k: x.k, end: now().getTime() + left, name: x.label }; delete S.paused; save(); draw() };
     if ($('#stop')) $('#stop').onclick = () => { S.paused = { k: S.timer.k, left: Math.max(0, S.timer.end - now().getTime()) }; S.timer = null; save(); draw() };
     $('#done').onclick = () => finish(c, i, day);
     if ($('#bad')) $('#bad').onclick = () => { S.days[day] = { ids: ['bad'], was: rec }; S.timer = null; save(); draw() };
-    $('#redo').onclick = () => { { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids, on: p.ids.map(() => true), own: (rec.own || []).map(own1).filter((o, j) => !S.done['own:' + j + '@' + day + '#0']), cut: p.cut || {} }; S.draft = draft } Object.keys(S.done).forEach(k => { if (k.startsWith('own:') && k.includes('@' + day)) delete S.done[k] }); delete S.days[day]; S.timer = null; save(); draw() };
+    $('#redo').onclick = () => {
+      const w = rec.ids[0] === 'bad' && rec.was ? rec.was : rec, own = (w.own || []).map(own1).filter((o, j) => !S.done['own:' + j + '@' + day + '#0']);
+      const ids = w.ids.filter(id => !id.startsWith('own:')).filter(id => { const c = cardOf(id, day); return c && !P.isDone(c, S.done) });
+      draft = S.draft = { day, ids, on: ids.map(() => true), own, cut: w.cut || {}, skip: w.skip || {} };
+      Object.keys(S.done).forEach(k => { if (k.startsWith('own:') && k.includes('@' + day)) delete S.done[k] }); delete S.days[day]; S.timer = null; save(); draw(true);
+    };
     tick();
   }
   function finish(c, i, day) {
     const x = c.steps[i], k = x.k;
     S.done[k] = day; S.timer = null; delete S.paused; save(); draw();
     const undo = () => { delete S.done[k]; save(); draw() };
-    if (x.kind === 'mcq' || x.kind === 'marrow' || x.kind === 'pyq' || x.kind === 'test' || c.id.startsWith('bad@')) askMistakes(c, undo); else toast('Step done', undo);
+    if (x.kind === 'mcq' || x.kind === 'marrow' || x.kind === 'pyq' || x.kind === 'test' || c.id.startsWith('bad@')) askMistakes(c, undo); else toast(c.ph === 'a' && i === 0 ? 'Watched. ' + watched() + ' of ' + cards.a.length + ' topics' : 'Step done', undo);
   }
   function askMistakes(c, undo) {
     sheet('<h2>What did you get wrong?</h2><p>One short line for each fact. You will read these every Sunday.</p><textarea class="field-in" id="mt" aria-label="Your mistakes, one per line"></textarea><div class="acts"><button class="btn plain" id="mno">Nothing to add</button><button class="btn" id="mok">Save mistakes</button></div>', s => {
@@ -99,48 +108,85 @@
     });
   }
 
+  const newDraft = (day, own) => { const p = P.propose(cards, S.done, S.set, day, lastOpen(day)); return { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: own || [], cut: p.cut || {}, skip: {}, off: p.off } };
   // A changed setting refits the suggestions but keeps what he wrote himself
-  function dropDraft() { const d = draft || S.draft, day = today(); draft = null; delete S.draft; if (d && d.day === day && d.own.length && !S.days[day]) { const p = P.propose(cards, S.done, S.set, day); S.draft = { day, ids: p.ids, on: p.ids.map(() => true), own: d.own, cut: p.cut || {}, off: p.off } } }
+  function dropDraft() { const d = draft || S.draft, day = today(); draft = null; delete S.draft; if (d && d.day === day && d.own.length && !S.days[day]) S.draft = newDraft(day, d.own) }
+  // Something was ticked elsewhere: finished topics leave the page, his other choices stay
+  function refresh() {
+    const d = draft || S.draft; if (!d || d.day !== today()) return;
+    const keep = d.ids.map((id, i) => { const c = cardOf(id, d.day); return !!c && !P.isDone(c, S.done) });
+    d.on = d.on.filter((x, i) => keep[i]); d.ids = d.ids.filter((x, i) => keep[i]); if (!d.ids.length) dropDraft();
+  }
 
-  /* Morning page: he decides, the app only suggests */
+  /* Morning page: he chooses the subject, the app lays out its next videos. Work left from before comes below. */
+  const isNew = c => c.ph === 'a' && !S.done[c.steps[0].k];
+  const SHORT = { watch: 'Watch the video', recall: 'Revise it from the BTR book', mcq: 'questions, #ZVRecommended' };
+  const taskName = (c, x) => x.kind === 'mcq' ? x.q + ' ' + SHORT.mcq : x.kind === 'watch' && !/CoreBTR app/.test(x.label) ? 'Read it from the BTR book' : SHORT[x.kind];
   function vPick(day) {
     if (!draft && S.draft && S.draft.day === day) draft = S.draft;
-    if (draft && draft.day === day && draft.ids.some(id => !cardOf(id, day))) { const own = draft.own || []; draft = null; const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own, cut: p.cut || {}, off: p.off } }   // the plan was updated since this page was drafted
-    if (!draft || draft.day !== day) { const p = P.propose(cards, S.done, S.set, day); draft = { day, ids: p.ids.slice(), on: p.ids.map(() => true), own: [], cut: p.cut || {}, off: p.off } }
+    if (draft && (draft.day !== day || draft.ids.some(id => !cardOf(id, day)))) draft = newDraft(day, draft.day === day ? draft.own : []);   // a new day, or the plan was updated since this page was drafted
+    if (!draft) draft = newDraft(day);
+    draft.skip = draft.skip || {};
     const keep = () => { S.draft = draft; save(); draw() };
     const T = draft.ids.map(id => cardOf(id, day)), m = T.reduce((s, c, i) => s + (draft.on[i] ? stepsLeft(c, draft.cut[c.id]) : 0), 0) + draft.own.reduce((s, o) => s + (o.on ? o.m : 0), 0);
-    app.innerHTML = clockHtml() + '<div class="page"><h1>Today\'s page</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : 'These fit today. Each card lists what to do and where. Tap a card to leave it for another day, or add your own.') + '</p>'
-      + (stale(day) ? '<div class="note"><b>No step was ticked yesterday, so the same topics are here again.</b> Kadam moves on only when a step is marked done.</div>' : '')
-      + (T.some(c => c.ph) ? '<button class="btn plain wide" id="did">I already did some of this</button>' : '')
-      + T.map((c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>').join('')
+    const unseen = cards.a.filter(isNew), subs = order().filter(k => unseen.some(c => c.blk === k)), first = unseen.length > 0;
+    const f = S.set.focus; if (subs.includes(f)) subs.unshift(subs.splice(subs.indexOf(f), 1)[0]);
+    const vid = (c, i) => { const L = cards.a.filter(x => x.blk === c.blk), fresh = isNew(c); return '<section class="vid ' + col(c) + '"><div class="top"><span>' + esc(BLK[c.blk][1]) + ', topic ' + (L.indexOf(c) + 1) + ' of ' + L.length + '</span><button class="x" data-rm="' + i + '" aria-label="Take ' + esc(c.title) + ' off today">×</button></div><h3>' + esc(c.title) + '</h3><div class="tasks">'
+      + c.steps.filter(x => !S.done[x.k]).map(x => '<button class="task" data-k="' + esc(x.k) + '" aria-pressed="' + !draft.skip[x.k] + '"><span>' + esc(taskName(c, x)) + '</span><b>' + mins(x.min) + '</b></button>').join('') + '</div><button class="link" data-was="' + i + '">' + (fresh ? 'I have watched this already' : 'I have done all of this') + '</button></section>' };
+    const pick = (c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>';
+    const N = T.map((c, i) => isNew(c) ? vid(c, i) : '').join(''), O = T.map((c, i) => c.ph === 'a' && !isNew(c) ? vid(c, i) : '').join(''), R = T.map((c, i) => c.ph === 'a' ? '' : pick(c, i)).join('');
+    const w = watched();
+    app.innerHTML = clockHtml() + '<div class="page"><h1>' + (first ? 'What will you study today?' : 'Today\'s page') + '</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : first ? w + ' of ' + cards.a.length + ' topics watched. Tap the subject you want today.' : 'Tap a card to leave it for another day, or add your own.') + '</p>'
+      + (first ? '<div class="chips">' + subs.map(k => '<button class="chip ' + COL[k] + '" data-f="' + k + '" aria-pressed="' + (k === f) + '">' + esc(BLK[k][1]) + '</button>').join('') + '</div>' : '')
+      + (S.caught || !first ? '' : '<button class="btn plain wide" data-did>Tick what I have already finished</button>')
+      + R + (N ? '<h2 class="sec">New today</h2>' + N : '')
+      + (O ? '<h2 class="sec">Continue from before</h2>' + O : '')
       + draft.own.map((o, i) => '<div class="pick mine lime" aria-pressed="' + o.on + '"><button class="grow" data-o="' + i + '" aria-pressed="' + o.on + '"><b>' + esc(o.t) + '</b><small>Added by you</small></button><button class="m" data-e="' + i + '" aria-label="Change ' + esc(o.t) + ', ' + mins(o.m) + '">' + mins(o.m) + '</button></div>').join('')
+      + (cards.a.some(c => !P.isDone(c, S.done)) ? '<div class="two"><button class="btn plain" id="addt">Add another topic</button></div>' : '')
       + '<div class="add"><input class="field-in" id="own" placeholder="Write one more thing" aria-label="Write one more thing" enterkeyhint="done"><button class="btn plain" id="add">Add</button></div>'
+      + (S.caught ? '<button class="link" data-did>Tick what I have already finished</button>' : '')
       + '<div class="acts stick"><button class="btn" id="go">' + (m ? 'This is my day, ' + mins(m) : 'This is my day') + '</button></div></div>';
-    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { draft.on[b.dataset.i] = !draft.on[b.dataset.i]; keep() });
-    app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = draft.own[b.dataset.o]; o.on = !o.on; keep() });
-    app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => askTime(draft.own[b.dataset.e], +b.dataset.e, keep));
-    if ($('#did')) $('#did').onclick = () => askDid(T.filter(c => c.ph));
+    const all = (a, fn) => app.querySelectorAll('[data-' + a + ']').forEach(b => b.onclick = () => fn(b.dataset[a]));
+    all('i', i => { draft.on[i] = !draft.on[i]; keep() });
+    all('o', i => { const o = draft.own[i]; o.on = !o.on; keep() });
+    all('e', i => askTime(draft.own[i], +i, keep));
+    all('f', k => { S.set.focus = k; draft = newDraft(day, draft.own); keep() });
+    all('k', k => { if (draft.skip[k]) delete draft.skip[k]; else draft.skip[k] = 1; keep() });
+    const undoTo = () => { const old = JSON.stringify(draft); return () => { draft = JSON.parse(old); keep() } };
+    all('rm', i => { const u = undoTo(); draft.ids.splice(i, 1); draft.on.splice(i, 1); keep(); toast('Taken off today. It stays in the plan', u) });
+    all('was', i => {
+      const u = undoTo(), c = T[i], K = (isNew(c) ? [c.steps[0]] : c.steps).map(x => x.k).filter(k => !S.done[k]), fresh = isNew(c);
+      K.forEach(k => S.done[k] = P.addDays(day, -1));
+      const nx = fresh && cards.a.filter(x => isNew(x) && !draft.ids.includes(x.id)).sort((x, y) => (y.blk === c.blk) - (x.blk === c.blk))[0];
+      draft.ids.splice(i, 1, ...(nx ? [nx.id] : [])); draft.on.splice(i, 1, ...(nx ? [true] : [])); keep();
+      toast(fresh ? 'Marked watched. ' + watched() + ' of ' + cards.a.length : 'Marked done', () => { K.forEach(k => delete S.done[k]); u() });
+    });
+    app.querySelectorAll('[data-did]').forEach(b => b.onclick = askDone);
+    if ($('#addt')) $('#addt').onclick = () => askTopics(keep);
     const add = () => { const t = $('#own').value.trim(); if (t) askTime({ t, m: 30, on: true }, -1, keep); else $('#own').focus() };
     $('#add').onclick = add; $('#own').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add() } };
     $('#go').onclick = () => {
       if ($('#own').value.trim()) return add();           // something is typed but not added yet
+      if (!m && !draft.off) return toast('Choose at least one thing for today');
       const own = draft.own.filter(o => o.on);
-      S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i]).concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut }; draft = null; delete S.draft; save(); draw();
+      S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i] && stepsLeft(T[i], draft.cut[x]) > 0).concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut, skip: draft.skip }; draft = null; delete S.draft; save(); draw(true);
     };
   }
-  // True when yesterday was a study day and nothing was marked done on it
-  const stale = day => { const y = P.addDays(day, -1); return y >= '2026-12-21' && !P.isSun(y) && !S.set.off[y] && !Object.values(S.done).includes(y) };
-  /* Work done without the app: tick it here and the page moves on to the next topics */
-  function askDid(L) {
-    const on = {};
-    sheet('<h2>What have you already done?</h2><p>Tick it and new topics take its place.</p>' + L.map(c => '<h3>' + esc(c.title) + '</h3>' + c.steps.filter(x => !S.done[x.k]).map(x => '<button class="row ' + col(c) + '" data-s="' + esc(x.k) + '" aria-pressed="false"><span class="grow">' + esc(x.label) + '</span><span class="mk"><i></i></span></button>').join('')).join('') + '<div class="acts"><button class="btn plain" id="dx">Cancel</button><button class="btn" id="ds">Save</button></div>', s => {
-      s.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; on[k] = !on[k]; b.setAttribute('aria-pressed', on[k]); $('.mk', b).classList.toggle('on', on[k]) });
-      $('#dx').onclick = closeSheet;
-      $('#ds').onclick = () => {
-        const K = Object.keys(on).filter(k => on[k]); closeSheet(); if (!K.length) return;
-        K.forEach(k => S.done[k] = P.addDays(today(), -1)); dropDraft(); save(); draw(true);
-        toast(K.length + (K.length > 1 ? ' steps marked done' : ' step marked done'), () => { K.forEach(k => delete S.done[k]); dropDraft(); save(); draw() });
-      };
+  const bySubject = (L, row, note) => order().filter(k => L.some(c => c.blk === k)).map(k => { const M = L.filter(c => c.blk === k); return '<details class="sub ' + COL[k] + '"' + (k === S.set.focus ? ' open' : '') + '><summary><span class="dot"></span><span>' + esc(BLK[k][1]) + '</span><span>' + note(M) + '</span></summary>' + M.map(row).join('') + '</details>' }).join('');
+  /* Any unfinished topic of any subject can go on today's page */
+  function askTopics(keep) {
+    const L = cards.a.filter(c => !P.isDone(c, S.done));
+    sheet('<h2>Add to today</h2><p>Open a subject and tap its topics.</p>' + bySubject(L, c => { const on = draft.ids.includes(c.id); return '<button class="row" data-t="' + c.id + '" aria-pressed="' + on + '"><span class="grow">' + esc(c.title) + '<br><small>' + (isNew(c) ? 'New, ' : 'Watched, revision or questions left, ') + mins(P.left(c, S.done)) + '</small></span><span class="mk' + (on ? ' on' : '') + '"><i></i></span></button>' }, M => M.length + ' left') + '<div class="acts"><button class="btn" id="x">Finished</button></div>', s => {
+      s.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const id = b.dataset.t, i = draft.ids.indexOf(id); if (i < 0) { draft.ids.push(id); draft.on.push(true) } else { draft.ids.splice(i, 1); draft.on.splice(i, 1) } b.setAttribute('aria-pressed', i < 0); $('.mk', b).classList.toggle('on', i < 0); keep() });
+      $('#x').onclick = closeSheet;
+    });
+  }
+  /* Work done without the app: every topic with its three ticks */
+  function askDone() {
+    const N = ['watched', 'revised', 'questions done'];
+    sheet('<h2>What have you finished?</h2><p>Open a subject and tick. Kadam moves on from there.</p><div class="cols"><span>Watched</span><span>Revised</span><span>Questions</span></div>' + bySubject(cards.a, c => '<div class="row"><span class="grow">' + esc(c.title) + '</span><span class="marks">' + c.steps.map((x, i) => '<button class="mk' + (S.done[x.k] ? ' on' : '') + '" data-s="' + esc(x.k) + '" aria-pressed="' + !!S.done[x.k] + '" aria-label="' + esc(c.title) + ', ' + N[i] + '"><i></i></button>').join('') + '</span></div>', M => M.filter(c => !isNew(c)).length + ' of ' + M.length + ' watched') + '<div class="acts"><button class="btn" id="x">Finished</button></div>', s => {
+      s.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; if (S.done[k]) delete S.done[k]; else S.done[k] = P.addDays(today(), -1); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', !!S.done[k]) });
+      $('#x').onclick = () => { S.caught = 1; const own = (draft && draft.own) || []; draft = newDraft(today(), own); S.draft = draft; save(); closeSheet(); draw(true); toast(watched() + ' of ' + cards.a.length + ' topics watched') };
     });
   }
   /* Name and exact time of an item he adds himself. at = its place in the list, -1 for a new one */
@@ -161,7 +207,7 @@
     const note = c.ph === 'a' && S.done[c.steps[0].k] && L.length ? 'Video already watched. Left to do:' : was && L.length ? was + (was > 1 ? ' steps' : ' step') + ' already done. Left to do:' : '';
     return (note ? '<span class="st note2">' + note + '</span>' : '') + L.slice(0, 6).map(x => '<span class="st">' + esc(x.label) + '<i>' + (x.q ? x.q + ' questions, ' : '') + mins(x.min) + '</i></span>').join('') + (L.length > 6 ? '<span class="st note2">and ' + (L.length - 6) + ' more steps</span>' : '');
   }
-  const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x, i) => s + (S.done[x.k] ? 0 : x.min), 0);
+  const stepsLeft = (c, n) => c.steps.slice(0, n || c.steps.length).reduce((s, x) => s + (S.done[x.k] || (draft && draft.skip && draft.skip[x.k]) ? 0 : x.min), 0);
 
   function vDone(day, list) {
     const tm = P.propose(cards, S.done, S.set, P.addDays(day, 1)), f = tm.ids[0] && cardOf(tm.ids[0], day), more = P.propose(cards, S.done, S.set, P.isSun(day) ? P.addDays(day, 1) : day).ids.find(i => !S.days[day].ids.includes(i) && i[0] !== 't');
@@ -225,14 +271,14 @@
       + '<h2>Marrow, all ' + M.length + ' modules</h2><p>Every one is planned before INI-CET. The groups only show the order.</p>'
       + [[1, 'In the second round'], [2, 'In the third round'], [3, 'At the end of the third round']].map(([t, n]) => { const g = M.filter(m => m[5] === t); return g.length ? '<h3>' + n + '</h3>' + '<div class="' + COL[k] + '">' + g.map(m => { const q = modKey[m[0] + '|' + m[1]]; return '<div class="row"><span class="grow">' + esc(m[2]) + '<br><small>' + (m[3] ? m[3] + ' questions' : 'question count not read') + '</small></span><button class="mk' + (S.done[q] ? ' on' : '') + '" data-d="' + q + '" aria-pressed="' + !!S.done[q] + '" aria-label="' + esc(m[2]) + ' done"><i></i></button></div>' }).join('') + '</div><br>' : '' }).join('') + '</div>';
     $('#bk').onclick = () => { sub = null; draw(true) };
-    app.querySelectorAll('[data-q]').forEach(x => x.onclick = () => { setBank(x.dataset.q, !bankOn(x.dataset.q)); dropDraft(); save(); draw() });
-    app.querySelectorAll('[data-d]').forEach(x => x.onclick = () => { const q = x.dataset.d; if (S.done[q]) delete S.done[q]; else S.done[q] = today(); save(); x.classList.toggle('on'); x.setAttribute('aria-pressed', !!S.done[q]) });
+    app.querySelectorAll('[data-q]').forEach(x => x.onclick = () => { setBank(x.dataset.q, !bankOn(x.dataset.q)); refresh(); save(); draw() });
+    app.querySelectorAll('[data-d]').forEach(x => x.onclick = () => { const q = x.dataset.d; if (S.done[q]) delete S.done[q]; else S.done[q] = today(); refresh(); save(); x.classList.toggle('on'); x.setAttribute('aria-pressed', !!S.done[q]) });
   }
 
   /* ---------- Plan ---------- */
   function forward() {      // from tomorrow if today's page is made, assuming that page gets finished
     const day = today(), rec = S.days[day], done = Object.assign({}, S.done); let from = day;
-    if (rec) { rec.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, upto(c, day)).forEach(x => done[x.k] = 1) }); from = P.addDays(day, 1) }
+    if (rec) { rec.ids.forEach(id => { const c = byId[id]; if (c) c.steps.slice(0, upto(c, day)).forEach(x => { if (!skipped(rec, x)) done[x.k] = 1 }) }); from = P.addDays(day, 1) }
     return P.walk(cards, done, S.set, from, Math.max(8, daysTo(P.INI)));
   }
   function vPlan() {
@@ -240,7 +286,7 @@
     const nice = d => dt(d, { day: 'numeric', month: 'short' });
     app.innerHTML = '<div class="page"><h1>Plan</h1><p>Miss a day and nothing turns red. The next day simply carries on, and these dates move.</p><ol class="path">'
       + P.PHASES.map((p, i) => { const e = w.ends[p.id], late = e && p.id === 'a' && e > '2027-01-31'; return '<li class="' + (p.id === cur ? 'cur' : '') + '"><span class="tile ' + ['aqua', 'mango', 'guava', 'jamun'][i] + '">' + (i + 1) + '</span><div><b>' + p.name + '</b><span>' + p.what + '</span><span>' + (cards[p.id].every(c => P.isDone(c, S.done)) ? 'Finished' : e ? 'Ends about ' + nice(e) + (late ? ', a little after January' : '') : 'Will not fit before INI-CET at this pace. Do the first cards of each day; the most asked work comes first.') + '</span></div></li>' }).join('') + '</ol>'
-      + '<h2>Finished so far</h2>' + (() => { const main = Object.values(cards).flat().flatMap(c => c.steps), qa = k => main.reduce((s, x) => s + (x.kind === k && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'), qd = k => main.reduce((s, x) => s + (x.kind === k && S.done[x.k] && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'); const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['CoreBTR topic QBanks', D.blocks.reduce((s, b) => s + b[9].filter((t, i) => bankOn('Q:' + b[0] + ':' + i)).length, 0), D.blocks.reduce((s, b) => s + b[9].length, 0)], ['CoreBTR questions', qd('mcq'), qa('mcq')], ['Marrow modules', md, D.mods.length], ['Marrow questions', qd('marrow'), qa('marrow')], ['Marrow PYQ questions', qd('pyq'), qa('pyq')], ['Sunday tests', Object.keys(P.TESTS).filter(d => S.done['t:' + d + '#0']).length, Object.keys(P.TESTS).length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
+      + '<h2>Finished so far</h2>' + (() => { const main = Object.values(cards).flat().flatMap(c => c.steps), qa = k => main.reduce((s, x) => s + (x.kind === k && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'), qd = k => main.reduce((s, x) => s + (x.kind === k && S.done[x.k] && !/:again:/.test(x.k) ? x.q : 0), 0).toLocaleString('en-IN'); const V = cards.a, v = V.filter(c => S.done[c.id + '#0']).length, md = D.mods.filter(m => S.done[modKey[m[0] + '|' + m[1]]]).length, tp = D.schema.filter(x => S.topics && S.topics[x[0]]).length; return [['CoreBTR videos', v, V.length], ['CoreBTR topics revised', V.filter(c => S.done[c.id + '#1']).length, V.length], ['CoreBTR topic QBanks', D.blocks.reduce((s, b) => s + b[9].filter((t, i) => bankOn('Q:' + b[0] + ':' + i)).length, 0), D.blocks.reduce((s, b) => s + b[9].length, 0)], ['CoreBTR questions', qd('mcq'), qa('mcq')], ['Marrow modules', md, D.mods.length], ['Marrow questions', qd('marrow'), qa('marrow')], ['Marrow PYQ questions', qd('pyq'), qa('pyq')], ['Sunday tests', Object.keys(P.TESTS).filter(d => S.done['t:' + d + '#0']).length, Object.keys(P.TESTS).length], ['Important topics', tp, D.schema.length]].map(([n, a, b]) => '<div class="exam"><span>' + n + '</span><b>' + a + ' of ' + b + '</b></div>').join('') })()
       + '<h2>Next 7 days</h2>' + w.days.slice(0, 7).map(d => '<div class="wk"><time>' + dt(d.date, { weekday: 'short', day: 'numeric' }) + '</time><div>' + (d.off ? 'Day off' : [...new Set(d.ids.map(id => headOf(cardOf(id, d.date))))].map(esc).join(', ') || 'Free') + '</div></div>').join('')
       + '<h2>Exams</h2>' + EXAMS.map(([k, n, df, note]) => { const v = S.set.exams[k] || df, g = v && daysTo(v); return '<div class="exam"><span>' + n + '</span><b>' + (v ? (g > 0 ? g + ' days' : g === 0 ? 'Today' : 'Done') + (note && !S.set.exams[k] ? ', ' + note : '') : note) + '</b></div>' }).join('') + '</div>';
   }
@@ -266,7 +312,7 @@
     $('#q').oninput = () => { n = 40; show() }; show();
   }
   function vHow() {
-    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its share of the subject\'s #ZVRecommended Qs.</li><li>You wrote one line for each wrong one.</li></ol>'
+    app.innerHTML = '<div class="page">' + back + '<h1>How this plan works</h1><h2>A topic is done when</h2><ol class="rules"><li>You watched the video once with the BTR book open. No rewriting notes.</li><li>The same day, you revised every page in the BTR book, closed it and wrote it on paper. Time is set at about 5 minutes a page.</li><li>You did its share of the subject\'s #ZVRecommended Qs.</li><li>You wrote one line for each wrong one.</li></ol><h2>Each morning</h2><ol class="rules"><li>Tap the subject you want today. Its next videos come on top.</li><li>Work left unticked comes back below them, never above.</li><li>Kadam knows only what you tick. Use "Tick what I have already finished" for work done without the app.</li></ol>'
       + '<h2>The four rounds</h2><ol class="rules"><li>By about 1 February: the whole course once, with 3,300 questions.</li><li>By 8 March: second revision, every CoreBTR PYQ, Marrow NEET PG 2022 to 2026 papers, the most asked Marrow modules.</li><li>By 30 April: third revision, the rest of CoreBTR and all of Marrow. Then the oldest papers, in the days that remain.</li><li>By 17 May: fourth revision, INI-CET 2023 to 2026 papers, and your wrong Marrow questions again.</li></ol>'
       + '<h2>On a bad day</h2><ol class="rules"><li>Tap "I can\'t do much today". 25 questions keep the day alive.</li><li>Never two empty days in a row.</li><li>Do not double up the next day. Just carry on.</li></ol>'
       + '<h2>What is a guess</h2><p>Question counts for each topic are close estimates, because CoreBTR shows them only for a whole subject. Which Marrow module counts as most asked was matched by name to the important topics list.</p><h2>Previous year papers</h2><p>All 6,118 Marrow PYQ questions are planned, at one minute each because you meet them first in CoreBTR. The oldest papers (NEET PG 2018 to 2021, AIIMS 2017 to 2020) are the very last cards of the third round. The plan has no spare days now. If days are lost, those oldest papers are what gets left, and the Plan page will say so.</p></div>';
@@ -313,7 +359,12 @@
     if (top) scrollTo(0, 0);
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; sub = null; draw(true) });
-  if (S.planV !== 160) { S.planV = 160; dropDraft(); save() }   // times changed in 1.6.0: refit a page that was only drafted
+  if (S.planV !== 180) {      // 1.8.0: the day starts from a subject he chooses. A page made today but not begun is made again in the new way
+    const d = today(), r = S.days[d];
+    if (S.set.focus === undefined && cards.a.some(c => c.blk === 'neu' && !S.done[c.steps[0].k])) S.set.focus = 'neu';   // asked for on 26 Dec
+    if (r && r.ids[0] !== 'bad' && !Object.values(S.done).includes(d)) { delete S.days[d]; S.timer = null; draft = { day: d, own: (r.own || []).map(own1) } }
+    S.planV = 180; dropDraft(); save();
+  }
   draw();
   /* A new version arrives in the background. Reload once to use it, unless he is in the middle of typing. */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

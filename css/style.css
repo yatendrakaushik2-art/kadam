@@ -110,3 +110,16 @@ ol.rules{padding-left:22px;margin:0}ol.rules li{margin:0 0 10px;padding-left:4px
 .btn.wide{width:100%;flex:none;min-height:52px;font-size:18px;margin-bottom:14px}
 .acts.stick{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));padding:12px 0;background:linear-gradient(transparent,#fff 30%);z-index:2}
 #sheet h3{margin:14px 0 0}
+
+/* morning page: today's subject, its videos, then what is left from before */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 20px;padding:4px 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:2px 16px 0;border-radius:16px;background:var(--c);font:600 17px Baloo}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.vid{background:var(--c);border-radius:28px;padding:18px 18px 8px 20px;margin-bottom:12px}
+.vid .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.vid .top>span{font-size:16px}.vid .x{width:44px;height:44px;margin:-8px -8px -8px 0;font-size:26px;line-height:1}
+.vid h3{font-size:25px;margin:4px 0 12px}
+.tasks{display:grid;gap:6px}.task{display:flex;gap:12px;align-items:center;width:100%;min-height:46px;text-align:left;padding:6px 14px;border-radius:15px;background:rgba(255,255,255,.72)}
+.task span{flex:1}.task b{font:600 16px Baloo;white-space:nowrap}.task[aria-pressed=false]{background:none;opacity:.62}.task[aria-pressed=false] span{text-decoration:line-through}
+.vid .link{color:var(--ink)}
+.page h2.sec{margin:26px 0 10px}.two{display:grid;gap:10px;margin-bottom:10px}.two .btn{min-height:52px;font-size:18px}
+.sub summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font:600 19px Baloo;border-bottom:1px solid var(--line);list-style:none}.sub summary::-webkit-details-marker{display:none}.sub summary span:last-child{margin-left:auto;color:var(--soft);font:400 15px Mukta}
+#sheet .cols span{width:60px}#sheet .marks .mk{width:60px}
