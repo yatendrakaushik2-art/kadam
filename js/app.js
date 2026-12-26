@@ -120,6 +120,13 @@
 
   /* Morning page: he chooses the subject, the app lays out its next videos. Work left from before comes below. */
   const isNew = c => c.ph === 'a' && !S.done[c.steps[0].k];
+  const inNew = (c, day) => isNew(c) || (c.ph === 'a' && S.done[c.steps[0].k] === day);      // a video ticked today keeps its place on the page
+  // One tick for a step, the same one the Subjects page shows. Unticking also takes back a bank tick that covered it.
+  function toggleStep(k, day) {
+    if (!S.done[k]) { S.done[k] = day; delete draft.skip[k]; return true }
+    const bank = S.via && S.via[k]; if (bank) { delete S.done[bank]; delete S.via[k] }
+    delete S.done[k]; return false;
+  }
   const SHORT = { watch: 'Watch the video', recall: 'Revise it from the BTR book', mcq: 'questions, #ZVRecommended' };
   const taskName = (c, x) => x.kind === 'mcq' ? x.q + ' ' + SHORT.mcq : x.kind === 'watch' && !/CoreBTR app/.test(x.label) ? 'Read it from the BTR book' : SHORT[x.kind];
   function vPick(day) {
@@ -132,11 +139,13 @@
     const unseen = cards.a.filter(isNew), subs = order().filter(k => unseen.some(c => c.blk === k)), first = unseen.length > 0;
     const f = S.set.focus; if (subs.includes(f)) subs.unshift(subs.splice(subs.indexOf(f), 1)[0]);
     const vid = (c, i) => { const L = cards.a.filter(x => x.blk === c.blk), fresh = isNew(c); return '<section class="vid ' + col(c) + '"><div class="top"><span>' + esc(BLK[c.blk][1]) + ', topic ' + (L.indexOf(c) + 1) + ' of ' + L.length + '</span><button class="x" data-rm="' + i + '" aria-label="Take ' + esc(c.title) + ' off today">×</button></div><h3>' + esc(c.title) + '</h3><div class="tasks">'
-      + c.steps.filter(x => !S.done[x.k]).map(x => '<button class="task" data-k="' + esc(x.k) + '" aria-pressed="' + !draft.skip[x.k] + '"><span>' + esc(taskName(c, x)) + '</span><b>' + mins(x.min) + '</b></button>').join('') + '</div><button class="link" data-was="' + i + '">' + (fresh ? 'I have watched this already' : 'I have done all of this') + '</button></section>' };
+      + c.steps.filter(x => !S.done[x.k] || S.done[x.k] === day).map(x => { const ok = !!S.done[x.k], no = !ok && !!draft.skip[x.k], nm = esc(taskName(c, x));
+        return '<div class="task' + (ok ? ' ok' : no ? ' no' : '') + '"><button class="tk" data-k="' + esc(x.k) + '" aria-pressed="' + ok + '"><i></i><span>' + nm + '</span><b>' + mins(x.min) + '</b></button>' + (ok ? '' : '<button class="nt" data-n="' + esc(x.k) + '" aria-label="' + (no ? 'Bring back: ' : 'Not today: ') + nm + '">' + (no ? 'Bring back' : 'Not today') + '</button>') + '</div>' }).join('')
+      + '</div>' + (P.isDone(c, S.done) ? '' : '<button class="link" data-was="' + i + '">' + (fresh ? 'I have watched this already' : 'I have done all of this') + '</button>') + '</section>' };
     const pick = (c, i) => '<button class="pick ' + col(c) + '" data-i="' + i + '" aria-pressed="' + draft.on[i] + '"><span class="grow"><b>' + esc(headOf(c)) + '</b><small>' + esc(c.title) + '</small>' + todo(c, draft.cut[c.id]) + '</span><span class="m">' + mins(stepsLeft(c, draft.cut[c.id])) + '</span></button>';
-    const N = T.map((c, i) => isNew(c) ? vid(c, i) : '').join(''), O = T.map((c, i) => c.ph === 'a' && !isNew(c) ? vid(c, i) : '').join(''), R = T.map((c, i) => c.ph === 'a' ? '' : pick(c, i)).join('');
+    const N = T.map((c, i) => inNew(c, day) ? vid(c, i) : '').join(''), O = T.map((c, i) => c.ph === 'a' && !inNew(c, day) ? vid(c, i) : '').join(''), R = T.map((c, i) => c.ph === 'a' ? '' : pick(c, i)).join('');
     const w = watched();
-    app.innerHTML = clockHtml() + '<div class="page"><h1>' + (first ? 'What will you study today?' : 'Today\'s page') + '</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : first ? w + ' of ' + cards.a.length + ' topics watched. Tap the subject you want today.' : 'Tap a card to leave it for another day, or add your own.') + '</p>'
+    app.innerHTML = clockHtml() + '<div class="page"><h1>' + (first ? 'What will you study today?' : 'Today\'s page') + '</h1><p>' + (draft.off ? 'You marked today as a day off. Rest.' : first ? w + ' of ' + cards.a.length + ' topics watched. Tap the subject you want today. Tap a step when you finish it.' : 'Tap a card to leave it for another day, or add your own.') + '</p>'
       + (first ? '<div class="chips">' + subs.map(k => '<button class="chip ' + COL[k] + '" data-f="' + k + '" aria-pressed="' + (k === f) + '">' + esc(BLK[k][1]) + '</button>').join('') + '</div>' : '')
       + (S.caught || !first ? '' : '<button class="btn plain wide" data-did>Tick what I have already finished</button>')
       + R + (N ? '<h2 class="sec">New today</h2>' + N : '')
@@ -151,7 +160,8 @@
     all('o', i => { const o = draft.own[i]; o.on = !o.on; keep() });
     all('e', i => askTime(draft.own[i], +i, keep));
     all('f', k => { S.set.focus = k; draft = newDraft(day, draft.own); keep() });
-    all('k', k => { if (draft.skip[k]) delete draft.skip[k]; else draft.skip[k] = 1; keep() });
+    all('k', k => { const on = toggleStep(k, day); keep(); toast(!on ? 'Tick removed' : /^a:.*#0$/.test(k) ? 'Watched. ' + watched() + ' of ' + cards.a.length + ' topics' : 'Step done', on ? () => { toggleStep(k, day); keep() } : null) });
+    all('n', k => { if (draft.skip[k]) delete draft.skip[k]; else draft.skip[k] = 1; keep() });
     const undoTo = () => { const old = JSON.stringify(draft); return () => { draft = JSON.parse(old); keep() } };
     all('rm', i => { const u = undoTo(); draft.ids.splice(i, 1); draft.on.splice(i, 1); keep(); toast('Taken off today. It stays in the plan', u) });
     all('was', i => {
@@ -167,9 +177,10 @@
     $('#add').onclick = add; $('#own').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add() } };
     $('#go').onclick = () => {
       if ($('#own').value.trim()) return add();           // something is typed but not added yet
-      if (!m && !draft.off) return toast('Choose at least one thing for today');
+      const ids = draft.ids.filter((x, i) => draft.on[i] && (stepsLeft(T[i], draft.cut[x]) > 0 || T[i].steps.some(s => S.done[s.k] === day)));   // work ticked on this page counts for the day
+      if (!m && !ids.length && !draft.off) return toast('Choose at least one thing for today');
       const own = draft.own.filter(o => o.on);
-      S.days[day] = { ids: draft.ids.filter((x, i) => draft.on[i] && stepsLeft(T[i], draft.cut[x]) > 0).concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut, skip: draft.skip }; draft = null; delete S.draft; save(); draw(true);
+      S.days[day] = { ids: ids.concat(own.map((o, i) => 'own:' + i)), own, cut: draft.cut, skip: draft.skip }; draft = null; delete S.draft; save(); draw(true);
     };
   }
   const bySubject = (L, row, note) => order().filter(k => L.some(c => c.blk === k)).map(k => { const M = L.filter(c => c.blk === k); return '<details class="sub ' + COL[k] + '"' + (k === S.set.focus ? ' open' : '') + '><summary><span class="dot"></span><span>' + esc(BLK[k][1]) + '</span><span>' + note(M) + '</span></summary>' + M.map(row).join('') + '</details>' }).join('');
@@ -364,6 +375,11 @@
     if (S.set.focus === undefined && cards.a.some(c => c.blk === 'neu' && !S.done[c.steps[0].k])) S.set.focus = 'neu';   // asked for on 26 Dec
     if (r && r.ids[0] !== 'bad' && !Object.values(S.done).includes(d)) { delete S.days[d]; S.timer = null; draft = { day: d, own: (r.own || []).map(own1) } }
     S.planV = 180; dropDraft(); save();
+  }
+  if (!S.v190) {              // 1.9.0: on 26 Dec he struck videos through to say "watched", but that only left them out of the day. Save them as watched
+    const d = '2026-12-26';
+    [S.draft && S.draft.day === d && S.draft, S.days[d], S.days[d] && S.days[d].was].forEach(r => { if (r && r.skip) cards.a.forEach(c => { const k = c.steps[0].k; if (r.skip[k]) { S.done[k] = S.done[k] || d; delete r.skip[k] } }) });
+    S.v190 = 1; save();
   }
   draw();
   /* A new version arrives in the background. Reload once to use it, unless he is in the middle of typing. */

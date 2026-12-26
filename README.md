@@ -42,7 +42,7 @@ node tests/plan.test.js       # before every push
 
 - The study day changes at 04:00, not midnight.
 - There is no "overdue" state, on purpose. In the first round new videos of the chosen subject (`S.set.focus`) lead, and watched topics with revision or questions left get about a third of the day, below them. Never let old work fill the top of the page: that is what made him stop opening the app (26 Dec 2026).
-- `days[date].skip` holds steps switched off for that day only. They stay in the plan.
+- On the Today page a line through a step means one thing: done. Tapping a step writes the same tick the Subjects page shows. "Not today" is a separate button and only dims the step (`days[date].skip`); the step stays in the plan. Before 1.9.0 the strike meant "not today", and he read it as finished.
 - Ticks are saved under each step's own name (`step.k`), not its place in a card: `a:ren:0#1` (first round), `b:ren:pyq:0`, `f:ren:rest:0`, `M:Medicine|2` (a Marrow module), `c:ren:again:3`. Sittings can therefore regroup after a data fix without moving a tick. Renaming a step loses its tick, so add a migration (`migrate` in `plan.js` shows the pattern; `S.k2` marks it done).
 - Marrow groups are frozen in `tools/source/groups.txt`. A new module needs a line there, or it gets a group from the name matching.
 - All 6,118 Marrow PYQ questions are planned at 1 minute each (repeats of CoreBTR PYQs). The oldest papers are the last cards of the third round, so lost days cost those first. The sprint repeats 25% of Marrow QBank questions only.

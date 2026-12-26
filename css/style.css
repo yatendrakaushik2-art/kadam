@@ -117,8 +117,12 @@ ol.rules{padding-left:22px;margin:0}ol.rules li{margin:0 0 10px;padding-left:4px
 .vid{background:var(--c);border-radius:28px;padding:18px 18px 8px 20px;margin-bottom:12px}
 .vid .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.vid .top>span{font-size:16px}.vid .x{width:44px;height:44px;margin:-8px -8px -8px 0;font-size:26px;line-height:1}
 .vid h3{font-size:25px;margin:4px 0 12px}
-.tasks{display:grid;gap:6px}.task{display:flex;gap:12px;align-items:center;width:100%;min-height:46px;text-align:left;padding:6px 14px;border-radius:15px;background:rgba(255,255,255,.72)}
-.task span{flex:1}.task b{font:600 16px Baloo;white-space:nowrap}.task[aria-pressed=false]{background:none;opacity:.62}.task[aria-pressed=false] span{text-decoration:line-through}
+.tasks{display:grid;gap:6px}.task{display:flex;align-items:stretch;border-radius:15px;background:rgba(255,255,255,.72)}
+.tk{flex:1;min-width:0;display:flex;gap:10px;align-items:center;min-height:50px;text-align:left;padding:6px 4px 6px 12px}.tk span{flex:1}.tk b{font:600 16px Baloo;white-space:nowrap}
+.tk i{flex:none;width:24px;height:21px;border-radius:58% 42% 55% 45%/56% 60% 40% 44%;border:2px solid var(--ink);display:grid;place-items:center}
+.nt{flex:none;width:62px;padding:4px 8px 4px 4px;font-size:14px;line-height:1.15;color:var(--soft)}
+.task.ok{background:none}.task.ok span{text-decoration:line-through}.task.ok .tk{padding-right:14px}.task.ok i{background:var(--ink)}.task.ok i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.task.no{background:none}.task.no .tk{opacity:.5}.task.no .nt{color:var(--ink)}
 .vid .link{color:var(--ink)}
 .page h2.sec{margin:26px 0 10px}.two{display:grid;gap:10px;margin-bottom:10px}.two .btn{min-height:52px;font-size:18px}
 .sub summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font:600 19px Baloo;border-bottom:1px solid var(--line);list-style:none}.sub summary::-webkit-details-marker{display:none}.sub summary span:last-child{margin-left:auto;color:var(--soft);font:400 15px Mukta}
